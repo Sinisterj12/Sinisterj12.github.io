@@ -45,7 +45,7 @@ Add real case-study content when available:
 - what proof exists,
 - what the next honest step is.
 
-## Career revision â€” December 1, 2026
+## Career revision — December 1, 2026
 
 Local candidate on `codex/career-portfolio`; not published. James authorized a career-focused revision emphasizing daily work, accomplishments, technical depth, and a better compensated next role. Homepage now leads with support leadership, 18 years of POS experience (James-reported), database recovery, payments, and automation. Added accomplishments section; retained project pages and interactions. Salary is omitted pending public-wording review. No private personal research belongs in this repository.
 
@@ -68,3 +68,9 @@ James clarified the site is about his work and how he does it. The local revisio
 Daily grocery POS work leads, then the four-day Sales Rebuilder case, NinjaOne and SPChecker. Team training, AI practice, GPing, PQManager and the project library provide the second layer. Partner support is one brief paragraph below the cases. Direct correspondence established a supporting role on DoorDash. The local-only standalone case was removed before publication. Field notes now link to actual evidence, and the SPChecker tie, GPing signal comparison and after-hours flow are documented illustrations. Retired older GPing production/service wording and unverified PQManager longevity wording.
 
 The private release evidence record names the source and scope for each priority. The retained public asset checklist still applies to any future screenshots. Release review uses the tracked candidate only. GitHub Pages serves main, so public verification follows authorized deployment.
+
+## Codex closeout and Antigravity handoff
+
+The latest portfolio content is saved at 1fefa8d on codex/career-portfolio. The introduction now describes each featured result in terms of the original problem, the work, and the outcome. The sales recovery case explains the combined close and why reconstructing the correct daily totals mattered. Desktop and phone tests passed at 1440, 390, and 320 px with the direct recovery link in Focus View. The earlier full portfolio checks are recorded above. Nothing was pushed or deployed. GitHub Pages still serves main at bf20d6d.
+
+The paste-ready handoff is saved locally at private-source-materials/ANTIGRAVITY_PORTFOLIO_PROMPT.md. It stays ignored by Git alongside the research and release evidence records. James requested an independent research, editorial, design, and local implementation pass in Antigravity. The next agent should preserve this content checkpoint, use a separate branch for its candidate, inspect the owning sources, and verify the local result. Public release still requires James's approval. Codex work is closed out at this handoff.
