@@ -23,7 +23,7 @@ This file serves as a high-density, LLM-friendly index of his profile, project c
 
 ## Selected case studies
 
-- [RDS Sales Rebuilder](https://sinisterj12.github.io/#sales-recovery): Four-business-date historical recovery with verified live readback. Separate Rust workflow matched lab financial totals and sample native journal lookup. Full native day close and report generation remain open for the Rust workflow.
+- [RDS Sales Rebuilder](https://sinisterj12.github.io/#sales-recovery): James rebuilt missing daily sales totals from original register journals and split a combined Encor close back into four trading days. Live SQL readback and 12 saved Encor reports matched the recovery checks. The separate Rust workflow matched lab financial totals and sample journal lookups. Its full day close and native reports remain open.
 - [SPChecker](https://sinisterj12.github.io/#spchecker): Encor version and service pack diagnostic. A Rust preview matched C# in 16 package-backed disk cases on each of x86 and x64. Live SQL is a separate qualification step.
 - [NinjaOne](https://sinisterj12.github.io/#ninjaone): Day-to-day fleet policy and automation ownership. A real production event triggered a limited rollout and device readback verified the change.
 - [GPing](https://sinisterj12.github.io/#gping): Portable Go diagnostics for intermittent retail connectivity issues, with a public project repository.

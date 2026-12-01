@@ -167,9 +167,9 @@
             <div><strong>James Clark</strong><span>Technical Support Manager</span></div>
           </div>
           <div class="career-evidence-list">
-            <a href="#sales-recovery"><strong>4 business dates</strong><span>Store sales history restored and checked</span></a>
-            <a href="#ninjaone"><strong>NinjaOne fleet administration</strong><span>Production automation verified through its real trigger</span></a>
-            <a href="#spchecker"><strong>16 cases, two architectures</strong><span>Rust and C# diagnostic results compared</span></a>
+            <a href="#sales-recovery"><strong>Rebuilt a grocery store’s missing sales totals</strong><span>Used original register journals to split one combined Encor close back into four trading days.</span></a>
+            <a href="#ninjaone"><strong>Tested NinjaOne automation on a live store system</strong><span>A network event triggered the script. I confirmed it cleared the expected device status and caught an alert that stayed open.</span></a>
+            <a href="#spchecker"><strong>Built a service-pack checker for Encor</strong><span>The Rust and C# diagnostics agreed across 16 cases on 32-bit and 64-bit Windows, including cases where the files pointed to more than one answer.</span></a>
           </div>
         </aside>
       </div>
@@ -226,22 +226,23 @@
         <div class="career-case-grid">
           <article id="sales-recovery" class="career-case career-case-feature">
             <div class="career-case-copy">
-              <p class="career-status"><span></span>Customer recovery verified</p>
-              <h3>RDS Sales Rebuilder</h3>
-              <p>A grocery store had blank daily sales reports after several days of transactions landed together. I led the recovery of four business dates and worked from the original register journals and a database backup.</p>
+              <p class="career-status"><span></span>Encor database recovery</p>
+              <h3>Rebuilding daily sales from a combined store close</h3>
+              <p>Three days of daily sales reports were blank. Their transactions had landed in a later day’s close, leaving the store with one combined set of totals instead of an accurate breakdown by day.</p>
+              <p>I led the repair using the original register journals and an isolated copy of the Encor SQL database. I reconstructed each day separately, reconciled sales and payment totals in the lab, and prepared a rollback before applying the repair. Checkout stayed open during the repair. In the follow-up, I recorded that the store was balancing again.</p>
               <details>
-                <summary>Read the recovery and Rust case</summary>
-                <p>I rehearsed the repair on an isolated copy, prepared a rollback for each date, and compared the saved Department, Tender and Control reports with the verified results before returning the data. The live readback matched 204 repaired table fingerprints and 102 checks on neighboring dates. The store reported it was balancing. On-screen reports and downstream accounting were separate follow-up checks.</p>
-                <p>I’m separately building the next technician workflow in Rust. A lab run matched financial totals, and the native Electronic Journal displayed sample receipts from the rebuilt archive. Full native day close and report generation remain open for that version.</p>
+                <summary>How I verified the repair and what Rust does so far</summary>
+                <p>After applying the repair, I read the live SQL data back and compared it with the lab result. The repaired data matched across all four dates, and the checks on neighboring dates showed those tables were unchanged. On-screen report checks and downstream accounting were separate follow-up work.</p>
+                <p>RDS Sales Rebuilder’s Rust workflow is a separate build. In the lab it matched financial totals, and Encor displayed sample receipts from the rebuilt journal. The full day close and native report generation still need verification in Rust.</p>
               </details>
             </div>
             <figure class="career-receipt">
-              <figcaption>Four-day recovery · recorded checks</figcaption>
+              <figcaption>How I checked the recovery</figcaption>
               <dl>
-                <div><dt>Repaired dates</dt><dd>4</dd></div>
-                <div><dt>Repaired table readbacks</dt><dd>204</dd></div>
-                <div><dt>Neighboring table checks</dt><dd>102</dd></div>
-                <div><dt>Saved native reports matched</dt><dd>12</dd></div>
+                <div><dt>Trading days corrected</dt><dd>4</dd></div>
+                <div><dt>Saved Encor reports matched</dt><dd>12</dd></div>
+                <div><dt>SQL table checks on repaired days</dt><dd>204</dd></div>
+                <div><dt>SQL table checks on neighboring days</dt><dd>102</dd></div>
               </dl>
             </figure>
           </article>
@@ -252,7 +253,7 @@
             <p>I handle day-to-day NinjaOne administration for our office alongside helpdesk leadership and escalations. I build and maintain device policies, inventory checks, and PowerShell automations for distributed retail systems.</p>
             <details>
               <summary>Read the fleet automation case</summary>
-              <p>For one event-driven cleanup workflow, I archived the script, qualified the changed behavior, and watched a limited production rollout. The real event launched the automation and a post-run read confirmed the expected device field cleared. A remaining alert was still visible, so I held broader rollout pending a reset check.</p>
+              <p>I tested a network status automation on one live store system. A real Windows network event started the script, and I verified in NinjaOne that the device status field cleared. An alert stayed visible after the field changed, so the alert reset still needed a separate check before wider rollout.</p>
             </details>
             <figure class="career-receipt career-example">
               <figcaption>Production canary readback</figcaption>
