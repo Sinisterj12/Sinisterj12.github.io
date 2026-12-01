@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.2.0" />
+  <link rel="stylesheet" href="style.css?v=1.3.0" />
   <script src="assets/spotlight.js" defer></script>
   <script type="application/ld+json">
   {
@@ -153,7 +153,7 @@
         <div class="career-intro">
           <p class="career-kicker">James Clark · Wichita, Kansas</p>
           <h1 id="career-title">I keep grocery <em>systems running.</em></h1>
-          <p class="career-lead">I lead a grocery helpdesk and take escalations that cross point of sale, payments, Windows fleets, and SQL databases. I build tools and train technicians so the next person has a better place to start.</p>
+          <p class="career-lead">I lead a grocery helpdesk and take the escalations that cross NCR Encor point of sale, retail payments, Windows fleets, and SQL databases. I build tools and train technicians so the next person has a better place to start.</p>
           <p class="career-subtitle">18 years in retail POS. Self-taught in software and automation.</p>
           <div class="career-actions">
             <a class="button button-primary" href="#accomplishments">Explore the case studies</a>
@@ -168,10 +168,52 @@
           </div>
           <div class="career-evidence-list">
             <a href="#sales-recovery"><strong>4 business dates</strong><span>Store sales history restored and checked</span></a>
+            <a href="#ninjaone"><strong>NinjaOne fleet administration</strong><span>Production automation verified through its real trigger</span></a>
             <a href="#spchecker"><strong>16 cases, two architectures</strong><span>Rust and C# diagnostic results compared</span></a>
-            <a href="#ninjaone"><strong>Production canary</strong><span>Fleet automation verified through its real trigger</span></a>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section id="scope" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Operating scope</p>
+            <h2>What I own day to day</h2>
+          </div>
+          <p class="section-note">I manage the helpdesk, take the harder store escalations, and handle NinjaOne administration for our office.</p>
+        </div>
+
+        <div class="scope-board">
+          <div class="workload-grid">
+            <article>
+              <h3>People and daily operations</h3>
+              <p>Run the install calendar, daily operations meetings, technician workload, onboarding, PTO, timesheets, coaching, and customer de-escalation when pressure is high.</p>
+            </article>
+            <article>
+              <h3>Technical escalation</h3>
+              <p>I’m our office’s go-to for database repair and historical sales recovery. I also troubleshoot registers, pin pads, Windows servers, gateways and network failures, often with store staff and vendors on the same incident.</p>
+            </article>
+            <article>
+              <h3>Rollouts and compliance</h3>
+              <p>Coordinate payment and benefit changes, EBT/SNAP/WIC rule updates, processor migrations, card brand changes, overnight upgrades, and technician training.</p>
+            </article>
+            <article>
+              <h3>Systems and automation</h3>
+              <p>Administer NinjaOne and build fleet automations, dashboards, runbooks and AI-assisted workflows that make repeat work easier for the team.</p>
+            </article>
+          </div>
+
+          <div class="day-flow" aria-label="Typical operating flow">
+            <span>Orders</span>
+            <span>Install calendar</span>
+            <span>9am operations</span>
+            <span>Escalations</span>
+            <span>Vendor syncs</span>
+            <span>Tooling ideas</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -204,17 +246,7 @@
             </figure>
           </article>
 
-          <article id="spchecker" class="career-case">
-            <p class="career-status career-status-lab"><span></span>Rust preview · parity tested</p>
-            <h3>SPChecker</h3>
-            <p>Retail workstations and servers can contain files from different Encor releases. I built diagnostics that compare installed file evidence against a catalog and report when the evidence is ambiguous.</p>
-            <details>
-              <summary>Read the compatibility case</summary>
-              <p>The checker reports on register and server components separately. For the Rust CLI, I compared the verdicts, file paths and hashes against the C# checker. Sixteen cases backed by install packages passed on both x86 and x64, including mixed versions, conflicting evidence, and missing or changed files. Those checks covered disk evidence. Live SQL behavior is a separate qualification step.</p>
-            </details>
-          </article>
-
-          <article id="ninjaone" class="career-case">
+          <article id="ninjaone" class="career-case career-case-priority">
             <p class="career-status"><span></span>Production canary verified</p>
             <h3>NinjaOne fleet operations</h3>
             <p>I handle day-to-day NinjaOne administration for our office alongside helpdesk leadership and escalations. I build and maintain device policies, inventory checks, and PowerShell automations for distributed retail systems.</p>
@@ -222,6 +254,32 @@
               <summary>Read the fleet automation case</summary>
               <p>For one event-driven cleanup workflow, I archived the script, qualified the changed behavior, and watched a limited production rollout. The real event launched the automation and a post-run read confirmed the expected device field cleared. A remaining alert was still visible, so I held broader rollout pending a reset check.</p>
             </details>
+            <figure class="career-receipt career-example">
+              <figcaption>Production canary readback</figcaption>
+              <dl>
+                <div><dt>Real event triggered automation</dt><dd>Observed</dd></div>
+                <div><dt>Expected device field cleared</dt><dd>Verified</dd></div>
+                <div><dt>Remaining alert</dt><dd>Reset check open</dd></div>
+              </dl>
+            </figure>
+          </article>
+
+          <article id="spchecker" class="career-case career-case-priority">
+            <p class="career-status career-status-lab"><span></span>Rust preview · parity tested</p>
+            <h3>SPChecker</h3>
+            <p>Retail workstations and servers can contain files from different Encor releases. I built diagnostics that compare installed file evidence against a catalog and report when the evidence is ambiguous.</p>
+            <details>
+              <summary>Read the compatibility case</summary>
+              <p>The checker reports on register and server components separately. For the Rust CLI, I compared the verdicts, file paths and hashes against the C# checker. Sixteen cases backed by install packages passed on both x86 and x64, including mixed versions, conflicting evidence, and missing or changed files. Those checks covered disk evidence. Live SQL behavior is a separate qualification step.</p>
+            </details>
+            <figure class="career-receipt career-example">
+              <figcaption>Recorded Encor fixture result</figcaption>
+              <dl>
+                <div><dt>Server build</dt><dd>1.0.16.0</dd></div>
+                <div><dt>Matching candidates</dt><dd>SP3 and SP4</dd></div>
+                <div><dt>Disk verdict</dt><dd>Tie</dd></div>
+              </dl>
+            </figure>
           </article>
 
           <article id="gping" class="career-case">
@@ -231,6 +289,14 @@
             <details>
               <summary>Read the network diagnostics case</summary>
               <p>The portable Go candidate uses a second outside reference so a missed reply from one public host doesn’t automatically become an ISP outage. The technician gets a CSV with incident timing and a likely fault area to compare with payment and network logs. The portable candidate has recorded build, GUI and CSV checks.</p>
+              <figure class="career-receipt career-example">
+                <figcaption>How GPing compares the signals</figcaption>
+                <dl>
+                  <div><dt>Gateway and outside targets fail</dt><dd>Check local path</dd></div>
+                  <div><dt>Gateway replies, both outside targets fail</dt><dd>Check WAN path</dd></div>
+                  <div><dt>One outside target fails, other replies</dt><dd>Check target</dd></div>
+                </dl>
+              </figure>
             </details>
             <a class="career-text-link" href="https://github.com/Sinisterj12/Gping">View the public GPing repository →</a>
           </article>
@@ -242,18 +308,12 @@
             <details>
               <summary>Read the on-call case</summary>
               <p>The workflow gave teammates a shared place to acknowledge urgent messages and step in when one sat unanswered. It was one of my early AI-assisted builds. I learned by working on a real support problem with the people who had to use the result.</p>
+              <ol class="career-alert-flow" aria-label="After-hours alert workflow">
+                <li>Urgent voicemail arrives by email.</li>
+                <li>Apps Script posts the alert to Google Chat.</li>
+                <li>The team can acknowledge it or step in.</li>
+              </ol>
             </details>
-          </article>
-
-          <article id="integrations" class="career-case">
-            <p class="career-status"><span></span>Retail integration support</p>
-            <h3>Payments, partner systems and APIs</h3>
-            <p>I troubleshoot grocery integrations across the store, its data feeds, and the vendors on the other end. For a DoorDash rollout, I reproduced an SFTP authentication failure and took the exact error back to the partner team.</p>
-            <details>
-              <summary>More integration work</summary>
-              <p>I also work on Instacart inventory-feed support and S4 eXchange coordination. That work involves knowing when a store needs data sent out, when it needs information brought back into POS, and who owns each side of the handoff. My API work supports fleet management, CRM workflows, and Google Workspace automation.</p>
-            </details>
-            <a class="career-text-link" href="projects/doordash-sftp.html">Read the DoorDash SFTP case →</a>
           </article>
 
           <article id="pqmanager" class="career-case">
@@ -263,6 +323,23 @@
             <a class="career-text-link" href="https://github.com/Sinisterj12/PQManager">View the public PQManager repository →</a>
           </article>
         </div>
+        <aside id="integrations" class="career-partner-note" aria-labelledby="partner-title">
+          <h3 id="partner-title">Third-party grocery integrations</h3>
+          <p>Our team supports retail partners including DoorDash and Instacart. My part includes helping with file-transfer tests and vendor follow-up when needed. I also coordinate S4 eXchange work on the POS side and use APIs in fleet and helpdesk workflows.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="team" class="section section-alt" aria-labelledby="team-title">
+      <div class="container section-grid">
+        <div class="section-title-block">
+          <p class="section-label">Training and coverage</p>
+          <h2 id="team-title">Making the hard calls easier to hand off</h2>
+        </div>
+        <div class="section-copy">
+          <p>Some days I’m helping a new technician learn how to talk a store through a problem while I’m also taking the database and payment escalations. Carrying both gets heavy. I care about the person trying to close the store and the technician who wants to handle the next call with a little more confidence.</p>
+          <p>I recorded four customer-service training videos for the team. I also built a searchable third-party reference so technicians could find the right support route under pressure. Its starting catalogue covers 40 vendors and programs across retail POS, payments, loyalty, benefits, e-commerce, and store infrastructure.</p>
+        </div>
       </div>
     </section>
 
@@ -271,7 +348,7 @@
         <div>
           <p class="career-kicker">AI in my own practice</p>
           <h2 id="ai-practice-title">I learned by building for the helpdesk.</h2>
-          <p>I started experimenting with early GPT tools around the time I built our after-hours alert workflow. I taught myself scripting and application development on my own time and pay for the AI tools I use to learn and build. Today I use Codex and other coding agents across PowerShell, Python, Go and Rust.</p>
+          <p>The after-hours alert workflow was one of my early projects with GPT tools. I taught myself scripting and application development on my own time and pay for the AI tools I use to learn and build. Today I use Codex and other coding agents across PowerShell, Python, Go and Rust.</p>
           <p>My responsibility is to understand what the operator needs, define what safe behavior looks like, and decide whether the evidence supports putting a change into use.</p>
           <a class="career-text-link" href="proof-log.html">Read my build notes →</a>
         </div>
@@ -301,90 +378,11 @@
       </div>
     </section>
 
-    <section id="scope" class="section section-alt">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">Operating scope</p>
-            <h2>What I own day to day</h2>
-          </div>
-          <p class="section-note">I own several functions in one role: helpdesk leadership, database recovery, retail escalations, fleet administration and installations.</p>
-        </div>
-
-        <div class="scope-board">
-          <div class="scope-intro">
-            <h3>Support manager, escalation point, rollout coordinator, and internal tool builder.</h3>
-            <p>I lead from the middle of real operations: keeping technicians moving, helping stores through urgent issues, coordinating vendors, protecting payment workflows, and looking for the repeat problems that should become better systems.</p>
-          </div>
-
-          <div class="scope-metrics" aria-label="Workload snapshot">
-            <div>
-              <strong>Team lead</strong>
-              <span>Technician workload, coaching and escalation</span>
-            </div>
-            <div>
-              <strong>Multi-site</strong>
-              <span>Retail grocery systems and installations</span>
-            </div>
-            <div>
-              <strong>Tier-3</strong>
-              <span>Escalation for POS, payments, servers, pinpads, and networks</span>
-            </div>
-            <div>
-              <strong>Payments</strong>
-              <span>Secure payment workflow responsibility</span>
-            </div>
-          </div>
-
-          <div class="workload-grid">
-            <article>
-              <h3>People and daily operations</h3>
-              <p>Run the install calendar, daily operations meetings, technician workload, onboarding, PTO, timesheets, coaching, and customer de-escalation when pressure is high.</p>
-            </article>
-            <article>
-              <h3>Technical escalation</h3>
-              <p>I’m our office’s go-to for database repair and historical sales recovery. I also troubleshoot registers, pin pads, Windows servers, gateways and network failures, often with store staff and vendors on the same incident.</p>
-            </article>
-            <article>
-              <h3>Rollouts and compliance</h3>
-              <p>Coordinate payment and benefit changes, EBT/SNAP/WIC rule updates, processor migrations, card brand changes, overnight upgrades, and technician training.</p>
-            </article>
-            <article>
-              <h3>Systems and automation</h3>
-              <p>Administer NinjaOne and build fleet automations, dashboards, runbooks and AI-assisted workflows that make repeat work easier for the team.</p>
-            </article>
-          </div>
-
-          <div class="day-flow" aria-label="Typical operating flow">
-            <span>Orders</span>
-            <span>Install calendar</span>
-            <span>9am operations</span>
-            <span>Escalations</span>
-            <span>Vendor syncs</span>
-            <span>Tooling ideas</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="team" class="section section-alt" aria-labelledby="team-title">
-      <div class="container section-grid">
-        <div class="section-title-block">
-          <p class="section-label">Training and coverage</p>
-          <h2 id="team-title">Making the hard calls easier to hand off</h2>
-        </div>
-        <div class="section-copy">
-          <p>Some days I’m helping a new technician learn how to talk a store through a problem while I’m also taking the database and payment escalations. Carrying both gets heavy. I care about the person trying to close the store and the technician who wants to handle the next call with a little more confidence.</p>
-          <p>I recorded four customer service training videos for the team. I also built a searchable third-party reference so technicians could find the right support route under pressure. Its starting catalogue covers 40 vendors and programs across retail POS, payments, loyalty, benefits, e-commerce, and store infrastructure.</p>
-        </div>
-      </div>
-    </section>
-
     <section id="featured-build" class="section featured-build-section">
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="section-label">Featured build</p>
+            <p class="section-label">From the project library</p>
             <h2>RDSCore brings store and ticket context into one workspace.</h2>
           </div>
           <p class="section-note">A real CRM workspace direction shaped by live support pressure, shown with approved demo-data screenshots from the actual UI.</p>
@@ -740,7 +738,7 @@
           <article class="case-study-card filter-pos filter-public">
             <div class="case-study-head">
               <span class="project-type">Mini case study</span>
-              <span class="project-kind"><span class="pulse-dot green" title="Live in Production"></span>Production stability</span>
+              <span class="project-kind"><span class="pulse-dot blue"></span>Windows print support</span>
             </div>
             <h3>PQManager</h3>
             <p class="case-study-summary">A narrow utility built after a recurring NCR virtual terminal print queue problem kept interrupting real operations.</p>
@@ -755,7 +753,7 @@
               </div>
               <div>
                 <span>Proof</span>
-                <strong>Public repo plus years of stable production use with no repeat issue described here.</strong>
+                <strong>Public source and documentation for the print queue utility.</strong>
               </div>
               <div>
                 <span>Skill shown</span>
@@ -770,7 +768,7 @@
           <article class="case-study-card filter-workspace">
             <div class="case-study-head">
               <span class="project-type project-type-muted">Mini case study</span>
-              <span class="project-kind"><span class="pulse-dot green" title="Live in Production"></span>After-hours alerting</span>
+              <span class="project-kind"><span class="pulse-dot blue"></span>After-hours alerting</span>
             </div>
             <h3>Emergency Alert Workflow</h3>
             <p class="case-study-summary">A Google Apps Script and Chat workflow shaped around a real helpdesk accountability gap after hours.</p>
@@ -891,7 +889,7 @@
                 <span class="project-kind"><span class="pulse-dot amber" title="Prototype Concept"></span>Store data pipeline</span>
               </div>
               <h3>RDS Item Hub</h3>
-              <p>A starter architecture for nightly store item-master exports, HTTPS ingest, manifests, selected-field CSV downloads, and a central portal for support staff and future warehouse workflows.</p>
+              <p>A design for nightly store item exports, file intake, and selected-field CSV downloads for support staff.</p>
               <div class="tags">
                 <span>FastAPI</span>
                 <span>SQL Export</span>
@@ -902,7 +900,7 @@
             <article class="project-card compact-project-card internal-card filter-pos filter-ai">
               <div class="card-meta-row">
                 <span class="project-type project-type-muted">Private utility</span>
-                <span class="project-kind"><span class="pulse-dot green" title="Live in Production"></span>Dev stack control deck</span>
+                <span class="project-kind"><span class="pulse-dot blue"></span>Dev stack control deck</span>
               </div>
               <h3>Project Launcher</h3>
               <p>A Windows desktop launcher for starting, stopping, checking, and publicly exposing local dev stacks without burying the operator in fragile terminal commands.</p>
@@ -920,14 +918,14 @@
           <article class="project-card feature-card filter-pos filter-public">
             <div class="card-meta-row">
               <span class="project-type">Public repo</span>
-              <span class="project-kind"><span class="pulse-dot green" title="Live in Production"></span>Diagnostics service</span>
+              <span class="project-kind"><span class="pulse-dot blue"></span>Windows network diagnostics</span>
             </div>
             <h3>Gping</h3>
-            <p>A Windows-first Go monitor for isolating whether payment trouble is local to the store network, part of the general internet path, or tied to the payment transaction path.</p>
+            <p>A Windows Go monitor that records local and internet reachability during intermittent connectivity problems.</p>
             <div class="evidence-row compact-evidence" aria-label="Gping proof points">
               <div>
                 <span>Problem</span>
-                <strong>Payment trouble needs faster separation between store, internet, and processor paths</strong>
+                <strong>Technicians need a record of local and internet connectivity during intermittent problems</strong>
               </div>
               <div>
                 <span>Build</span>
@@ -937,7 +935,7 @@
             <div class="tags">
               <span>Go</span>
               <span>Network Monitor</span>
-              <span>Windows Service</span>
+              <span>Windows</span>
             </div>
             <div class="card-actions">
               <a href="https://github.com/Sinisterj12/Gping" target="_blank" rel="noreferrer">View Repo</a>
@@ -961,7 +959,7 @@
           <article class="project-card internal-card filter-workspace">
             <div class="card-meta-row">
               <span class="project-type project-type-muted">Private workflow</span>
-              <span class="project-kind"><span class="pulse-dot green" title="Live in Production"></span>Sheets OCR workflow</span>
+              <span class="project-kind"><span class="pulse-dot blue"></span>Sheets OCR workflow</span>
             </div>
             <h3>Sales Order OCR Extraction</h3>
             <p>A Google Sheets and Apps Script workflow I built to extract sales orders from different source formats and turn them into a clean, structured output. The larger goal is to feed asset tracking, inventory visibility, and CRM build-out instead of letting sales order data die inside PDFs.</p>
@@ -1052,11 +1050,11 @@
         </div>
         <div class="principles-grid">
           <article class="principle-card">
-            <h3>No fake confidence</h3>
+            <h3>Check the result</h3>
             <p>I do not guess when the system can prove it. Logs, tests, screenshots, receipts, runtime checks, and real operator feedback beat pretty assumptions.</p>
           </article>
           <article class="principle-card">
-            <h3>AI is leverage, not autopilot</h3>
+            <h3>Review what the agent changed</h3>
             <p>I let agents move fast, but I still define the target, review the result, and build guardrails so speed does not turn into chaos.</p>
           </article>
           <article class="principle-card">
@@ -1071,25 +1069,25 @@
       <div class="container field-notes-panel">
         <div>
           <p class="section-label">Field notes</p>
-          <h2>Real lessons from building with AI, not generic AI advice.</h2>
-          <p>As I collect cleaner examples, this becomes the place for short lived-through notes: what broke, what helped, what prompt pattern worked, what Codex or Antigravity handled well, and what needed human judgment.</p>
+          <h2>What I learned from the work</h2>
+          <p>Three examples of where the evidence changed what I did next.</p>
         </div>
-        <div class="field-note-slots" aria-label="Future field note categories">
+        <div class="field-note-slots" aria-label="Published field notes">
           <article>
-            <span>Prompt lesson</span>
-            <strong>How I got an agent unstuck or made the task clearer.</strong>
+            <span>SPChecker</span>
+            <strong><a href="proof-log.html#spchecker-tie">When two service packs match the same files</a></strong>
           </article>
           <article>
-            <span>Build lesson</span>
-            <strong>What failed in the repo, browser, GitHub, or runtime.</strong>
+            <span>Sales recovery</span>
+            <strong><a href="#sales-recovery">Checking repaired and neighboring business dates</a></strong>
           </article>
           <article>
-            <span>Operator lesson</span>
-            <strong>What real support work taught me about the tool.</strong>
+            <span>GPing</span>
+            <strong><a href="#gping">Distinguishing a missed reply from a WAN problem</a></strong>
           </article>
         </div>
         <div class="card-actions">
-          <a href="proof-log.html">Read the current proof log</a>
+          <a href="proof-log.html">Open the Proof Log</a>
         </div>
       </div>
     </section>
@@ -1328,6 +1326,10 @@
         const targetTab = sectionToTabMap[targetId];
         if (viewMode === 'dashboard' && targetTab && activeTab !== targetTab) {
           setTab(targetTab, false);
+        }
+        if (target.matches('.career-case')) {
+          const details = target.querySelector('details');
+          if (details) details.open = true;
         }
         requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
       };

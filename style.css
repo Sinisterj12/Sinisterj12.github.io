@@ -3821,11 +3821,12 @@ main, .site-footer {
 
 .career-case-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
 }
 
 .career-case {
+  grid-column: span 2;
   min-width: 0;
   padding: clamp(18px, 2.4vw, 27px);
   background: var(--career-surface);
@@ -3837,6 +3838,8 @@ main, .site-footer {
 .career-case:target {
   border-color: var(--career-cyan);
 }
+
+.career-case-priority { grid-column: span 3; }
 
 .career-case-feature {
   grid-column: 1 / -1;
@@ -3987,6 +3990,10 @@ body.dashboard-mode.tab-systems main > section#ai-practice {
   .career-case-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .career-case:not(.career-case-feature) {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 580px) {
@@ -4019,8 +4026,43 @@ html:has(body.career-home) {
   .career-home .tab-btn { padding: 6px 10px; }
 }
 
-.integration-detail .detail-hero-panel h1 {
-  max-width: 24ch;
-  text-wrap: balance;
-  font-size: clamp(2.3rem, 5vw, 3.8rem);
+.career-example {
+  margin-top: 16px;
+}
+
+.career-example dd {
+  text-align: right;
+}
+
+.career-alert-flow {
+  margin: 12px 0 0;
+  padding-left: 1.4rem;
+  color: var(--career-muted);
+}
+
+.career-alert-flow li + li {
+  margin-top: 5px;
+}
+
+.career-partner-note {
+  margin-top: 24px;
+  padding: 17px 0 0;
+  border-top: 1px solid var(--career-border);
+  scroll-margin-top: 10px;
+}
+
+.career-partner-note h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.career-partner-note p {
+  max-width: 76ch;
+  margin: 0;
+  color: var(--career-muted);
+}
+
+.career-home .field-note-slots a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }

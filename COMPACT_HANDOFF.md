@@ -62,3 +62,9 @@ Verified in Edge at 1440, 768, 390 and 320 px. Browser checks exercised case det
 ## Work portfolio research and first case page
 
 James clarified the site is about his work and how he does it. The local revision adds the DoorDash grocery SFTP case, bounded Instacart and S4 eXchange wording, a training and coverage section, and neutral contact copy. The DoorDash page is linked from the homepage and sitemap. Edge checks passed for the homepage-to-case and return path, including Focus View at desktop and narrow widths. Source comparisons, search terms and remaining evidence are in the ignored private source-materials folder. Do not publish raw work records. Continue with a real GPing capture, SPChecker output and an after-hours workflow illustration when public-safe source material is ready.
+
+## Evidence-based portfolio candidate
+
+Daily grocery POS work leads, then the four-day Sales Rebuilder case, NinjaOne and SPChecker. Team training, AI practice, GPing, PQManager and the project library provide the second layer. Partner support is one brief paragraph below the cases. Direct correspondence established a supporting role on DoorDash. The local-only standalone case was removed before publication. Field notes now link to actual evidence, and the SPChecker tie, GPing signal comparison and after-hours flow are documented illustrations. Retired older GPing production/service wording and unverified PQManager longevity wording.
+
+The private release evidence record names the source and scope for each priority. The retained public asset checklist still applies to any future screenshots. Release review uses the tracked candidate only. GitHub Pages serves main, so public verification follows authorized deployment.

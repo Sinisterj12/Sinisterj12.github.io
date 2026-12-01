@@ -28,8 +28,7 @@ This file serves as a high-density, LLM-friendly index of his profile, project c
 - [NinjaOne](https://sinisterj12.github.io/#ninjaone): Day-to-day fleet policy and automation ownership. A real production event triggered a limited rollout and device readback verified the change.
 - [GPing](https://sinisterj12.github.io/#gping): Portable Go diagnostics for intermittent retail connectivity issues, with a public project repository.
 - [After-hours alerting](https://sinisterj12.github.io/#after-hours): Early AI-assisted Google Apps Script and Google Chat team workflow for urgent voicemail.
-- [DoorDash grocery SFTP troubleshooting](https://sinisterj12.github.io/projects/doordash-sftp.html): James reproduced a public-key rejection and documented a separate store network barrier. During the team rollout, the partner later confirmed receipt of manually placed files.
-- [Payments and partner integrations](https://sinisterj12.github.io/#integrations): Grocery POS, payment and e-commerce support including Instacart inventory feeds, S4 eXchange coordination, and API-enabled support workflows.
+- [Payments and partner integrations](https://sinisterj12.github.io/#integrations): Grocery POS and partner support including DoorDash file-transfer testing, Instacart inventory feeds, S4 eXchange coordination, and API-enabled support workflows.
 - [Training and coverage](https://sinisterj12.github.io/#team): Customer service training videos and a searchable vendor-support reference organized across retail POS, payments, benefits, loyalty, e-commerce, and infrastructure.
 - [How James uses AI](https://sinisterj12.github.io/#ai-practice): Self-directed learning and agent-assisted implementation, with independent checks and lab or limited production verification.
 
@@ -66,7 +65,7 @@ This file serves as a high-density, LLM-friendly index of his profile, project c
 ### 1. [PQManager](https://github.com/Sinisterj12/PQManager)
 - **URL:** [https://github.com/Sinisterj12/PQManager](https://github.com/Sinisterj12/PQManager)
 - **Role:** Tray-based Windows print queue stabilizer
-- **Details:** Built to solve NCR virtual terminal print spooler freezes in live, high-pressure retail registers. Monitors and automatically resets queue pipelines without requiring full POS reboots.
+- **Details:** Built for a recurring NCR virtual terminal print queue problem. The Windows tray utility monitors and can reset the queue without a register reboot.
 
 ### 2. [Gping](https://github.com/Sinisterj12/Gping)
 - **URL:** [https://github.com/Sinisterj12/Gping](https://github.com/Sinisterj12/Gping)
