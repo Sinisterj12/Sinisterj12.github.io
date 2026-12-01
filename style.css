@@ -3416,7 +3416,8 @@ body.dashboard-mode main > section {
 body.dashboard-mode.tab-profile main > section.hero,
 body.dashboard-mode.tab-profile main > section.profile-signal-section,
 body.dashboard-mode.tab-profile main > section#about,
-body.dashboard-mode.tab-profile main > section#scope {
+body.dashboard-mode.tab-profile main > section#scope,
+body.dashboard-mode.tab-profile main > section#team {
   display: block !important;
   animation: fadeInSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -4016,4 +4017,10 @@ html:has(body.career-home) {
 
 @media (max-width: 580px) {
   .career-home .tab-btn { padding: 6px 10px; }
+}
+
+.integration-detail .detail-hero-panel h1 {
+  max-width: 24ch;
+  text-wrap: balance;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
 }
