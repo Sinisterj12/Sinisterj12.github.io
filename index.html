@@ -273,6 +273,14 @@
             </div>
 
             <div class="telemetry-stack">
+              <figure class="app-capture-figure">
+                <figcaption>
+                  <span>SalesRebuilder.exe v0.8.0 (Standalone Rust GUI)</span>
+                  <span class="exhibit-badge">Real App Capture</span>
+                </figcaption>
+                <img src="assets/portfolio-previews/salesrebuilder-ui.png" alt="Real window capture of Sales Rebuilder v0.8.0 standalone Rust GUI showing 3-step Store, Scratch, and Apply workflow" loading="lazy" decoding="async" width="920" height="665" />
+              </figure>
+
               <figure class="career-receipt">
                 <figcaption>
                   <span>Live 4-day recovery readback</span>
@@ -342,17 +350,28 @@
               <p>On <code>1.0.16.0</code>, MFS SP3 and SP4 ship identical DLLs and EXEs. Rather than guessing, the disk engine reports an explicit SP3/SP4 tie, then breaks the tie via SQL module and staged-SQL oracles when SQL is reachable. Offline verification spans 566/566 engine tests, 645/645 3-way field snapshot parity checks, and 16/16 x86/x64 component-base checks.</p>
             </details>
 
-            <figure class="career-receipt">
+            <figure class="app-capture-figure">
               <figcaption>
-                <span>Encor 1.0.16.0 SP3 vs SP4 disk tie + SQL tie-break</span>
-                <span class="exhibit-badge exhibit-badge-warn">Recorded Fixture</span>
+                <span>SPChecker.exe v2.2.10 Diagnostic Gauge</span>
+                <span class="exhibit-badge">Real App Capture</span>
               </figcaption>
-              <pre class="term-code"><span class="info">$ SPChecker.exe -Silent -Target MFS</span>
-BaseFamily   : 1.0.16.0 (MFS)
-DiskVerdict  : <span class="warn">TIE [SP3 | SP4]</span>  (identical runtime DLL/EXE SHA-256)
-DeployDB (6) : <span class="ok">ABO, ENCOR, FrontOff, ENCORTransaction, Service, Util OK</span>
-SqlOracle    : <span class="ok">RESOLVED -&gt; SP4</span> (TreatCashierAddFloat / TreatSafeLock)</pre>
+              <img src="assets/portfolio-previews/spchecker-ui.png" alt="Real window capture of RDS Encor SPChecker 2.2.10 Diagnostic Gauge UI" loading="lazy" decoding="async" width="596" height="563" />
             </figure>
+
+            <div class="sim-panel" id="spchecker-sim" aria-label="Interactive SPChecker verdict simulator">
+              <div class="sim-header">
+                <span class="sim-title">Interactive tie-breaker simulator</span>
+                <span class="sim-hint">Test how SPChecker handles ties &amp; drift</span>
+              </div>
+              <div class="sim-controls" role="group" aria-label="SPChecker scenarios">
+                <button type="button" class="sim-btn" data-sp-case="tie" aria-pressed="true">1.0.16.0 Disk Tie</button>
+                <button type="button" class="sim-btn" data-sp-case="sql" aria-pressed="false">Run SQL Oracle</button>
+                <button type="button" class="sim-btn" data-sp-case="drift" aria-pressed="false">Carryover / Drift</button>
+              </div>
+              <pre id="spchecker-sim-out" class="sim-output" aria-live="polite">BaseFamily  : 1.0.16.0 (MFS)
+DiskVerdict : TIE [MFS SP3 | MFS SP4] (identical DLL/EXE SHA-256)
+Action      : Preserve ambiguity — run live SQL oracle before patching.</pre>
+            </div>
 
             <div class="case-links-row">
               <a class="career-text-link" href="cases/spchecker.html">Read the SPChecker dossier →</a>
@@ -401,15 +420,12 @@ SqlOracle    : <span class="ok">RESOLVED -&gt; SP4</span> (TreatCashierAddFloat 
               <p>Inspecting live lane baselines revealed one lane running stock NCR <code>wphook.dll</code> (zero hooks) while sibling lanes ran a direct single-hook build with no Hook Manager present—meaning adding another hook or pushing a routine POS update would overwrite live store behavior.</p>
             </details>
 
-            <figure class="career-receipt">
+            <figure class="app-capture-figure">
               <figcaption>
-                <span>Register DRV32 hook mode &amp; copy-drift check</span>
-                <span class="exhibit-badge exhibit-badge-info">Architecture Illustration</span>
+                <span>S4HookChecker 1.1.1 (StagedOnly copy drift caught live)</span>
+                <span class="exhibit-badge">Real App Capture</span>
               </figcaption>
-              <pre class="term-code"><span class="info">DRV32\wphook.dll</span>  Mode: <span class="warn">DIRECT_SINGLE_HOOK</span> (No Hook Manager)
-Chain WPHOOK_01..16 : <span class="muted">Not active (single-hook override)</span>
-Copy-Drift Hash     : <span class="warn">MISMATCH</span> (ProgramData != WinPOS\DRV32)
-Upgrade Guardrail   : <span class="ok">Flagged before WinPOS patch</span></pre>
+              <img src="assets/portfolio-previews/s4hookchecker-ui.png" alt="Real window capture of RDS S4HookChecker 1.1.1 flagging ProgramData doubleup StagedOnly copy drift" loading="lazy" decoding="async" width="636" height="689" />
             </figure>
 
             <div class="case-links-row">
@@ -424,8 +440,30 @@ Upgrade Guardrail   : <span class="ok">Flagged before WinPOS patch</span></pre>
             <p>Intermittent pinpad and payment drops often clear before a technician remotes in. Standard continuous ping dumps either miss single-packet timeouts or flood logs without proving whether the store LAN or the ISP failed.</p>
             <p>I built a Windows diagnostic in Go (<a href="https://github.com/Sinisterj12/Gping" target="_blank" rel="noopener noreferrer">public GPing repo</a>) and refined a portable <code>2.0.0-rc.8</code> candidate (<code>go test ./...</code> and build verification passed). By comparing the local gateway against two independent outside targets, it outputs a 6-column Excel-safe CSV ledger (<code>Date, Time, Target, Status, Downtime, Note / Cause</code>) logging instant <code>TIMEOUT</code> and <code>RESTORED</code> transitions.</p>
 
+            <figure class="app-capture-figure">
+              <figcaption>
+                <span>GPing 2.0.0-rc.8 Dual-Probe Monitor (cropped panel)</span>
+                <span class="exhibit-badge">Real App Capture</span>
+              </figcaption>
+              <img src="assets/portfolio-previews/gping-ui.png" alt="Real window capture of GPing 2.0.0-rc.8 comparing local default gateway and outside internet reference" loading="lazy" decoding="async" width="1320" height="522" />
+            </figure>
+
+            <div class="sim-panel" id="gping-sim" aria-label="Interactive GPing fault isolator">
+              <div class="sim-header">
+                <span class="sim-title">Interactive dual-target fault isolator</span>
+                <span class="sim-hint">Toggle targets to test GPing diagnosis</span>
+              </div>
+              <div class="sim-controls" role="group" aria-label="GPing target states">
+                <button type="button" class="sim-btn" data-gp-target="gw" aria-pressed="true">Gateway: UP</button>
+                <button type="button" class="sim-btn" data-gp-target="ext1" aria-pressed="false">Outside 1 (1.1.1.1): DOWN</button>
+                <button type="button" class="sim-btn" data-gp-target="ext2" aria-pressed="false">Outside 2 (8.8.8.8): DOWN</button>
+              </div>
+              <pre id="gping-sim-out" class="sim-output" aria-live="polite">Diagnosis : WAN / ISP PATH OUTAGE (Local gateway replied; both outside targets failed)
+CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside targets failed (WAN)</pre>
+            </div>
+
             <details>
-              <summary>Signal decision logic &amp; 6-column CSV ledger format</summary>
+              <summary>View 6-column Excel-safe CSV ledger format</summary>
               <figure class="career-receipt">
                 <figcaption>
                   <span>Dual-target fault isolation &amp; CSV ledger schema</span>
@@ -1115,6 +1153,52 @@ Upgrade Guardrail   : <span class="ok">Flagged before WinPOS patch</span></pre>
       setViewMode(viewMode);
       scrollSpy();
       revealHashTarget();
+
+      // --- Interactive SPChecker Tie-Breaker Simulator ---
+      const spButtons = document.querySelectorAll('[data-sp-case]');
+      const spOut = document.getElementById('spchecker-sim-out');
+      const spCases = {
+        tie: "BaseFamily  : 1.0.16.0 (MFS)\nDiskVerdict : TIE [MFS SP3 | MFS SP4] (identical DLL/EXE SHA-256)\nAction      : Preserve ambiguity — run live SQL oracle before patching.",
+        sql: "BaseFamily  : 1.0.16.0 (MFS)\nSqlOracle   : RESOLVED -> MFS SP4 (TreatCashierAddFloat / TreatSafeLock)\nDeployDB(6) : ABO, ENCOR, FrontOff, ENCORTransaction, Service, Util OK",
+        drift: "BaseFamily  : 1.0.10.1 (MFS Patch)\nStatus      : INCOMPLETE_OR_DRIFTED (1/2) — stale TranRule.dll hash caught\nAction      : Block blind upgrade; stage exact carryover / hotfix remediation."
+      };
+      spButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-sp-case');
+          spButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (spOut && spCases[key]) spOut.textContent = spCases[key];
+        });
+      });
+
+      // --- Interactive GPing Dual-Target Fault Isolator ---
+      const gpButtons = document.querySelectorAll('[data-gp-target]');
+      const gpOut = document.getElementById('gping-sim-out');
+      const gpState = { gw: true, ext1: false, ext2: false };
+      const gpLabels = { gw: 'Gateway', ext1: 'Outside 1 (1.1.1.1)', ext2: 'Outside 2 (8.8.8.8)' };
+      const renderGpSim = () => {
+        if (!gpOut) return;
+        let msg = '';
+        if (!gpState.gw) {
+          msg = "Diagnosis : LOCAL LAN / CABLE FAULT (Gateway unreachable — check store switch/cable)\nCSV Row   : 2026-08-19, 14:12:04, 192.168.1.1, TIMEOUT, , Local gateway & outside targets failed (LAN)";
+        } else if (!gpState.ext1 && !gpState.ext2) {
+          msg = "Diagnosis : WAN / ISP PATH OUTAGE (Local gateway replied; both outside targets failed)\nCSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside targets failed (WAN)";
+        } else if (!gpState.ext1 || !gpState.ext2) {
+          const downTarget = !gpState.ext1 ? '1.1.1.1' : '8.8.8.8';
+          msg = `Diagnosis : SINGLE TARGET BLIP (${downTarget} missed reply; 2nd outside host healthy — NOT a WAN outage)\nCSV Row   : 2026-08-19, 14:12:04, ${downTarget}, TIMEOUT, , Secondary outside target replied (Single Target)`;
+        } else {
+          msg = "Diagnosis : PATH HEALTHY (Gateway + both outside references responding)\nCSV Row   : 2026-08-19, 14:12:41, 1.1.1.1, RESTORED, 37s, Gateway + outside targets healthy";
+        }
+        gpOut.textContent = msg;
+      };
+      gpButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-gp-target');
+          gpState[key] = !gpState[key];
+          btn.setAttribute('aria-pressed', String(gpState[key]));
+          btn.textContent = `${gpLabels[key]}: ${gpState[key] ? 'UP' : 'DOWN'}`;
+          renderGpSim();
+        });
+      });
     });
   </script>
 </body>
