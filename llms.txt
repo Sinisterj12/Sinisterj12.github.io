@@ -1,6 +1,6 @@
 # James Clark (DevBuddy)
 
-James Clark is a Technical Support Manager / POS Operations Lead in Wichita, Kansas, with 18 years in retail POS. His work spans grocery helpdesk leadership, NCR Encor SQL database recovery, NinjaOne fleet administration, retail payment and EBT/WIC rollouts, partner escalations, and AI-directed operational tooling.
+James Clark (DevBuddy / PromptCoder) is a Technical Support Manager / POS Operations Lead in Wichita, Kansas, with 18 years in retail POS. A self-taught vibe coder who adopted the PromptCoder handle before the term "vibe coding" popularized, he directs AI agents across Rust, Go, C#, PowerShell, Python, and Apps Script without writing syntax by hand—governing builds with reference fixtures, isolated labs, and bit-exact rollback gates. His work spans grocery helpdesk leadership, NCR Encor SQL database recovery, NinjaOne fleet administration, retail payment and EBT/WIC rollouts, partner escalations, and AI-directed operational tooling.
 
 - **Portfolio Website:** https://sinisterj12.github.io/
 - **GitHub Profile:** https://github.com/Sinisterj12
