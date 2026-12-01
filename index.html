@@ -51,8 +51,19 @@
         "Grocery POS support",
         "NCR Encor",
         "SQL database recovery",
+        "SQL Server Express",
         "NinjaOne fleet automation",
+        "NinjaOne MCP",
+        "SonicWALL",
         "Retail payment workflows",
+        "Fiserv",
+        "Worldpay",
+        "First Data",
+        "DoorDash",
+        "Instacart",
+        "AppCard",
+        "Nations Benefits",
+        "EBT and WIC",
         "SPChecker",
         "S4HookChecker",
         "RDS Sales Rebuilder",
@@ -178,8 +189,8 @@
               <span>Built a single-file diagnostic + &lt;160 KB NinjaOne script that catches 6-database schema drift and preserves identical-binary SP3/SP4 ties instead of guessing.</span>
             </a>
             <a href="#ninjaone">
-              <strong>Caught an unclosed alert during a live NinjaOne canary</strong>
-              <span>A real Windows network event fired the automation and cleared the target device field, yet an open alert proved the reset path still needed a gate before rollout.</span>
+              <strong>Engineered solo NinjaOne onboarding, live SQL space recovery &amp; canary gates</strong>
+              <span>Recovered 2.59 GB on a store 469 MB from the 10 GB SQL Express limit without closing lanes, diagnosed 80 store firewalls, built a read-only MCP server, and stopped a canary rollout over an unclosed alert.</span>
             </a>
           </div>
         </aside>
@@ -351,30 +362,30 @@ SqlOracle    : <span class="ok">RESOLVED -&gt; SP4</span> (TreatCashierAddFloat 
 
           <!-- NINJAONE FLEET OPERATIONS -->
           <article id="ninjaone" class="career-case">
-            <p class="career-status"><span></span>Production canary verified</p>
-            <h3>NinjaOne Fleet Operations: Stopping a rollout when the status cleared but the alert didn’t</h3>
-            <p>Alongside leading the helpdesk and taking escalations, I own day-to-day NinjaOne fleet administration for our office—building device policies, inventory checks, and PowerShell remediation automations for distributed store systems.</p>
-            <p>When deploying a new network-status automation, I refused a fleet-wide push and staged a single live store canary. A real Windows network event triggered the script and cleared the expected NinjaOne device field—but inspecting the full state showed the alert itself stayed open.</p>
+            <p class="career-status"><span></span>Fleet architecture · Live SQL &amp; canary verified</p>
+            <h3>NinjaOne Fleet Operations: Solo agent-managed onboarding, online SQL recovery &amp; firewall RCA</h3>
+            <p>I structured and staged our office’s NinjaOne fleet transition myself alongside AI agents—designing org/location/role hierarchies, agent-maintained onboarding tracking spreadsheets, a read-only GET-only <code>ninjaone-mcp</code> server (27/27 PowerShell + stdio JSON-RPC tests), and PowerShell remediation.</p>
+            <p>In production, an audit-first online script saved a store sitting 469 MB from SQL Express’s 10 GB crash limit (reclaiming 2.59 GB in 442 ms while checkout stayed open), a SonicWALL Gen 5 DNS-gleaning RCA audited 80 firewalls with a 12-FQDN slim whitelist, and a live canary caught an unclosed alert before wider rollout.</p>
 
             <details>
-              <summary>Why catching that open alert mattered</summary>
-              <p>An automation that clears a custom field while leaving a stale alert active creates false confidence for night/weekend technicians. Holding wider rollout after the canary readback prevented noisy or misleading fleet alerts until the alert-reset path could be verified separately.</p>
+              <summary>Read the canary gate, SQL Express recovery, and firewall RCA</summary>
+              <p><strong>Canary gate:</strong> A real Windows network event fired the script and cleared the device field, yet an active alert stayed open—so I held broader rollout until the alert-reset path was verified. <strong>SQL space recovery:</strong> Fail-closed EOD guards checked <code>SYS_PRM 382='0'</code> before truncating 190,272 report-history BLOB rows and running <code>DBCC SHRINKFILE</code> online.</p>
             </details>
 
             <figure class="career-receipt">
               <figcaption>
-                <span>Live store canary decision gate</span>
+                <span>Fleet automation &amp; canary readback</span>
                 <span class="exhibit-badge">Verified Readback</span>
               </figcaption>
               <dl>
-                <div><dt>Windows network event fired trigger</dt><dd>Observed</dd></div>
-                <div><dt>Target NinjaOne device field cleared</dt><dd>Verified</dd></div>
-                <div><dt>Active alert auto-reset</dt><dd>Remained open → Hold rollout</dd></div>
+                <div><dt>Online SQL Express recovery</dt><dd>9,771 → 7,177 MB (2.59 GB freed)</dd></div>
+                <div><dt>SonicWALL Gen 5 crash bypass</dt><dd>80 sites audited · 12-FQDN whitelist</dd></div>
+                <div><dt>NinjaOne MCP &amp; canary gate</dt><dd>GET-only OAuth · open alert caught</dd></div>
               </dl>
             </figure>
 
             <div class="case-links-row">
-              <a class="career-text-link" href="cases/ninjaone-fleet.html">Read the NinjaOne canary dossier →</a>
+              <a class="career-text-link" href="cases/ninjaone-fleet.html">Read the full NinjaOne &amp; MCP dossier →</a>
             </div>
           </article>
 
@@ -506,10 +517,33 @@ Upgrade Guardrail   : <span class="ok">Flagged before WinPOS patch</span></pre>
           </article>
         </div>
 
-        <!-- PARTNER INTEGRATIONS (intentionally normal-text aside, accurate attribution) -->
+        <!-- PARTNER INTEGRATIONS & THIRD-PARTY VENDOR ECOSYSTEM -->
         <aside id="integrations" class="career-partner-note" aria-labelledby="partner-title">
-          <h3 id="partner-title">Third-party grocery &amp; partner integrations</h3>
-          <p>Our team supports retail partner workflows including DoorDash, Instacart, and S4 eXchange. On the DoorDash grocery rollout, my part was supporting file-transfer testing—bringing in our feed specialist, verifying store-side connectivity and SFTP behavior, reporting exact public-key authentication errors, and coordinating follow-up while the broader scheduled feed and rollout stayed with teammates and partners. I also support Instacart inventory-feed coordination, S4 eXchange work on the POS side, and API workflows across NinjaOne fleet automation and internal helpdesk tools.</p>
+          <h3 id="partner-title">Third-party grocery integrations &amp; vendor ecosystem</h3>
+          <p>Our team supports retail partners including <strong>DoorDash</strong>, <strong>Instacart</strong>, and <strong>S4 eXchange</strong>. On the DoorDash grocery rollout, my part was supporting file-transfer testing—bringing in our feed specialist, verifying store-side connectivity and SFTP behavior, reporting exact public-key authentication errors, and coordinating follow-up while the broader scheduled feed and rollout stayed with teammates and partners. I also support Instacart inventory-feed coordination, S4 eXchange work on the POS side, and API workflows across NinjaOne fleet automation and internal helpdesk tools.</p>
+          <p style="margin-top: 0.75rem;">Across 18 years of grocery POS support and my searchable 40-vendor technician support reference, our daily escalation and vendor-coordination ecosystem spans:</p>
+          <div class="vendor-ecosystem-grid" aria-label="Supported third-party vendor categories">
+            <div class="vendor-group">
+              <h4>POS &amp; Store Operations</h4>
+              <p>NCR Encor, S4 / S4 eXchange, BRData, Storewise, AWG, Rice Lake, ESL Vusion / SES Imagotag, IPRO</p>
+            </div>
+            <div class="vendor-group">
+              <h4>Payments &amp; Processors</h4>
+              <p>Fiserv, Worldpay, First Data, Paysafe, Discover, Blackhawk, InComm</p>
+            </div>
+            <div class="vendor-group">
+              <h4>Benefits, EBT &amp; WIC</h4>
+              <p>Nations Benefits, State EBT &amp; WIC (OK, TX, NM), S3 Card</p>
+            </div>
+            <div class="vendor-group">
+              <h4>E-Commerce, Loyalty &amp; Data</h4>
+              <p>DoorDash (SFTP/connectivity support), Instacart (inventory feeds), AppCard, Freshop, ShopHero, Loyalty Lane, RSA America, Nielsen IQ</p>
+            </div>
+            <div class="vendor-group">
+              <h4>Remote, Firewall &amp; Infra</h4>
+              <p>NinjaOne, Vigilix, SonicWALL, Cybera / PDI, Acumera, Nex-Tech, Viking Guard</p>
+            </div>
+          </div>
         </aside>
       </div>
     </section>

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NinjaOne Fleet Operations Case Study | James Clark</title>
-  <meta name="description" content="How James Clark manages daily NinjaOne fleet administration, policy enforcement, and staged production canary gates for distributed grocery POS endpoints." />
+  <title>NinjaOne Fleet Operations, MCP &amp; Space Recovery | James Clark</title>
+  <meta name="description" content="How James Clark built solo, agent-managed NinjaOne fleet operations: tracking spreadsheets, online SQL Express 10 GB space recovery, SonicWALL DNS-gleaning RCA, read-only MCP tooling, and production canary gates." />
   <meta name="author" content="James Clark" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sinisterj12.github.io/cases/ninjaone-fleet.html" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="NinjaOne Fleet Operations Case Study | James Clark" />
-  <meta property="og:description" content="Controlled PowerShell fleet automation and a real production canary decision that caught an unclosed alert before wider rollout." />
+  <meta property="og:title" content="NinjaOne Fleet Operations, MCP &amp; Space Recovery | James Clark" />
+  <meta property="og:description" content="Solo agent-managed NinjaOne fleet onboarding, online SQL Express 10 GB remediation, SonicWALL 80-firewall DNS-gleaning RCA, and read-only MCP server." />
   <meta property="og:url" content="https://sinisterj12.github.io/cases/ninjaone-fleet.html" />
   <meta property="og:image" content="https://sinisterj12.github.io/assets/james-clark-brainstorming.jpg" />
   <link rel="icon" type="image/jpeg" href="../assets/james-clark-brainstorming.jpg" />
@@ -23,7 +23,7 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "NinjaOne Fleet Operations — Production Canary Verification",
+    "headline": "NinjaOne Fleet Operations, MCP Server & Online SQL Space Recovery",
     "url": "https://sinisterj12.github.io/cases/ninjaone-fleet.html",
     "dateModified": "2026-12-01",
     "author": {
@@ -31,7 +31,7 @@
       "name": "James Clark",
       "url": "https://sinisterj12.github.io/"
     },
-    "about": ["NinjaOne", "Fleet Automation", "PowerShell", "Retail POS Operations"]
+    "about": ["NinjaOne", "Fleet Automation", "PowerShell", "SQL Server Express", "SonicWALL", "MCP", "Retail POS Operations"]
   }
   </script>
 </head>
@@ -56,12 +56,14 @@
       <div class="container">
         <div class="detail-hero-panel">
           <a class="crumb-link" href="../index.html#ninjaone">← Back to case studies</a>
-          <h1 id="main-title" tabindex="-1">NinjaOne Fleet Operations: Why one canary stopped a wider rollout</h1>
-          <p>Running NinjaOne for a multi-store grocery support desk means balancing speed with safety. Here is how controlled canary gating works in practice—and what one real production event caught before hitting the rest of the fleet.</p>
+          <h1 id="main-title" tabindex="-1">NinjaOne Fleet Operations: Solo agent-managed onboarding, live SQL recovery &amp; firewall RCA</h1>
+          <p>Alongside running daily helpdesk escalations, I built and staged our office’s NinjaOne fleet transition myself using AI agents—from structured tracking sheets and org/role hierarchies to online SQL Express 10 GB remediation, SonicWALL crash root-cause analysis, and a read-only MCP server.</p>
           <div class="detail-meta-row">
             <span>Daily Fleet Administration</span>
-            <span>PowerShell Policies</span>
-            <span>Production Canary Verified</span>
+            <span>Agent-Maintained Tracking</span>
+            <span>Read-Only NinjaOne MCP</span>
+            <span>Online SQL Express Recovery</span>
+            <span>SonicWALL 80-Site Audit</span>
           </div>
         </div>
       </div>
@@ -71,54 +73,92 @@
       <div class="container detail-grid">
         <div>
           <article class="detail-card">
-            <h2>Operational context</h2>
-            <p>Alongside leading the helpdesk and taking escalations, I handle day-to-day NinjaOne administration for our office. That includes structuring device policies, building inventory and health checks (including deploying read-only diagnostics such as <code>SPChecker</code> across mixed Windows OS generations), and automating repetitive checks with PowerShell.</p>
+            <h2>1. Solo agent-managed fleet architecture &amp; tracking hub</h2>
+            <p>Transitioning distributed grocery stores off legacy remote-access tooling onto NinjaOne requires strict organization, location, device-role, and policy mapping so register lanes, MFS servers, and LFS controllers never inherit the wrong reboot or patching rules.</p>
+            <div class="detail-list">
+              <div>
+                <strong>Structured onboarding &amp; agent-maintained tracking</strong>
+                <span>Acting as the solo human administrator, I partnered with AI agents to design the org/location/role taxonomy (separating OS node classes from operational roles like MFS, LFS, and Lane), map Vigilix-to-NinjaOne migration steps, and maintain structured fleet-onboarding and qualification spreadsheets so no store state lives only in memory.</span>
+              </div>
+              <div>
+                <strong>Custom Read-Only NinjaOne MCP (<code>ninjaone-mcp</code>)</strong>
+                <span>To let coding and operations agents inspect device summaries, policies, alerts, and activities safely, I directed a GET-only NinjaOne MCP server backed by an OAuth 2.0 Monitoring client (Windows user-bound credential encryption), automatic 4 KB SHA-256 payload offloading, a fail-closed live mutation block, 27/27 PowerShell behavioral tests, and live Antigravity native read qualification.</span>
+              </div>
+            </div>
           </article>
 
           <article class="detail-card">
-            <h2>The production canary decision</h2>
-            <p>When rolling out an automated network-status remediation script, pushing directly to every store endpoint is how support desks create self-inflicted alert storms. Instead, I scoped the change to a single live store system and waited for a real Windows network event rather than trusting a synthetic success exit code.</p>
+            <h2>2. Online SQL Express 10 GB space recovery without stopping checkout</h2>
+            <p>Older Encor stores running SQL Server Express face a hard 10 GB database ceiling. When <code>dbo.RPT_HSTR</code> (binary report history BLOBs) bloats toward 10 GB, the database risks going down mid-day—yet running an unsafe shrink during EOD or stopping POS services disrupts live lanes.</p>
             <div class="detail-list">
               <div>
-                <strong>1. Real trigger observed</strong>
-                <span>A genuine Windows network event fired the automation on the canary endpoint as designed.</span>
+                <strong>Fail-closed online automation</strong>
+                <span>Built a dual-compatible script (Windows Server 2008 R2 / PowerShell 2.0 / SQL 2008 R2 through Server 2022 / PowerShell 7 / SQL 2022) that verifies EOD is idle (<code>SYS_PRM 382 = '0'</code>, zero active EOD steps, no <code>.FLG</code> locks), discovers logical file names dynamically via <code>sys.database_files</code>, truncates pure report-history BLOBs, and shrinks safely while registers keep ringing.</span>
               </div>
               <div>
-                <strong>2. Device field verified</strong>
-                <span>Readback inside NinjaOne confirmed the target custom device field updated and cleared cleanly.</span>
-              </div>
-              <div>
-                <strong>3. Open alert caught</strong>
-                <span>Checking the full alert panel revealed that the active NinjaOne alert itself stayed open after the field changed. Pushing that script fleet-wide would have left technicians staring at stale alerts while dashboards claimed systems were clear.</span>
-              </div>
-              <div>
-                <strong>4. Rollout held</strong>
-                <span>Kept the automation bounded and recorded the alert-reset check as an explicit prerequisite before wider deployment.</span>
+                <strong>Audit-first production proof</strong>
+                <span>Passed lab runs first, then ran <code>-AuditOnly</code> on a live store sitting at <code>9,771 MB</code> (only <code>469 MB</code> below the 10 GB crash limit). Approved remediation truncated <code>190,272</code> bloated rows in <code>442 ms</code>, shrank the physical DB to <code>7,177 MB</code> (<code>2.59 GB</code> reclaimed), and verified overnight EOD completed cleanly.</span>
               </div>
             </div>
+          </article>
+
+          <article class="detail-card">
+            <h2>3. SonicWALL Gen 5 DNS-gleaning crash RCA &amp; 12-FQDN whitelist</h2>
+            <p>When store SonicWALL firewalls began locking up and watchdog-rebooting under NinjaOne wildcard whitelists (<code>*.ninjarmm.com</code>), standard support advice didn’t explain why only older stores crashed.</p>
+            <div class="detail-list">
+              <div>
+                <strong>Root cause isolated</strong>
+                <span>Legacy SonicOS 5.8/5.9 (Gen 5 single-core hardware) relies on DNS Gleaning to resolve wildcard FQDN rules by inspecting every DNS response packet—spiking Core 0 to 100% CPU under dynamic cloud DNS traffic.</span>
+              </div>
+              <div>
+                <strong>80-site audit &amp; slim TCP-443 bypass</strong>
+                <span>Audited 80 store firewall models (36 Gen 6/7 supported vs. 44 legacy Gen 5 units requiring hardware upgrades) and engineered a minimal 12-FQDN, non-wildcard, outbound TCP-443-only whitelist that keeps Remote Control, File Manager, and Scripts operational without tripping DNS gleaning.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <h2>4. Production canary gate: Stopping a rollout when an alert stayed open</h2>
+            <p>When testing an automated network-status remediation script, I staged it on one live store system and waited for a real Windows network event. The trigger fired and cleared the target NinjaOne device field—but checking the full alert view showed the active alert itself stayed open. Holding wider rollout until the alert-reset path was checked prevented false-clear alerts across the fleet.</p>
           </article>
         </div>
 
         <aside class="detail-preview-panel">
           <figure class="career-receipt">
             <figcaption>
-              <span>Canary verification gate</span>
+              <span>Online SQL Express 10 GB remediation</span>
               <span class="exhibit-badge">Verified Readback</span>
             </figcaption>
             <dl>
-              <div><dt>Scope</dt><dd>Single live store endpoint</dd></div>
-              <div><dt>Trigger</dt><dd>Real Windows network event</dd></div>
-              <div><dt>Custom device field</dt><dd>Cleared (Verified)</dd></div>
-              <div><dt>Alert state</dt><dd>Remained visible</dd></div>
-              <div><dt>Decision</dt><dd>Hold wider rollout pending reset</dd></div>
+              <div><dt>Pre-repair DB size (audit)</dt><dd>9,771 MB (469 MB left)</dd></div>
+              <div><dt>Bloated report-history rows</dt><dd>190,272 truncated in 442 ms</dd></div>
+              <div><dt>Post-shrink DB size</dt><dd>7,177 MB (2.59 GB reclaimed)</dd></div>
+              <div><dt>POS checkout during run</dt><dd>Remained online</dd></div>
+              <div><dt>Overnight EOD verification</dt><dd>Completed cleanly</dd></div>
+            </dl>
+          </figure>
+
+          <figure class="career-receipt">
+            <figcaption>
+              <span>SonicWALL fleet audit &amp; NinjaOne MCP</span>
+              <span class="exhibit-badge exhibit-badge-info">Engineering Proof</span>
+            </figcaption>
+            <dl>
+              <div><dt>Store firewalls audited</dt><dd>80 (36 Gen 6/7 · 44 Gen 5)</dd></div>
+              <div><dt>Wildcard crash workaround</dt><dd>12 non-wildcard FQDNs (TCP 443)</dd></div>
+              <div><dt>MCP transport &amp; safety</dt><dd>GET-only OAuth · fail-closed mutation</dd></div>
+              <div><dt>MCP behavioral suite</dt><dd>27/27 PS + stdio JSON-RPC passed</dd></div>
+              <div><dt>Canary rollout decision</dt><dd>Held when alert stayed open</dd></div>
             </dl>
           </figure>
 
           <div class="tags">
             <span>NinjaOne</span>
-            <span>PowerShell</span>
+            <span>PowerShell 2.0–7.x</span>
+            <span>SQL Express 10 GB</span>
+            <span>SonicWALL RCA</span>
+            <span>MCP Server</span>
             <span>Canary Rollouts</span>
-            <span>Endpoint Telemetry</span>
           </div>
         </aside>
       </div>
