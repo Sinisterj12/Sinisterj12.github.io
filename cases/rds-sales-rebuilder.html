@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDS Sales Rebuilder Case Study | James Clark</title>
+  <meta name="description" content="How James Clark split a combined NCR Encor store close back into four trading days while checkout stayed open, and engineered a standalone onsite Rust rebuild and bit-exact rollback tool." />
+  <meta name="author" content="James Clark" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sinisterj12.github.io/cases/rds-sales-rebuilder.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="RDS Sales Rebuilder Case Study | James Clark" />
+  <meta property="og:description" content="Live four-day Encor SQL sales recovery plus standalone Map 3 onsite Rust architecture with PE IAT hooks and bit-exact lab rollback." />
+  <meta property="og:url" content="https://sinisterj12.github.io/cases/rds-sales-rebuilder.html" />
+  <meta property="og:image" content="https://sinisterj12.github.io/assets/james-clark-brainstorming.jpg" />
+  <link rel="icon" type="image/jpeg" href="../assets/james-clark-brainstorming.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=2.0.0" />
+  <script src="../assets/spotlight.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "RDS Sales Rebuilder — Live Encor Recovery & Onsite Rust Architecture",
+    "url": "https://sinisterj12.github.io/cases/rds-sales-rebuilder.html",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "name": "James Clark",
+      "url": "https://sinisterj12.github.io/"
+    },
+    "about": ["NCR Encor", "SQL Server recovery", "Rust", "PE IAT hooks", "Retail POS"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-title">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html#top">James Clark <span>DevBuddy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#accomplishments">Case Studies</a>
+        <a href="../index.html#scope">Daily Work</a>
+        <a href="../index.html#ai-practice">AI Method</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../proof-log.html">Proof Log</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="detail-main">
+    <section class="detail-hero">
+      <div class="container">
+        <div class="detail-hero-panel">
+          <a class="crumb-link" href="../index.html#sales-recovery">← Back to case studies</a>
+          <h1 id="main-title" tabindex="-1">RDS Sales Rebuilder: Splitting a combined Encor close without stopping checkout</h1>
+          <p>How I recovered four missing trading days for a live grocery store from original register journals—and why I later directed AI agents to build a standalone 32-bit Rust application with PE IAT isolation and bit-exact rollback.</p>
+          <div class="detail-meta-row">
+            <span>NCR Encor SQL Recovery</span>
+            <span>Live 4-Day Repair Verified</span>
+            <span>Map 3 Rust v0.8.0 Lab-Qualified</span>
+            <span>SQL Server 2008 R2+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container detail-grid">
+        <div>
+          <article class="detail-card">
+            <h2>1. The live store incident (Map 2 workflow)</h2>
+            <p>A grocery store had three consecutive days of blank daily sales reports. Instead of closing cleanly day by day, transactions from those trading days landed inside a later store close, leaving the retailer with one combined total and no way to reconcile daily departments, tenders, or deposits.</p>
+            <div class="detail-list">
+              <div>
+                <strong>Hard operational constraint</strong>
+                <span>Checkout could not shut down for a multi-hour historical repair. Register lanes stayed open while the historical data was repaired.</span>
+              </div>
+              <div>
+                <strong>Method</strong>
+                <span>Pulled the original register electronic journals and a database backup into an isolated SQL lab, split the combined period back into four distinct business dates, reconciled totals against the journals, and staged a rollback before applying changes.</span>
+              </div>
+              <div>
+                <strong>Live verification</strong>
+                <span>Post-apply SQL readbacks matched the lab baseline across 204 repaired table checks, 102 neighboring-date table checks confirmed zero unintended changes, and 12 saved native Encor reports matched. Store follow-up confirmed the store was balancing again.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <h2>2. Why we built the onsite Rust architecture (Map 3)</h2>
+            <p>Shuttling large SQL backups from a store server to an office lab server, rebuilding, and shuttling tables back wastes hours under pressure. I set a strict requirement for AI coding agents (Codex and Antigravity): build one standalone <code>i686</code> Rust binary (<code>SalesRebuilder.exe</code>) that runs directly on the store server while <code>POS_Srv_Manager</code> stays running.</p>
+            <div class="detail-list">
+              <div>
+                <strong>Under-15-second lightweight scratch clone</strong>
+                <span>Clones a clean scratch schema directly from the live store’s <code>FrontOff</code> catalogs so column definitions and stored procedures match the store’s exact Encor version without hardcoding schema guesses.</span>
+              </div>
+              <div>
+                <strong>Dynamic PE IAT boundary hooks on <code>TranRule.dll</code></strong>
+                <span>Instead of running legacy EOD batch files (<code>DOEOD.BAT</code> / <code>V8EOD.dll</code>), the worker isolates the store’s own <code>TranRule.dll</code> through multi-module PE Import Address Table hooks (returning <code>E_NOINTERFACE</code> for live COM/RSM interfaces) so journal replay cannot touch live lanes.</span>
+              </div>
+              <div>
+                <strong>Cross-version <code>sys.columns</code> transfer mapping</strong>
+                <span>Across 28 captured customer schemas (<code>1.0.5.0</code>–<code>1.0.16.0</code>), 44 of 51 transfer tables match while 7 vary by service pack. The Rust worker intersects <code>sys.columns</code> dynamically and targets SQL Server 2008 R2 (<code>compat 100</code>) without modern-only T-SQL functions.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <h2>3. Strict verification boundaries</h2>
+            <p>Keeping live evidence and lab qualification separate is non-negotiable:</p>
+            <div class="detail-list">
+              <div>
+                <strong>Live 4-day store repair</strong>
+                <span>Executed using the proven Map 2 recovery workflow, not the newer Rust EXE. On-screen report checks and downstream accounting reconciliation were separate follow-up tasks.</span>
+              </div>
+              <div>
+                <strong>Map 3 Rust <code>v0.8.0</code> lab proof</strong>
+                <span>Proven in isolated lab runs on both <code>1.0.16.0 SP12</code> (56 tables, 225 rows) and <code>1.0.14.0</code> (52 tables, 2,801 rows) across the full lifecycle: <code>Rebuild -&gt; ReviewApply -&gt; Apply -&gt; rpt* SQL verify -&gt; EJ verify -&gt; Bit-Exact Rollback</code> while <code>POS_Srv_Manager</code> stayed running. Earlier Rust checkpoints also verified lab financial comparison and sample journal receipt lookup; full field rollout across older Encor lines (<code>1.0.5.0</code>–<code>1.0.13.0</code>, <code>1.0.15.0</code>) remains gated behind per-version lab checks.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="detail-preview-panel">
+          <figure class="app-capture-figure">
+            <figcaption>
+              <span>SalesRebuilder.exe v0.8.0 (Standalone Rust GUI)</span>
+              <span class="exhibit-badge">Real App Capture</span>
+            </figcaption>
+            <img src="../assets/portfolio-previews/salesrebuilder-ui.png" alt="Real window capture of Sales Rebuilder v0.8.0 standalone Rust GUI" loading="lazy" decoding="async" width="920" height="665" />
+          </figure>
+
+          <figure class="career-receipt">
+            <figcaption>
+              <span>Live 4-day recovery readback</span>
+              <span class="exhibit-badge">Verified Readback</span>
+            </figcaption>
+            <dl>
+              <div><dt>Combined close split into</dt><dd>4 trading days</dd></div>
+              <div><dt>Repaired-date SQL checks</dt><dd>204 matched</dd></div>
+              <div><dt>Neighboring-date SQL checks</dt><dd>102 unchanged</dd></div>
+              <div><dt>Saved Encor reports matched</dt><dd>12</dd></div>
+              <div><dt>Live checkout status</dt><dd>Stayed open</dd></div>
+            </dl>
+          </figure>
+
+          <figure class="career-receipt">
+            <figcaption>
+              <span>Map 3 v0.8.0 lab apply &amp; rollback gate</span>
+              <span class="exhibit-badge exhibit-badge-warn">Lab Qualified</span>
+            </figcaption>
+            <dl>
+              <div><dt>1.0.16.0 SP12 lab full cycle</dt><dd>56 tables · bit-exact rollback</dd></div>
+              <div><dt>1.0.14.0 lab full cycle</dt><dd>52 tables · bit-exact rollback</dd></div>
+              <div><dt>POS_Srv_Manager during run</dt><dd>Running (zero lane stop)</dd></div>
+              <div><dt>EJ &amp; NRT carry integrity</dt><dd>ej_restored=True · dep_exact=True</dd></div>
+              <div><dt>Legacy versions (1.0.5–1.0.13, 1.0.15)</dt><dd>Gated for per-version lab tests</dd></div>
+            </dl>
+          </figure>
+
+          <div class="tags">
+            <span>Rust (i686)</span>
+            <span>SQL Server 2008 R2+</span>
+            <span>PE IAT Hooks</span>
+            <span>NCR Encor</span>
+            <span>Rollback Safety</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="container project-nav-ribbon" aria-label="Case study navigation">
+      <a href="../index.html#accomplishments" class="project-nav-link prev-link">
+        <span>← Portfolio</span>
+        <strong>All Case Studies</strong>
+      </a>
+      <a href="spchecker.html" class="project-nav-link next-link">
+        <span>Next Case Study →</span>
+        <strong>SPChecker Diagnostics</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>James Clark · DevBuddy · Wichita, KS</span>
+      <a href="../proof-log.html">Proof Log</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

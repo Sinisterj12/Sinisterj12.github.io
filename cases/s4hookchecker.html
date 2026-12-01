@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S4HookChecker Case Study | James Clark</title>
+  <meta name="description" content="How S4HookChecker inspects WinPOS DRV32\wphook.dll modes, WPHOOK_01..16 chains, ProgramData copy drift, and third-party upgrade hazards across retail registers." />
+  <meta name="author" content="James Clark" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sinisterj12.github.io/cases/s4hookchecker.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="S4HookChecker Case Study | James Clark" />
+  <meta property="og:description" content="Register hook-chain forensics and ProgramData-vs-DRV32 copy-drift detection built on the CLR 2.0 / NinjaOne pattern." />
+  <meta property="og:url" content="https://sinisterj12.github.io/cases/s4hookchecker.html" />
+  <meta property="og:image" content="https://sinisterj12.github.io/assets/james-clark-brainstorming.jpg" />
+  <link rel="icon" type="image/jpeg" href="../assets/james-clark-brainstorming.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=2.0.0" />
+  <script src="../assets/spotlight.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "S4HookChecker — Register Hook Chain & Copy-Drift Diagnostics",
+    "url": "https://sinisterj12.github.io/cases/s4hookchecker.html",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "name": "James Clark",
+      "url": "https://sinisterj12.github.io/"
+    },
+    "about": ["WinPOS", "S4 Hooks", "DLL Forensics", "C#", "PowerShell", "NinjaOne"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-title">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html#top">James Clark <span>DevBuddy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#accomplishments">Case Studies</a>
+        <a href="../index.html#scope">Daily Work</a>
+        <a href="../index.html#ai-practice">AI Method</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../proof-log.html">Proof Log</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="detail-main">
+    <section class="detail-hero">
+      <div class="container">
+        <div class="detail-hero-panel">
+          <a class="crumb-link" href="../index.html#s4hookchecker">← Back to case studies</a>
+          <h1 id="main-title" tabindex="-1">S4HookChecker: Catching silent register hook overwrites &amp; DRV32 copy drift</h1>
+          <p><code>SPChecker</code> verifies NCR’s official base and service-pack footprint. <code>S4HookChecker</code> is its twin sister diagnostic for everything NCR does not own inside <code>WinPOS\DRV32\wphook.dll</code> and <code>ProgramData\s4*</code>.</p>
+          <div class="detail-meta-row">
+            <span>Active Diagnostic Build (1.x)</span>
+            <span>Twin to SPChecker</span>
+            <span>CLR 2.0 &amp; PS 2.0–7.x</span>
+            <span>&lt;160 KB NinjaOne Pattern</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container detail-grid">
+        <div>
+          <article class="detail-card">
+            <h2>The hidden failure mode on retail checkout lanes</h2>
+            <p>Grocery registers frequently run third-party S4 hooks (loyalty, double-up food bucks, check processing, and custom tender integrations) wired through <code>WinPOS\DRV32\wphook.dll</code>. A standard WinPOS patch replaces stock NCR files, and several third-party installers intentionally leave DLLs in <code>C:\ProgramData\...</code> without copying them into <code>DRV32</code>—expecting manual post-install steps.</p>
+            <div class="detail-list">
+              <div>
+                <strong>1. <code>wphook.dll</code> mode classification</strong>
+                <span>Distinguishes Stock NCR, S4 Hook Manager chains, Direct Single S4 Hooks (running without a Hook Manager), backup files, and unknown binaries.</span>
+              </div>
+              <div>
+                <strong>2. Hook chain parsing (<code>WPHOOK_01..16</code>)</strong>
+                <span>Parses active chain configuration, execution flags (such as disable flags), explicit vs. relative paths, missing targets, and lingering staged DLLs.</span>
+              </div>
+              <div>
+                <strong>3. <code>ProgramData</code> vs. <code>DRV32</code> copy-drift detection</strong>
+                <span>Hashes the staged DLL inside <code>ProgramData</code> against the live copy inside <code>WinPOS\DRV32</code> so silent version mismatches surface immediately before a lane upgrade.</span>
+              </div>
+              <div>
+                <strong>4. Known upgrade &amp; crash hazard rules</strong>
+                <span>Encodes vendor README upgrade constraints (uninstall-first thresholds, legacy compiler crash builds, and MFS <code>SYS_PRM</code> hook-enablement checks) into automated pre-upgrade warnings.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="detail-preview-panel">
+          <figure class="app-capture-figure">
+            <figcaption>
+              <span>S4HookChecker 1.1.1 (StagedOnly copy drift caught live)</span>
+              <span class="exhibit-badge">Real App Capture</span>
+            </figcaption>
+            <img src="../assets/portfolio-previews/s4hookchecker-ui.png" alt="Real window capture of RDS S4HookChecker 1.1.1 flagging ProgramData doubleup StagedOnly copy drift" loading="lazy" decoding="async" width="636" height="689" />
+          </figure>
+
+          <figure class="career-receipt">
+            <figcaption>
+              <span>Day-zero forensic motivation (multi-lane mismatch)</span>
+              <span class="exhibit-badge exhibit-badge-warn">Field Baseline</span>
+            </figcaption>
+            <pre class="term-code"><span class="info">Lane 1 DRV32\wphook.dll</span> : <span class="ok">STOCK_NCR</span> (zero S4 hooks)
+<span class="info">Lane 2 DRV32\wphook.dll</span> : <span class="warn">DIRECT_SINGLE_HOOK</span> (152 KB)
+<span class="info">Lane 3 DRV32\wphook.dll</span> : <span class="warn">DIRECT_SINGLE_HOOK</span> (152 KB)
+Hook Manager Config    : <span class="warn">ABSENT</span> (adding 2nd hook clobbers)</pre>
+          </figure>
+
+          <div class="tags">
+            <span>WinPOS DRV32</span>
+            <span>SHA-256 Forensics</span>
+            <span>C# (CLR 2.0)</span>
+            <span>PowerShell</span>
+            <span>NinjaOne</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="container project-nav-ribbon" aria-label="Case study navigation">
+      <a href="ninjaone-fleet.html" class="project-nav-link prev-link">
+        <span>← Previous Case Study</span>
+        <strong>NinjaOne Fleet Operations</strong>
+      </a>
+      <a href="../index.html#projects" class="project-nav-link next-link">
+        <span>Portfolio Archive →</span>
+        <strong>All Tools &amp; Prototypes</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>James Clark · DevBuddy · Wichita, KS</span>
+      <a href="../proof-log.html">Proof Log</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
