@@ -1,80 +1,30 @@
 # James Clark (DevBuddy)
 
-James Clark is a Technical Support Manager in Wichita, Kansas, with 18 years in retail POS. His work spans SQL database recovery, payment and API integrations, fleet operations, technician leadership, and AI-assisted tooling.
+James Clark is a Technical Support Manager / POS Operations Lead in Wichita, Kansas, with 18 years in retail POS. His work spans grocery helpdesk leadership, NCR Encor SQL database recovery, NinjaOne fleet administration, retail payment and EBT/WIC rollouts, partner escalations, and AI-directed operational tooling.
 
-This file serves as a high-density, LLM-friendly index of his profile, project catalog, and technical competencies.
-
-- **Portfolio Website:** [https://sinisterj12.github.io/](https://sinisterj12.github.io/)
-- **GitHub Profile:** [https://github.com/Sinisterj12](https://github.com/Sinisterj12)
-- **Primary Contact:** [pctechclark@gmail.com](mailto:pctechclark@gmail.com)
+- **Portfolio Website:** https://sinisterj12.github.io/
+- **GitHub Profile:** https://github.com/Sinisterj12
+- **Primary Contact:** pctechclark@gmail.com
 
 ---
 
-## 🛠️ Technical Competencies & Toolbelt
+## Dedicated Case Study Dossiers
 
-- **Languages:** Rust, Python, Go, JavaScript/HTML/CSS, PowerShell, SQL
-- **Backend & APIs:** FastAPI, REST APIs, JSON APIs, Google Workspace APIs (Gmail, Sheets, Drive)
-- **Desktop & UI:** PySide6 (Qt for Python), Vanilla CSS/JS
-- **Infrastructure & Deployment:** Cloudflare (Workers, Pages), GitHub Pages, Windows Environment (registry, print queues)
-- **Agentic & AI Build Systems:** Codex App, Antigravity SDK, custom agent memory/closeout protocols
-- **Specialized Domains:** Retail POS architectures (NCR/Virtual Terminals), payment diagnostics, support ticket workflows, graph-style store relationship maps
+- **RDS Sales Rebuilder** (https://sinisterj12.github.io/cases/rds-sales-rebuilder.html):
+  - *Live Map 2 Recovery:* Split a combined Encor close back into four trading days from original register journals while store checkout stayed open (204 repaired SQL table readbacks, 102 neighboring checks, 12 saved native Encor reports matched).
+  - *Map 3 Onsite Rust App (v0.8.0, lab-qualified):* Standalone 32-bit Rust EXE using <15s lightweight scratch DB clone, dynamic multi-module PE IAT boundary hooks on TranRule.dll, dynamic sys.columns mapping across 51 transfer tables (SQL 2008 R2+ compat 100), and full-cycle Apply -> Verify -> Bit-Exact Rollback on 1.0.16.0 SP12 and 1.0.14.0 lab servers with POS_Srv_Manager running.
+- **SPChecker** (https://sinisterj12.github.io/cases/spchecker.html):
+  - Single-file C# diagnostic + <160 KB NinjaOne remote script (PowerShell 2.0–7.x, CLR 2.0) indexing 171 Encor releases across 21 base families (1.0.5.0–1.0.17.0), checking 6 DeployDB databases, passing 566/566 engine tests and 645/645 3-way snapshot parity checks, and preserving identical-binary ties (e.g. 1.0.16.0 MFS SP3/SP4) until SQL oracles break the tie.
+- **NinjaOne Fleet Operations** (https://sinisterj12.github.io/cases/ninjaone-fleet.html):
+  - Daily fleet administration plus a production canary case where a real Windows network event cleared the target device field while an open alert remained visible—halting wider rollout until the alert reset was verified.
+- **S4HookChecker** (https://sinisterj12.github.io/cases/s4hookchecker.html):
+  - Twin diagnostic to SPChecker classifying WinPOS DRV32\wphook.dll hook modes, parsing WPHOOK_01..16 chains, detecting ProgramData-vs-DRV32 copy drift, and flagging upgrade hazards.
 
----
+## Additional Work & Public Repositories
 
-## Selected case studies
-
-- [RDS Sales Rebuilder](https://sinisterj12.github.io/#sales-recovery): James rebuilt missing daily sales totals from original register journals and split a combined Encor close back into four trading days. Live SQL readback and 12 saved Encor reports matched the recovery checks. The separate Rust workflow matched lab financial totals and sample journal lookups. Its full day close and native reports remain open.
-- [SPChecker](https://sinisterj12.github.io/#spchecker): Encor version and service pack diagnostic. A Rust preview matched C# in 16 package-backed disk cases on each of x86 and x64. Live SQL is a separate qualification step.
-- [NinjaOne](https://sinisterj12.github.io/#ninjaone): Day-to-day fleet policy and automation ownership. A real production event triggered a limited rollout and device readback verified the change.
-- [GPing](https://sinisterj12.github.io/#gping): Portable Go diagnostics for intermittent retail connectivity issues, with a public project repository.
-- [After-hours alerting](https://sinisterj12.github.io/#after-hours): Early AI-assisted Google Apps Script and Google Chat team workflow for urgent voicemail.
-- [Payments and partner integrations](https://sinisterj12.github.io/#integrations): Grocery POS and partner support including DoorDash file-transfer testing, Instacart inventory feeds, S4 eXchange coordination, and API-enabled support workflows.
-- [Training and coverage](https://sinisterj12.github.io/#team): Customer service training videos and a searchable vendor-support reference organized across retail POS, payments, benefits, loyalty, e-commerce, and infrastructure.
-- [How James uses AI](https://sinisterj12.github.io/#ai-practice): Self-directed learning and agent-assisted implementation, with independent checks and lab or limited production verification.
-
-## Additional projects & systems map
-
-### 1. [RDSCore CRM Workspace](https://sinisterj12.github.io/projects/rdscore.html)
-- **Type:** Private CRM wrapper & support operations concept
-- **Core Stack:** FastAPI, NetworkX, search-first data mapping
-- **Problem:** Support context, stores, assets, vendor references, and ticket histories are fragmented during live escalations.
-- **Solution:** A unified dashboard presenting store nodes, ticket momentum boards, active status signals, and graph-style network diagnostics.
-
-### 2. [AuditME / CodexSystem](https://sinisterj12.github.io/projects/auditme-codexsystem.html)
-- **Type:** Developer operations & agent memory workflow
-- **Core Stack:** Local filesystem hooks, task/continuation manifests, verification templates
-- **Problem:** Long AI-assisted development sessions drift, lose context, skip runtime verification, or create messy handoffs.
-- **Solution:** A checklist-driven, review-laddered checkpoint system that tracks manual/automated verification receipts and maintains repository state continuity.
-
-### 3. [GThreads Case Workspace](https://sinisterj12.github.io/projects/gthreads.html)
-- **Type:** Local-first email support organizer
-- **Core Stack:** Gmail API, local storage cache
-- **Problem:** Complex client escalations are buried inside long, unorganized Gmail threads and forwarded tickets.
-- **Solution:** Intercepts and overlays support threads into structured cases with inline operator notes and custom status indicators.
-
-### 4. [Project Launcher](https://sinisterj12.github.io/projects/project-launcher.html)
-- **Type:** Desktop control console for local runtimes
-- **Core Stack:** PySide6, Cloudflare tunnels, status telemetry checks
-- **Problem:** Managing start, check, tunnel exposure, and stop commands for multiple local projects in raw terminal shells is error-prone.
-- **Solution:** A clean Windows desktop launcher that handles local servers, monitors health endpoints, manages public sharing states, and ensures absolute cleanup.
-
----
-
-## 📦 Open-Source & Public Repositories
-
-### 1. [PQManager](https://github.com/Sinisterj12/PQManager)
-- **URL:** [https://github.com/Sinisterj12/PQManager](https://github.com/Sinisterj12/PQManager)
-- **Role:** Tray-based Windows print queue stabilizer
-- **Details:** Built for a recurring NCR virtual terminal print queue problem. The Windows tray utility monitors and can reset the queue without a register reboot.
-
-### 2. [Gping](https://github.com/Sinisterj12/Gping)
-- **URL:** [https://github.com/Sinisterj12/Gping](https://github.com/Sinisterj12/Gping)
-- **Role:** Windows network diagnostics
-- **Details:** Public network diagnostic project. The portable Go candidate compares local and outside connectivity and records drop and restoration events.
-
----
-
-## 📝 Proof Log & Build Journals
-
-### [Proof Log](https://sinisterj12.github.io/proof-log.html)
-- **Details:** The chronological build log containing verification runs, Lighthouse scores, mobile layout fixes, and lessons learned while building other support systems.
+- **GPing** (https://github.com/Sinisterj12/Gping): Public Go/Windows network diagnostic tool + 2.0.0-rc.8 portable candidate comparing local gateway and two outside targets with a 6-column Excel-safe drop ledger.
+- **PQManager** (https://github.com/Sinisterj12/PQManager): Public Windows tray utility for monitoring and restoring stalled NCR virtual-terminal print queues without rebooting registers.
+- **After-Hours Emergency Alerts** (https://sinisterj12.github.io/#after-hours): Early AI-assisted Google Apps Script + Google Chat workflow bringing urgent voicemails into a shared team acknowledgment space.
+- **Third-Party Grocery Integrations** (https://sinisterj12.github.io/#integrations): Team support for DoorDash (supporting SFTP testing, connectivity, auth error triage), Instacart inventory feeds, S4 eXchange coordination, and fleet/helpdesk APIs.
+- **Team Training & Reference** (https://sinisterj12.github.io/#team): Four recorded customer-service training videos and a searchable 40-vendor support reference across Retail POS, Payments, Loyalty, Benefits, E-Commerce, and Infrastructure.
+- **Prototypes & Proof Log**: `proof-log.html`, `projects/rdscore.html`, `projects/auditme-codexsystem.html`, `projects/gthreads.html`, `projects/project-launcher.html`.

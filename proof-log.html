@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proof Log | James Clark DevBuddy</title>
-  <meta name="description" content="A public build journal for James Clark / DevBuddy showing AI-assisted support tooling, operational systems, proof checks, and project progress." />
+  <title>Proof Log | James Clark</title>
+  <meta name="description" content="A public build journal for James Clark / DevBuddy showing AI-assisted support tooling, lab qualification gates, parity suites, and public-safe engineering proof." />
   <meta name="author" content="James Clark" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sinisterj12.github.io/proof-log.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Proof Log | James Clark DevBuddy" />
-  <meta property="og:description" content="Build journal for AI-assisted support tooling, POS operations systems, and proof-oriented project work." />
+  <meta property="og:title" content="Proof Log | James Clark" />
+  <meta property="og:description" content="Build journal for AI-assisted support tooling, POS operations systems, and verification gates." />
   <meta property="og:url" content="https://sinisterj12.github.io/proof-log.html" />
   <meta property="og:image" content="https://sinisterj12.github.io/assets/james-clark-brainstorming.jpg" />
   <link rel="icon" type="image/jpeg" href="assets/james-clark-brainstorming.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2.0.0" />
   <script src="assets/spotlight.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "url": "https://sinisterj12.github.io/proof-log.html",
-    "name": "Proof Log - James Clark DevBuddy",
+    "name": "Proof Log — James Clark",
     "dateModified": "2026-12-01",
     "description": "Public build journal for James Clark's AI-assisted support tooling, proof checks, and operational systems work.",
     "author": {
@@ -37,16 +37,16 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#top">Skip to main content</a>
+  <a class="skip-link" href="#main-title">Skip to main content</a>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="index.html#top">DevBuddy<span>James Clark</span></a>
-      <nav class="nav">
-        <a href="index.html#about">About</a>
-        <a href="index.html#systems-map">Map</a>
-        <a href="index.html#tools">Tools</a>
+      <a class="brand" href="index.html#top">James Clark <span>DevBuddy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#accomplishments">Case Studies</a>
+        <a href="index.html#scope">Daily Work</a>
+        <a href="index.html#ai-practice">AI Method</a>
         <a href="index.html#projects">Projects</a>
-        <a href="proof-log.html">Proof Log</a>
+        <a href="proof-log.html" class="active-link">Proof Log</a>
         <a class="nav-cta" href="index.html#contact">Contact</a>
       </nav>
     </div>
@@ -56,14 +56,14 @@
     <section class="detail-hero">
       <div class="container">
         <div class="detail-hero-panel">
-          <a class="crumb-link" href="index.html#projects">Back to portfolio</a>
-          <h1>Proof Log</h1>
-          <p>A public build journal for the kind of work that does not always fit neatly into a finished-project card. The point is to show how support pressure turns into tools, what is being tested, and what proof keeps the work honest.</p>
+          <a class="crumb-link" href="index.html#projects">← Back to portfolio</a>
+          <h1 id="main-title" tabindex="-1">Proof Log</h1>
+          <p>A chronological engineering log documenting how real grocery POS problems become verified tools, what tests passed, and where live vs. lab boundaries sit.</p>
           <div class="detail-meta-row">
-            <span>Build journal</span>
-            <span>AI-assisted workflow</span>
-            <span>Support operations</span>
-            <span>Public-safe proof</span>
+            <span>Build Journal</span>
+            <span>Lab &amp; Parity Gates</span>
+            <span>AI Agent Accountability</span>
+            <span>Public-Safe Proof</span>
           </div>
         </div>
       </div>
@@ -72,100 +72,78 @@
     <section class="section">
       <div class="container proof-log-grid">
         <div class="proof-feed">
+          <article id="rebuilder-lab-proof" class="proof-entry">
+            <time datetime="2026-12-01">December 1, 2026</time>
+            <span class="proof-type">Lab qualification</span>
+            <h2>RDS Sales Rebuilder v0.8.0: Full-cycle Apply and bit-exact Rollback in lab</h2>
+            <p>Verified the Map 3 standalone 32-bit Rust architecture across both <code>1.0.16.0 SP12</code> (56 tables, 225 rows) and <code>1.0.14.0</code> (52 tables, 2,801 rows) lab environments while <code>POS_Srv_Manager</code> stayed running.</p>
+            <dl>
+              <div>
+                <dt>Isolation mechanism</dt>
+                <dd>Lightweight &lt;15s scratch DB clone + dynamic multi-module PE IAT boundary hooks on <code>TranRule.dll</code>.</dd>
+              </div>
+              <div>
+                <dt>Schema compatibility</dt>
+                <dd>Dynamic <code>sys.columns</code> intersection across 51 transfer tables, targeting SQL Server 2008 R2+ (<code>compat 100</code>).</dd>
+              </div>
+              <div>
+                <dt>Boundary</dt>
+                <dd>Live store 4-day recovery used the Map 2 workflow. Older Encor versions (<code>1.0.5.0</code>–<code>1.0.13.0</code>, <code>1.0.15.0</code>) remain gated for per-version lab runs.</dd>
+              </div>
+            </dl>
+            <div class="card-actions">
+              <a href="cases/rds-sales-rebuilder.html">Open Sales Rebuilder dossier</a>
+            </div>
+          </article>
+
+          <article id="s4hook-day0" class="proof-entry">
+            <time datetime="2026-12-01">December 1, 2026</time>
+            <span class="proof-type">Diagnostic architecture</span>
+            <h2>S4HookChecker: Catching DRV32 hook overrides and copy drift</h2>
+            <p>Built on the twin CLR 2.0 / <code>&lt;160 KB</code> NinjaOne script pattern proven in <code>SPChecker</code>. Classifies <code>DRV32\wphook.dll</code> modes, parses <code>WPHOOK_01..16</code> chains, and hashes <code>ProgramData</code> vs. <code>WinPOS\DRV32</code> to expose copy drift before register patches run.</p>
+            <div class="card-actions">
+              <a href="cases/s4hookchecker.html">Open S4HookChecker dossier</a>
+            </div>
+          </article>
+
           <article id="spchecker-tie" class="proof-entry">
-            <p class="section-label">Field notes · December 2026</p>
-            <h2>Testing a diagnostic when two answers look right</h2>
-            <p>Some Encor packages share binaries. A version check can look convincing while several service packs fit the same file evidence. That matters when a technician is deciding what to install next.</p>
-            <p>For the Rust SPChecker preview, I compared the results with the C# checker on install-package cases across x86 and x64. I checked the verdicts, paths and hashes, including a case where the file evidence left two releases tied. The disk result needed to preserve that ambiguity. Any conclusion about the state of an installed SQL database needed its own check.</p>
-            <a class="button button-secondary" href="index.html#spchecker">See the SPChecker case</a>
+            <time datetime="2026-11-30">November 30, 2026</time>
+            <span class="proof-type">Parity &amp; ambiguity</span>
+            <h2>SPChecker v2.2.10: Testing a diagnostic when two answers look right</h2>
+            <p>Some Encor service packs share identical runtime binaries (such as <code>1.0.16.0</code> MFS SP3 and SP4). Rather than forcing a guess, SPChecker preserves the disk tie and breaks it via SQL module oracles when SQL is reachable—backed by 566/566 engine tests, 645/645 3-way snapshot parity checks, and 6-DB <code>DeployDB</code> validation across 171 indexed releases.</p>
+            <div class="card-actions">
+              <a href="cases/spchecker.html">Open SPChecker dossier</a>
+            </div>
+          </article>
+
+          <article class="proof-entry">
+            <time datetime="2026-08-19">August 19, 2026</time>
+            <span class="proof-type">Field candidate</span>
+            <h2>GPing 2.0.0-rc.8: 6-column Excel-safe drop ledger</h2>
+            <p>Refined the portable Go monitor to compare the local gateway against two outside targets, separating local network faults from WAN drops and logging instant 1-missed-probe <code>TIMEOUT</code> / <code>RESTORED</code> transitions across six spreadsheet-safe columns (<code>go test ./...</code> and build checks passed).</p>
+            <div class="card-actions">
+              <a href="index.html#gping">See GPing exhibit</a>
+            </div>
           </article>
 
           <article class="proof-entry">
             <time datetime="2026-06-09">June 9, 2026</time>
-            <span class="proof-type">Portfolio proof pass</span>
-            <h2>Turned the homepage into an operational profile</h2>
-            <p>Added richer project framing, sanitized monitor previews, a project status dashboard, a profile-forward contact card, crawler metadata, and visible proof links.</p>
-            <dl>
-              <div>
-                <dt>Problem</dt>
-                <dd>The site looked better, but still needed stronger proof that the work is active and operational.</dd>
-              </div>
-              <div>
-                <dt>Build</dt>
-                <dd>Added proof sections, detail-page pathways, live contact handoff, and public-safe project framing.</dd>
-              </div>
-              <div>
-                <dt>Tools</dt>
-                <dd>Codex, GitHub, browser inspection, static checks, schema checks, and GitHub Pages verification.</dd>
-              </div>
-              <div>
-                <dt>Proof</dt>
-                <dd>Live site returned 200, GitHub Pages built, CodeRabbit passed, JSON-LD parsed, and live crawler files checked.</dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="proof-entry">
-            <time datetime="2026-06-09">June 9, 2026</time>
-            <span class="proof-type">Project depth pass</span>
-            <h2>Added public project detail pages</h2>
-            <p>Created deeper pages for RDSCore, AuditME / CodexSystem, GThreads, and Project Launcher so people can understand the systems without needing private screenshots or internal data.</p>
-            <dl>
-              <div>
-                <dt>Problem</dt>
-                <dd>One homepage can show direction, but recruiters, collaborators, and AI teams need clearer project-specific context.</dd>
-              </div>
-              <div>
-                <dt>Build</dt>
-                <dd>Added dedicated pages with problem, current status, system shape, proof model, and skills shown.</dd>
-              </div>
-              <div>
-                <dt>Privacy</dt>
-                <dd>Used sanitized mock panels and public-safe descriptions instead of exposing customer or internal workflow data.</dd>
-              </div>
-              <div>
-                <dt>Next proof</dt>
-                <dd>Replace abstract panels with sanitized screenshots when safe source captures are available.</dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="proof-entry">
-            <time datetime="2026-06-08">June 8, 2026</time>
-            <span class="proof-type">Live launch pass</span>
-            <h2>Merged the portfolio redesign to GitHub Pages</h2>
-            <p>Merged the branch into main after desktop and mobile screenshot checks, link checks, crawler-file checks, and PR review status checks.</p>
-            <dl>
-              <div>
-                <dt>Problem</dt>
-                <dd>The previous page did not clearly show James Clark, DevBuddy, support operations, and AI-assisted systems in one professional story.</dd>
-              </div>
-              <div>
-                <dt>Build</dt>
-                <dd>Added the portrait, workload scope, systems map, tool bench, project proof, fit section, and contact profile.</dd>
-              </div>
-              <div>
-                <dt>Proof</dt>
-                <dd>GitHub Pages built successfully, public site returned 200, CodeRabbit passed, and live robots/sitemap content was verified.</dd>
-              </div>
-              <div>
-                <dt>Outcome</dt>
-                <dd>The live site now positions the work around AI support tooling, POS operations, and internal systems.</dd>
-              </div>
-            </dl>
+            <span class="proof-type">Prototype dossiers</span>
+            <h2>Added public project detail pages for internal concepts</h2>
+            <p>Created public-safe pages for RDSCore CRM Workspace, AuditME / CodexSystem, GThreads, and Project Launcher with demo-data captures and strict separation between prototypes and production tools.</p>
           </article>
         </div>
 
         <aside class="proof-sidebar">
-          <p class="section-label">What counts as proof</p>
+          <p class="section-label">Verification bar</p>
           <h2>Receipts over claims.</h2>
-          <p>This log is for practical evidence: public repos, screenshots, runtime checks, GitHub state, verified links, schema checks, and project notes that make the work easier to inspect later.</p>
+          <p>Every entry separates what ran on a live store, what passed in an isolated lab, and what remains an internal prototype or open gate.</p>
           <div class="tags">
-            <span>Runtime checks</span>
-            <span>GitHub state</span>
-            <span>Live site proof</span>
-            <span>Sanitized screenshots</span>
-            <span>AI build notes</span>
+            <span>Bit-exact rollback</span>
+            <span>Parity suites</span>
+            <span>Canary gates</span>
+            <span>Clean exports</span>
+            <span>Public-safe logs</span>
           </div>
           <div class="card-actions">
             <a href="index.html#contact">Contact James</a>
@@ -177,7 +155,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>James Clark · DevBuddy</span>
+      <span>James Clark · DevBuddy · Wichita, KS</span>
       <a href="mailto:pctechclark@gmail.com">pctechclark@gmail.com</a>
       <a href="https://github.com/Sinisterj12" target="_blank" rel="me noreferrer">GitHub</a>
       <a href="index.html#projects">Projects</a>

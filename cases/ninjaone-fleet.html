@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NinjaOne Fleet Operations Case Study | James Clark</title>
+  <meta name="description" content="How James Clark manages daily NinjaOne fleet administration, policy enforcement, and staged production canary gates for distributed grocery POS endpoints." />
+  <meta name="author" content="James Clark" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sinisterj12.github.io/cases/ninjaone-fleet.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="NinjaOne Fleet Operations Case Study | James Clark" />
+  <meta property="og:description" content="Controlled PowerShell fleet automation and a real production canary decision that caught an unclosed alert before wider rollout." />
+  <meta property="og:url" content="https://sinisterj12.github.io/cases/ninjaone-fleet.html" />
+  <meta property="og:image" content="https://sinisterj12.github.io/assets/james-clark-brainstorming.jpg" />
+  <link rel="icon" type="image/jpeg" href="../assets/james-clark-brainstorming.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=2.0.0" />
+  <script src="../assets/spotlight.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "NinjaOne Fleet Operations — Production Canary Verification",
+    "url": "https://sinisterj12.github.io/cases/ninjaone-fleet.html",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "name": "James Clark",
+      "url": "https://sinisterj12.github.io/"
+    },
+    "about": ["NinjaOne", "Fleet Automation", "PowerShell", "Retail POS Operations"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-title">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html#top">James Clark <span>DevBuddy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#accomplishments">Case Studies</a>
+        <a href="../index.html#scope">Daily Work</a>
+        <a href="../index.html#ai-practice">AI Method</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../proof-log.html">Proof Log</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="detail-main">
+    <section class="detail-hero">
+      <div class="container">
+        <div class="detail-hero-panel">
+          <a class="crumb-link" href="../index.html#ninjaone">← Back to case studies</a>
+          <h1 id="main-title" tabindex="-1">NinjaOne Fleet Operations: Why one canary stopped a wider rollout</h1>
+          <p>Running NinjaOne for a multi-store grocery support desk means balancing speed with safety. Here is how controlled canary gating works in practice—and what one real production event caught before hitting the rest of the fleet.</p>
+          <div class="detail-meta-row">
+            <span>Daily Fleet Administration</span>
+            <span>PowerShell Policies</span>
+            <span>Production Canary Verified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container detail-grid">
+        <div>
+          <article class="detail-card">
+            <h2>Operational context</h2>
+            <p>Alongside leading the helpdesk and taking escalations, I handle day-to-day NinjaOne administration for our office. That includes structuring device policies, building inventory and health checks (including deploying read-only diagnostics such as <code>SPChecker</code> across mixed Windows OS generations), and automating repetitive checks with PowerShell.</p>
+          </article>
+
+          <article class="detail-card">
+            <h2>The production canary decision</h2>
+            <p>When rolling out an automated network-status remediation script, pushing directly to every store endpoint is how support desks create self-inflicted alert storms. Instead, I scoped the change to a single live store system and waited for a real Windows network event rather than trusting a synthetic success exit code.</p>
+            <div class="detail-list">
+              <div>
+                <strong>1. Real trigger observed</strong>
+                <span>A genuine Windows network event fired the automation on the canary endpoint as designed.</span>
+              </div>
+              <div>
+                <strong>2. Device field verified</strong>
+                <span>Readback inside NinjaOne confirmed the target custom device field updated and cleared cleanly.</span>
+              </div>
+              <div>
+                <strong>3. Open alert caught</strong>
+                <span>Checking the full alert panel revealed that the active NinjaOne alert itself stayed open after the field changed. Pushing that script fleet-wide would have left technicians staring at stale alerts while dashboards claimed systems were clear.</span>
+              </div>
+              <div>
+                <strong>4. Rollout held</strong>
+                <span>Kept the automation bounded and recorded the alert-reset check as an explicit prerequisite before wider deployment.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="detail-preview-panel">
+          <figure class="career-receipt">
+            <figcaption>
+              <span>Canary verification gate</span>
+              <span class="exhibit-badge">Verified Readback</span>
+            </figcaption>
+            <dl>
+              <div><dt>Scope</dt><dd>Single live store endpoint</dd></div>
+              <div><dt>Trigger</dt><dd>Real Windows network event</dd></div>
+              <div><dt>Custom device field</dt><dd>Cleared (Verified)</dd></div>
+              <div><dt>Alert state</dt><dd>Remained visible</dd></div>
+              <div><dt>Decision</dt><dd>Hold wider rollout pending reset</dd></div>
+            </dl>
+          </figure>
+
+          <div class="tags">
+            <span>NinjaOne</span>
+            <span>PowerShell</span>
+            <span>Canary Rollouts</span>
+            <span>Endpoint Telemetry</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="container project-nav-ribbon" aria-label="Case study navigation">
+      <a href="spchecker.html" class="project-nav-link prev-link">
+        <span>← Previous Case Study</span>
+        <strong>SPChecker</strong>
+      </a>
+      <a href="s4hookchecker.html" class="project-nav-link next-link">
+        <span>Next Case Study →</span>
+        <strong>S4HookChecker</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>James Clark · DevBuddy · Wichita, KS</span>
+      <a href="../proof-log.html">Proof Log</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

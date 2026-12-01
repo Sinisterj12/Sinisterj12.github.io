@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPChecker Case Study | James Clark</title>
+  <meta name="description" content="How SPChecker verifies NCR Encor service packs across 171 releases and 21 base families, checks 6 DeployDB databases, runs in <160 KB over NinjaOne, and preserves identical-binary ties." />
+  <meta name="author" content="James Clark" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sinisterj12.github.io/cases/spchecker.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="SPChecker Case Study | James Clark" />
+  <meta property="og:description" content="Forensic Encor version verification with 171 indexed releases, CLR 2.0/PS 2.0 compatibility, and honest tie preservation." />
+  <meta property="og:url" content="https://sinisterj12.github.io/cases/spchecker.html" />
+  <meta property="og:image" content="https://sinisterj12.github.io/assets/james-clark-brainstorming.jpg" />
+  <link rel="icon" type="image/jpeg" href="../assets/james-clark-brainstorming.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=2.0.0" />
+  <script src="../assets/spotlight.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "SPChecker — Multi-Version Encor Diagnostics & Ambiguity Preservation",
+    "url": "https://sinisterj12.github.io/cases/spchecker.html",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "name": "James Clark",
+      "url": "https://sinisterj12.github.io/"
+    },
+    "about": ["NCR Encor", "C#", "PowerShell", "CLR 2.0", "NinjaOne", "SQL Server"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-title">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html#top">James Clark <span>DevBuddy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#accomplishments">Case Studies</a>
+        <a href="../index.html#scope">Daily Work</a>
+        <a href="../index.html#ai-practice">AI Method</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../proof-log.html">Proof Log</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="detail-main">
+    <section class="detail-hero">
+      <div class="container">
+        <div class="detail-hero-panel">
+          <a class="crumb-link" href="../index.html#spchecker">← Back to case studies</a>
+          <h1 id="main-title" tabindex="-1">SPChecker: Knowing the exact Encor service pack—and refusing to guess on a tie</h1>
+          <p>Mixed DLLs, partial hotfixes, and identical PE version stamps across NCR Encor generations make naive file-version checks dangerous. SPChecker inventories 171 releases across 21 base families and preserves ambiguity whenever disk evidence alone cannot separate two releases.</p>
+          <div class="detail-meta-row">
+            <span>v2.2.10 Qualified</span>
+            <span>171 Releases / 21 Base Families</span>
+            <span>&lt;160 KB NinjaOne Script</span>
+            <span>CLR 2.0 &amp; PS 2.0–7.x</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container detail-grid">
+        <div>
+          <article class="detail-card">
+            <h2>Why simple version checks fail in retail POS</h2>
+            <p>Across <code>1.0.5.0</code> through <code>1.0.17.0</code>, Encor servers and WinPOS registers accumulate carryover DLLs from older hotfixes or interrupted upgrades. Worse, NCR occasionally stamped identical PE <code>FileVersion</code> numbers across distinct base releases (for example <code>1.0.9.0</code> and <code>1.0.10.0</code> stamping <code>ENCOR.exe = 1.0.6.0</code>), and consecutive service packs such as <code>1.0.16.0</code> MFS SP3 and SP4 ship identical runtime binaries.</p>
+            <div class="detail-list">
+              <div>
+                <strong>Component separation</strong>
+                <span>SPChecker inspects MFS/LFS server components and WinPOS/SCO register components separately against 4,259 indexed runtime entries, 1,161 staged SQL entries, and 1,373 schema checks.</span>
+              </div>
+              <div>
+                <strong>6-database <code>DeployDB</code> integrity</strong>
+                <span>Beyond disk hashes, it checks stored procedures (<code>sys.sql_modules</code>), GSP flags (<code>SYS_PRM</code>), SQL 2008 R2 backport hash variants, and all 6 local databases governed by <code>DeployDBCfg.xml</code> (<code>ABO</code>, <code>ENCOR</code>, <code>FrontOff</code>, <code>ENCORTransaction</code>, <code>ENCORService</code>, <code>ENCORUtil</code>).</span>
+              </div>
+              <div>
+                <strong>Legacy OS compatibility floor</strong>
+                <span>Retail registers still include older Windows/POSReady 7 lanes alongside Server 2022. Both the C# core (<code>v2.0.50727</code> CLR, zero .NET 4+ dependencies) and the <code>&lt;160 KB</code> NinjaOne script run cleanly from PowerShell 2.0 up to PowerShell 7.x.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <h2>Honest ambiguity &amp; cross-engine parity</h2>
+            <p>Earlier in development, a Rust CLI preview was verified across 16 package-backed cases on both x86 and x64 against the C# reference checker, including a real <code>1.0.16.0</code> server fixture that produced a true <code>SP3 / SP4</code> disk tie. That rule—never invent certainty when binaries tie—became a core engineering invariant across the active <code>v2.2.10</code> C#/PowerShell suite.</p>
+          </article>
+        </div>
+
+        <aside class="detail-preview-panel">
+          <figure class="career-receipt">
+            <figcaption>
+              <span>Catalog &amp; parity verification metrics (v2.2.10)</span>
+              <span class="exhibit-badge">Verified Suite</span>
+            </figcaption>
+            <dl>
+              <div><dt>Indexed catalog scope</dt><dd>171 releases · 21 base families</dd></div>
+              <div><dt>Engine test suite (PS 7 &amp; 5.1)</dt><dd>566 / 566 passed</dd></div>
+              <div><dt>3-way field snapshot parity</dt><dd>645 / 645 passed</dd></div>
+              <div><dt>x86 / x64 component &amp; intake</dt><dd>16/16 + 16/16 passed</dd></div>
+              <div><dt>Layered install &amp; legacy suites</dt><dd>144/144 + 156/156 passed</dd></div>
+              <div><dt>NinjaOne payload ceiling</dt><dd>&lt; 160 KB single-file PS</dd></div>
+            </dl>
+          </figure>
+
+          <figure class="career-receipt">
+            <figcaption>
+              <span>Recorded 1.0.16.0 SP3/SP4 tie &amp; SQL resolution</span>
+              <span class="exhibit-badge exhibit-badge-warn">Recorded Fixture</span>
+            </figcaption>
+            <pre class="term-code">Host Role    : MFS Server (1.0.16.0)
+Runtime Scan : <span class="warn">TIE [MFS SP3 | MFS SP4]</span>
+Reason       : Identical DLL/EXE SHA-256 set on disk
+SQL Check    : <span class="ok">sys.sql_modules -&gt; SP4 confirmed</span>
+DeployDB (6) : <span class="ok">All 6 databases synced (UpdateStatus=Y)</span></pre>
+          </figure>
+
+          <div class="tags">
+            <span>C# (CLR 2.0)</span>
+            <span>PowerShell 2.0–7.x</span>
+            <span>NinjaOne</span>
+            <span>SQL Server</span>
+            <span>Fixture Parity</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="container project-nav-ribbon" aria-label="Case study navigation">
+      <a href="rds-sales-rebuilder.html" class="project-nav-link prev-link">
+        <span>← Previous Case Study</span>
+        <strong>RDS Sales Rebuilder</strong>
+      </a>
+      <a href="ninjaone-fleet.html" class="project-nav-link next-link">
+        <span>Next Case Study →</span>
+        <strong>NinjaOne Fleet Operations</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>James Clark · DevBuddy · Wichita, KS</span>
+      <a href="../proof-log.html">Proof Log</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
