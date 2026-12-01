@@ -45,8 +45,8 @@ Add real case-study content when available:
 - what proof exists,
 - what the next honest step is.
 
-## Career revision — December 1, 2026
+## Career revision â€” December 1, 2026
 
 Local candidate on `codex/career-portfolio`; not published. James authorized a career-focused revision emphasizing daily work, accomplishments, technical depth, and a better compensated next role. Homepage now leads with support leadership, 18 years of POS experience (James-reported), database recovery, payments, and automation. Added accomplishments section; retained project pages and interactions. Salary is omitted pending public-wording review. No private personal research belongs in this repository.
 
-Desktop and mobile hero screenshots rendered and visually reviewed. Existing workload figures and older project claims were inherited from the published page, not freshly qualified. Before publishing, confirm those figures and review complete page interactions, project currency, and final copy with James.
+Desktop and mobile hero screenshots rendered and visually reviewed. Existing workload figures and older project claims were inherited from the published page, not freshly qualified. Before publishing, confirm those figures and review remaining page interactions, project currency, and final copy with James. Focus-view navigation to the new accomplishments section passed in headless Edge; the 390px viewport has no horizontal overflow (scrollWidth = 390). Homepage local links, anchor IDs, assets, and JSON-LD passed static checks.
