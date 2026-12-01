@@ -1,6 +1,6 @@
 # James Clark (DevBuddy)
 
-James Clark is a Technical Support Manager, POS Operations Lead, and Vibe Coder who designs, builds, and deploys custom operations software, helpdesk integrations, and diagnostic utilities. 
+James Clark is a Technical Support Manager in Wichita, Kansas, with 18 years in retail POS. His work spans SQL database recovery, payment and API integrations, fleet operations, technician leadership, and AI-assisted tooling.
 
 This file serves as a high-density, LLM-friendly index of his profile, project catalog, and technical competencies.
 
@@ -12,7 +12,7 @@ This file serves as a high-density, LLM-friendly index of his profile, project c
 
 ## 🛠️ Technical Competencies & Toolbelt
 
-- **Languages:** Python, Go, JavaScript/HTML/CSS, PowerShell
+- **Languages:** Rust, Python, Go, JavaScript/HTML/CSS, PowerShell, SQL
 - **Backend & APIs:** FastAPI, REST APIs, JSON APIs, Google Workspace APIs (Gmail, Sheets, Drive)
 - **Desktop & UI:** PySide6 (Qt for Python), Vanilla CSS/JS
 - **Infrastructure & Deployment:** Cloudflare (Workers, Pages), GitHub Pages, Windows Environment (registry, print queues)
@@ -21,7 +21,17 @@ This file serves as a high-density, LLM-friendly index of his profile, project c
 
 ---
 
-## 🚀 Case Studies & Systems Map
+## Selected case studies
+
+- [RDS Sales Rebuilder](https://sinisterj12.github.io/#sales-recovery): Four-business-date historical recovery with verified live readback. Separate Rust workflow matched lab financial totals and sample native journal lookup. Full native day close and report generation remain open for the Rust workflow.
+- [SPChecker](https://sinisterj12.github.io/#spchecker): Encor version and service pack diagnostic. A Rust preview matched C# in 16 package-backed disk cases on each of x86 and x64. Live SQL is a separate qualification step.
+- [NinjaOne](https://sinisterj12.github.io/#ninjaone): Day-to-day fleet policy and automation ownership. A real production event triggered a limited rollout and device readback verified the change.
+- [GPing](https://sinisterj12.github.io/#gping): Portable Go diagnostics for intermittent retail connectivity issues, with a public project repository.
+- [After-hours alerting](https://sinisterj12.github.io/#after-hours): Early AI-assisted Google Apps Script and Google Chat team workflow for urgent voicemail.
+- [Payments and partner integrations](https://sinisterj12.github.io/#integrations): Retail POS and payment troubleshooting, collaboration with partners including DoorDash, and API-enabled support workflows.
+- [How James uses AI](https://sinisterj12.github.io/#ai-practice): Self-directed learning and agent-assisted implementation, with independent checks and lab or limited production verification.
+
+## Additional projects & systems map
 
 ### 1. [RDSCore CRM Workspace](https://sinisterj12.github.io/projects/rdscore.html)
 - **Type:** Private CRM wrapper & support operations concept
@@ -58,8 +68,8 @@ This file serves as a high-density, LLM-friendly index of his profile, project c
 
 ### 2. [Gping](https://github.com/Sinisterj12/Gping)
 - **URL:** [https://github.com/Sinisterj12/Gping](https://github.com/Sinisterj12/Gping)
-- **Role:** High-performance network diagnostic utility
-- **Details:** Evolving Go-based daemon and console interface shaped for local payment gateway availability diagnostics.
+- **Role:** Windows network diagnostics
+- **Details:** Public network diagnostic project. The portable Go candidate compares local and outside connectivity and records drop and restoration events.
 
 ---
 
