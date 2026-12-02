@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")||"light dark"}catch{}</script>
   <title>NinjaOne Fleet Operations, MCP &amp; Space Recovery | James Clark</title>
-  <meta name="description" content="How James Clark built solo, agent-managed NinjaOne fleet operations: tracking spreadsheets, online SQL Express 10 GB space recovery, SonicWALL DNS-gleaning RCA, read-only MCP tooling, and production canary gates." />
+  <meta name="description" content="How James Clark led and staged agent-managed NinjaOne fleet operations: tracking spreadsheets, online SQL Express 10 GB space recovery, SonicWALL DNS-gleaning RCA, read-only MCP tooling, and production canary gates." />
   <meta name="author" content="James Clark" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sinisterj12.github.io/cases/ninjaone-fleet.html" />
@@ -56,8 +58,8 @@
       <div class="container">
         <div class="detail-hero-panel">
           <a class="crumb-link" href="../index.html#ninjaone">← Back to case studies</a>
-          <h1 id="main-title" tabindex="-1">NinjaOne Fleet Operations: Solo agent-managed onboarding, live SQL recovery &amp; firewall RCA</h1>
-          <p>Alongside running daily helpdesk escalations, I built and staged our office’s NinjaOne fleet transition myself using AI agents, from structured tracking sheets and org/role hierarchies to online SQL Express 10 GB remediation, SonicWALL crash root-cause analysis, and a read-only MCP server.</p>
+          <h1 id="main-title" tabindex="-1">NinjaOne Fleet Operations: Agent-managed onboarding, live SQL recovery &amp; firewall RCA</h1>
+          <p>Alongside running daily helpdesk escalations, I led and staged our office’s NinjaOne fleet transition alongside AI agents, from structured tracking sheets and org/role hierarchies to online SQL Express 10 GB remediation, SonicWALL crash root-cause analysis, and a read-only MCP server.</p>
           <div class="detail-meta-row">
             <span>Daily Fleet Administration</span>
             <span>Agent-Maintained Tracking</span>
@@ -73,12 +75,12 @@
       <div class="container detail-grid">
         <div>
           <article class="detail-card">
-            <h2>1. Solo agent-managed fleet architecture &amp; tracking hub</h2>
+            <h2>1. Agent-managed fleet architecture &amp; tracking hub</h2>
             <p>Transitioning distributed grocery stores off legacy remote-access tooling onto NinjaOne requires strict organization, location, device-role, and policy mapping so register lanes, MFS servers, and LFS controllers never inherit the wrong reboot or patching rules.</p>
             <div class="detail-list">
               <div>
                 <strong>Structured onboarding &amp; agent-maintained tracking</strong>
-                <span>Acting as the solo human administrator, I partnered with AI agents to design the org/location/role taxonomy (separating OS node classes from operational roles like MFS, LFS, and Lane), map Vigilix-to-NinjaOne migration steps, and maintain structured fleet-onboarding and qualification spreadsheets so no store state lives only in memory.</span>
+                <span>I partnered with AI agents to design the org/location/role taxonomy (separating OS node classes from operational roles like MFS, LFS, and Lane), map Vigilix-to-NinjaOne migration steps, and maintain structured fleet-onboarding and qualification spreadsheets so no store state lives only in memory.</span>
               </div>
               <div>
                 <strong>Custom Read-Only NinjaOne MCP (<code>ninjaone-mcp</code>)</strong>

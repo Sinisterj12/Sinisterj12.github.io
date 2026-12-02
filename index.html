@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") || "light dark";
+    } catch {}
+  </script>
   <title>James Clark | Grocery POS Support, SQL Database Recovery &amp; Fleet Automation</title>
   <meta name="description" content="James Clark leads grocery POS technical support in Wichita, KS. 18 years across NCR Encor, SQL sales recovery, NinjaOne fleet automation, retail payments, and AI-engineered diagnostics." />
   <meta name="author" content="James Clark" />
@@ -130,6 +136,9 @@
         <a href="#projects">Projects</a>
         <a href="proof-log.html">Proof Log</a>
         <a class="nav-cta" href="#contact">Contact</a>
+        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Toggle color theme">
+          <span class="theme-label">Theme</span>
+        </button>
         <button id="view-mode-toggle" class="mode-toggle-btn" type="button" aria-pressed="false">
           <span class="mode-icon" aria-hidden="true">View</span>
           <span class="mode-label">Focus view</span>
@@ -154,8 +163,8 @@
         <div class="career-intro">
           <p class="career-kicker">Wichita, Kansas · Senior POS Escalations, SQL Recovery &amp; AI Tooling</p>
           <h1 id="main-title" tabindex="-1">I keep grocery <em>POS, SQL &amp; payments</em> running under pressure.</h1>
-          <p class="career-lead">18 years in retail point of sale. I started on the helpdesk with zero experience, got handed the wheel, and now carry our office's hardest NCR Encor database recoveries, NinjaOne fleet administration, and payment escalations.</p>
-          <p class="career-subtitle">With so much manual work on one desk, turning to AI in my spare time was natural. I registered the YouTube handle <strong>PromptCoder</strong> before "vibe coding" became a buzzword, and I build verified Rust, Go, C#, and PowerShell tools by holding AI agents to clear specs, isolated labs, and bit-exact rollback gates.</p>
+          <p class="career-lead">18 years in retail point of sale. I started on the helpdesk with zero experience, stepped into the driver's seat, and now carry our office's hardest NCR Encor database recoveries, NinjaOne fleet administration, and payment escalations.</p>
+          <p class="career-subtitle">Seeing how much operational load hit one desk during rapid growth pushed me to build AI-assisted tools in my spare time. I registered the YouTube handle <strong>PromptCoder</strong> before "vibe coding" became a buzzword, and I build verified Rust, Go, C#, and PowerShell tools by holding AI agents to clear specs, isolated labs, and bit-exact rollback gates.</p>
           <div class="hero-credential-strip" aria-label="Core operating domains">
             <span>18 Yrs Retail POS</span>
             <span>AI Support &amp; Solutions Builder (PromptCoder)</span>
@@ -197,6 +206,29 @@
       </div>
 
       <div class="container">
+        <div class="bento-metrics-strip" aria-label="Verified operational metrics">
+          <div class="bento-tile">
+            <span>Live SQL Recovery</span>
+            <strong>4 Days Split</strong>
+            <em>204 SQL checks · Checkout stayed open</em>
+          </div>
+          <div class="bento-tile">
+            <span>Online Space Trim</span>
+            <strong>2.59 GB Freed</strong>
+            <em>Saved store 469 MB from 10 GB crash</em>
+          </div>
+          <div class="bento-tile">
+            <span>Encor Catalog</span>
+            <strong>171 Releases</strong>
+            <em>21 base families · 566/566 tests</em>
+          </div>
+          <div class="bento-tile">
+            <span>Firewall Audit</span>
+            <strong>80 Firewalls</strong>
+            <em>Gen 5 crash RCA · 12-FQDN whitelist</em>
+          </div>
+        </div>
+
         <div class="role-fit-strip" aria-label="Quick navigation by technical domain">
           <a class="role-fit-card" href="#spchecker">
             <span>AI Support &amp; Diagnostics</span>
@@ -319,46 +351,31 @@
                 </dl>
               </figure>
 
-              <figure class="career-receipt">
-                <figcaption>
+              <div class="pipeline-interactive" id="rebuilder-pipeline" aria-label="Interactive Map 3 Rust pipeline">
+                <div class="pipeline-header">
                   <span>Map 3 onsite Rust isolation &amp; rollback pipeline</span>
-                  <span class="exhibit-badge exhibit-badge-info">Architecture Diagram</span>
-                </figcaption>
-                <div class="diagram-frame">
-                  <svg role="img" viewBox="0 0 560 156" xmlns="http://www.w3.org/2000/svg" aria-labelledby="rebuilder-svg-title">
-                    <title id="rebuilder-svg-title">RDS Sales Rebuilder Map 3 isolated scratch, PE IAT hook, and bit-exact rollback flow</title>
-                    <rect x="6" y="18" width="122" height="114" rx="8" fill="#151b24" stroke="#2a3444"/>
-                    <text x="18" y="42" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1. STORE MFS</text>
-                    <text x="18" y="64" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">POS_Srv_Manager</text>
-                    <text x="18" y="80" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">stays RUNNING</text>
-                    <text x="18" y="102" fill="#98a6ba" font-family="Inter, sans-serif" font-size="10">Light clone &lt;15s</text>
-
-                    <path d="M132 74 L152 74" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-c)"/>
-
-                    <rect x="156" y="18" width="134" height="114" rx="8" fill="#151b24" stroke="#2a3444"/>
-                    <text x="168" y="42" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">2. SCRATCH + IAT</text>
-                    <text x="168" y="64" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">TranRule.dll</text>
-                    <text x="168" y="80" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">PE IAT Hook</text>
-                    <text x="168" y="102" fill="#98a6ba" font-family="Inter, sans-serif" font-size="10">Blocks live COM/RSM</text>
-
-                    <path d="M294 74 L314 74" stroke="#38bdf8" stroke-width="2"/>
-
-                    <rect x="318" y="18" width="114" height="114" rx="8" fill="#151b24" stroke="#2a3444"/>
-                    <text x="330" y="42" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">3. APPLY</text>
-                    <text x="330" y="64" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">sys.columns</text>
-                    <text x="330" y="80" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">51-table map</text>
-                    <text x="330" y="102" fill="#98a6ba" font-family="Inter, sans-serif" font-size="10">SQL 2008 R2+</text>
-
-                    <path d="M436 74 L454 74" stroke="#38bdf8" stroke-width="2"/>
-
-                    <rect x="458" y="18" width="96" height="114" rx="8" fill="#151b24" stroke="#34d399"/>
-                    <text x="468" y="42" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">4. VERIFY</text>
-                    <text x="468" y="64" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">rpt* SQL</text>
-                    <text x="468" y="80" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">EJ + Rollback</text>
-                    <text x="468" y="102" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">Bit-exact</text>
-                  </svg>
+                  <span class="exhibit-badge exhibit-badge-info">Interactive Diagram</span>
                 </div>
-              </figure>
+                <div class="pipeline-steps" role="group" aria-label="Sales Rebuilder pipeline stages">
+                  <button type="button" class="pipeline-node-btn" data-rb-stage="mfs" aria-pressed="true">
+                    <span>01 · STORE MFS</span>
+                    <strong>POS_Srv_Manager Up</strong>
+                  </button>
+                  <button type="button" class="pipeline-node-btn" data-rb-stage="iat" aria-pressed="false">
+                    <span>02 · SCRATCH + IAT</span>
+                    <strong>TranRule.dll Hook</strong>
+                  </button>
+                  <button type="button" class="pipeline-node-btn" data-rb-stage="apply" aria-pressed="false">
+                    <span>03 · APPLY</span>
+                    <strong>sys.columns Map</strong>
+                  </button>
+                  <button type="button" class="pipeline-node-btn" data-rb-stage="verify" aria-pressed="false">
+                    <span>04 · VERIFY</span>
+                    <strong>Bit-Exact Rollback</strong>
+                  </button>
+                </div>
+                <pre id="rebuilder-pipeline-out" class="pipeline-detail-box" aria-live="polite">01 STORE MFS: Clones a lightweight scratch DB from live FrontOff catalogs in &lt;15s while POS_Srv_Manager stays running and lanes keep ringing.</pre>
+              </div>
             </div>
           </article>
 
@@ -410,13 +427,36 @@ Action      : Preserve ambiguity. Run live SQL oracle before patching.</pre>
           <!-- NINJAONE FLEET OPERATIONS -->
           <article id="ninjaone" class="career-case">
             <p class="career-status"><span></span>Fleet architecture · Live SQL &amp; canary verified</p>
-            <h3>NinjaOne Fleet Operations: Solo agent-managed onboarding, online SQL recovery &amp; firewall RCA</h3>
+            <h3>NinjaOne Fleet Operations: Agent-managed onboarding, online SQL recovery &amp; firewall RCA</h3>
             <div class="before-after-strip">
               <div><strong>Before</strong>Manual store checks, 10 GB SQL Express ceiling risk, and Gen 5 firewall crashes.</div>
               <div><strong>After</strong>2.59 GB reclaimed online in 442 ms, 12-FQDN firewall bypass, and read-only MCP tooling.</div>
             </div>
-            <p>I structured and staged our office’s NinjaOne fleet transition myself alongside AI agents, designing org/location/role hierarchies, agent-maintained onboarding tracking spreadsheets, a read-only GET-only <code>ninjaone-mcp</code> server (27/27 PowerShell + stdio JSON-RPC tests), and PowerShell remediation.</p>
+            <p>I led and staged our office’s NinjaOne fleet transition alongside AI agents, designing org/location/role hierarchies, agent-maintained onboarding tracking spreadsheets, a read-only GET-only <code>ninjaone-mcp</code> server (27/27 PowerShell + stdio JSON-RPC tests), and PowerShell remediation.</p>
             <p>In production, an audit-first online script saved a store sitting 469 MB from SQL Express’s 10 GB crash limit (reclaiming 2.59 GB in 442 ms while checkout stayed open), a SonicWALL Gen 5 DNS-gleaning RCA audited 80 firewalls with a 12-FQDN slim whitelist, and a live canary caught an unclosed alert before wider rollout.</p>
+
+            <div class="visual-meter-panel" aria-label="SQL Express space recovery and SonicWALL audit visual bars">
+              <div class="meter-row">
+                <div class="meter-labels">
+                  <strong>SQL Express 10 GB Ceiling (10,240 MB)</strong>
+                  <span>9,771 MB → 7,177 MB (2.59 GB freed)</span>
+                </div>
+                <div class="meter-track" role="img" aria-label="Database shrank from 95% full to 70% full">
+                  <div class="meter-fill-safe" style="width: 70.1%"></div>
+                  <div class="meter-fill-reclaimed" style="width: 25.3%"></div>
+                </div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-labels">
+                  <strong>80-Site SonicWALL Firewall Audit</strong>
+                  <span>36 Gen 6/7 Ready · 44 Gen 5 Flagged</span>
+                </div>
+                <div class="meter-track" role="img" aria-label="36 of 80 firewalls ready, 44 flagged for upgrade">
+                  <div class="meter-fill-safe" style="width: 45%"></div>
+                  <div class="meter-fill-warn" style="width: 55%"></div>
+                </div>
+              </div>
+            </div>
 
             <details>
               <summary>Read the canary gate, SQL Express recovery, and firewall RCA</summary>
@@ -714,7 +754,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           </div>
           <div class="why-build-band">
             <h3>Why I build</h3>
-            <p>I started on the helpdesk with zero experience, got handed the wheel, and raised my kids in a single-income household while chasing every new wave of technology I could get my hands on. Today, juggling 30 operational hats at once is what pushed me to master AI tooling in my spare time so there is no ceiling on what I can learn, automate, and solve when focused on high-leverage technical problems.</p>
+            <p>I started on the helpdesk with zero experience, stepped into the driver's seat, and raised my kids in a single-income household while chasing every new wave of technology I could get my hands on. Working across support, SQL recovery, and fleet tooling at once pushed me to master AI tooling in my spare time so there is no ceiling on what I can learn, automate, and solve when focused on high-leverage technical problems.</p>
           </div>
         </div>
       </div>
@@ -1189,6 +1229,81 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           renderGpSim();
         });
       });
+
+      // --- Interactive Sales Rebuilder 4-Stage Pipeline ---
+      const rbButtons = document.querySelectorAll('[data-rb-stage]');
+      const rbOut = document.getElementById('rebuilder-pipeline-out');
+      const rbStages = {
+        mfs: "01 STORE MFS: Clones a lightweight scratch DB from live FrontOff catalogs in <15s while POS_Srv_Manager stays running and lanes keep ringing.",
+        iat: "02 SCRATCH + IAT: Isolates the store's own TranRule.dll with multi-module PE IAT boundary hooks (E_NOINTERFACE on live COM/RSM) so replay cannot touch live checkout.",
+        apply: "03 APPLY: Maps all 51 transfer tables dynamically via sys.columns (handling schema diffs from Encor 1.0.5.0 to 1.0.16.0 on SQL 2008 R2+ compat 100).",
+        verify: "04 VERIFY: Validates SQL rpt* procedures and EJ samples, and proves bit-exact Rollback (dep_exact=True, ej_restored=True) in lab runs."
+      };
+      rbButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-rb-stage');
+          rbButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (rbOut && rbStages[key]) rbOut.textContent = rbStages[key];
+        });
+      });
+
+      // --- Two-State Dark/Light Theme Toggle (modern-web-guidance pattern) ---
+      const themeToggle = document.getElementById('theme-toggle');
+      const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+      const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
+      const getResolvedTheme = () => {
+        const stored = localStorage.getItem('color-scheme');
+        if (stored === 'dark' || stored === 'light') return stored;
+        return sysDark.matches ? 'dark' : 'light';
+      };
+      const syncThemeLabel = () => {
+        if (!themeToggle) return;
+        const current = getResolvedTheme();
+        themeToggle.querySelector('.theme-label').textContent = current === 'dark' ? 'Light UI' : 'Dark UI';
+      };
+      if (themeToggle && colorSchemeMeta) {
+        syncThemeLabel();
+        themeToggle.addEventListener('click', () => {
+          const target = getResolvedTheme() === 'dark' ? 'light' : 'dark';
+          const sysPref = sysDark.matches ? 'dark' : 'light';
+          try {
+            if (target === sysPref) {
+              localStorage.removeItem('color-scheme');
+              colorSchemeMeta.content = 'light dark';
+            } else {
+              localStorage.setItem('color-scheme', target);
+              colorSchemeMeta.content = target;
+            }
+          } catch {}
+          syncThemeLabel();
+        });
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'color-scheme') {
+            colorSchemeMeta.content = e.newValue || 'light dark';
+            syncThemeLabel();
+          }
+        });
+      }
+
+      // --- Subtle Scroll Reveal (respects prefers-reduced-motion) ---
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealEls = document.querySelectorAll('.career-case, .workload-grid article, .map-stage, .project-card');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight) {
+            el.classList.add('reveal-ready');
+            io.observe(el);
+          }
+        });
+      }
     });
   </script>
 </body>
