@@ -1,5 +1,5 @@
 /* ==========================================================================
-   James Clark — Technical Field Manual & Telemetry Console Stylesheet
+   James Clark | Technical Field Manual & Telemetry Console Stylesheet
    ========================================================================== */
 
 :root {
@@ -367,7 +367,6 @@ body.dashboard-mode:not(.tab-profile) #scope,
 body.dashboard-mode:not(.tab-profile) #team,
 body.dashboard-mode:not(.tab-profile) #about,
 body.dashboard-mode:not(.tab-work) #accomplishments,
-body.dashboard-mode:not(.tab-work) #featured-build,
 body.dashboard-mode:not(.tab-systems) #ai-practice,
 body.dashboard-mode:not(.tab-systems) #systems-map,
 body.dashboard-mode:not(.tab-systems) #tools,
@@ -810,7 +809,7 @@ p {
   border-bottom-color: var(--cobalt);
 }
 
-/* Native <details> Accordion — modern-web-guidance compliant */
+/* Native <details> Accordion (modern-web-guidance compliant) */
 .career-case details,
 .case-details {
   border: 1px solid var(--border);

@@ -57,7 +57,7 @@
         <div class="detail-hero-panel">
           <a class="crumb-link" href="../index.html#ninjaone">← Back to case studies</a>
           <h1 id="main-title" tabindex="-1">NinjaOne Fleet Operations: Solo agent-managed onboarding, live SQL recovery &amp; firewall RCA</h1>
-          <p>Alongside running daily helpdesk escalations, I built and staged our office’s NinjaOne fleet transition myself using AI agents—from structured tracking sheets and org/role hierarchies to online SQL Express 10 GB remediation, SonicWALL crash root-cause analysis, and a read-only MCP server.</p>
+          <p>Alongside running daily helpdesk escalations, I built and staged our office’s NinjaOne fleet transition myself using AI agents, from structured tracking sheets and org/role hierarchies to online SQL Express 10 GB remediation, SonicWALL crash root-cause analysis, and a read-only MCP server.</p>
           <div class="detail-meta-row">
             <span>Daily Fleet Administration</span>
             <span>Agent-Maintained Tracking</span>
@@ -89,7 +89,7 @@
 
           <article class="detail-card">
             <h2>2. Online SQL Express 10 GB space recovery without stopping checkout</h2>
-            <p>Older Encor stores running SQL Server Express face a hard 10 GB database ceiling. When <code>dbo.RPT_HSTR</code> (binary report history BLOBs) bloats toward 10 GB, the database risks going down mid-day—yet running an unsafe shrink during EOD or stopping POS services disrupts live lanes.</p>
+            <p>Older Encor stores running SQL Server Express face a hard 10 GB database ceiling. When <code>dbo.RPT_HSTR</code> (binary report history BLOBs) bloats toward 10 GB, the database risks going down mid-day, yet running an unsafe shrink during EOD or stopping POS services disrupts live lanes.</p>
             <div class="detail-list">
               <div>
                 <strong>Fail-closed online automation</strong>
@@ -108,7 +108,7 @@
             <div class="detail-list">
               <div>
                 <strong>Root cause isolated</strong>
-                <span>Legacy SonicOS 5.8/5.9 (Gen 5 single-core hardware) relies on DNS Gleaning to resolve wildcard FQDN rules by inspecting every DNS response packet—spiking Core 0 to 100% CPU under dynamic cloud DNS traffic.</span>
+                <span>Legacy SonicOS 5.8/5.9 (Gen 5 single-core hardware) relies on DNS Gleaning to resolve wildcard FQDN rules by inspecting every DNS response packet, spiking Core 0 to 100% CPU under dynamic cloud DNS traffic.</span>
               </div>
               <div>
                 <strong>80-site audit &amp; slim TCP-443 bypass</strong>
@@ -119,7 +119,7 @@
 
           <article class="detail-card">
             <h2>4. Production canary gate: Stopping a rollout when an alert stayed open</h2>
-            <p>When testing an automated network-status remediation script, I staged it on one live store system and waited for a real Windows network event. The trigger fired and cleared the target NinjaOne device field—but checking the full alert view showed the active alert itself stayed open. Holding wider rollout until the alert-reset path was checked prevented false-clear alerts across the fleet.</p>
+            <p>When testing an automated network-status remediation script, I staged it on one live store system and waited for a real Windows network event. The trigger fired and cleared the target NinjaOne device field, but checking the full alert view showed the active alert itself stayed open. Holding wider rollout until the alert-reset path was checked prevented false-clear alerts across the fleet.</p>
           </article>
         </div>
 

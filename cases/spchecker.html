@@ -23,7 +23,7 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "SPChecker — Multi-Version Encor Diagnostics & Ambiguity Preservation",
+    "headline": "SPChecker | Multi-Version Encor Diagnostics & Ambiguity Preservation",
     "url": "https://sinisterj12.github.io/cases/spchecker.html",
     "dateModified": "2026-12-01",
     "author": {
@@ -56,7 +56,7 @@
       <div class="container">
         <div class="detail-hero-panel">
           <a class="crumb-link" href="../index.html#spchecker">← Back to case studies</a>
-          <h1 id="main-title" tabindex="-1">SPChecker: Knowing the exact Encor service pack—and refusing to guess on a tie</h1>
+          <h1 id="main-title" tabindex="-1">SPChecker: Knowing the exact Encor service pack, and refusing to guess on a tie</h1>
           <p>Mixed DLLs, partial hotfixes, and identical PE version stamps across NCR Encor generations make naive file-version checks dangerous. SPChecker inventories 171 releases across 21 base families and preserves ambiguity whenever disk evidence alone cannot separate two releases.</p>
           <div class="detail-meta-row">
             <span>v2.2.10 Qualified</span>
@@ -92,14 +92,14 @@
 
           <article class="detail-card">
             <h2>Honest ambiguity &amp; cross-engine parity</h2>
-            <p>Earlier in development, a Rust CLI preview was verified across 16 package-backed cases on both x86 and x64 against the C# reference checker, including a real <code>1.0.16.0</code> server fixture that produced a true <code>SP3 / SP4</code> disk tie. That rule—never invent certainty when binaries tie—became a core engineering invariant across the active <code>v2.2.10</code> C#/PowerShell suite.</p>
+            <p>Earlier in development, a Rust CLI preview was verified across 16 package-backed cases on both x86 and x64 against the C# reference checker, including a real <code>1.0.16.0</code> server fixture that produced a true <code>SP3 / SP4</code> disk tie. That rule (never invent certainty when binaries tie) became a core engineering invariant across the active <code>v2.2.10</code> C#/PowerShell suite.</p>
           </article>
         </div>
 
         <aside class="detail-preview-panel">
           <figure class="app-capture-figure">
             <figcaption>
-              <span>SPChecker v2.2.6 — Real SQL_DRIFT_DETECTED catch</span>
+              <span>SPChecker v2.2.6 | Real SQL_DRIFT_DETECTED catch</span>
               <span class="exhibit-badge">Real App Capture</span>
             </figcaption>
             <img src="../assets/portfolio-previews/spchecker-sql-drift.jpg" alt="Real capture of RDS Encor SPChecker 2.2 catching SQL_DRIFT_DETECTED where 35 of 35 SP12 binaries matched while 11 base SQL objects were missing" loading="lazy" decoding="async" width="608" height="773" />

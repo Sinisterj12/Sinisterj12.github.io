@@ -25,4 +25,4 @@ Current public asset workflow:
 
 - `assets/james-clark-brainstorming.jpg` is the public portrait asset.
 - `assets/portfolio-previews/README.md` documents the safe screenshot intake checklist for future project previews.
-- `assets/portfolio-previews/rdscore-live-race-demo.png` and `assets/portfolio-previews/rdscore-priority-ticket-demo.png` are approved RDSCore demo-data screenshots from the real app UI.
+- `assets/portfolio-previews/salesrebuilder-ui.png`, `assets/portfolio-previews/spchecker-sql-drift.jpg`, `assets/portfolio-previews/s4hookchecker-ui.png`, and `assets/portfolio-previews/gping-ui.png` are sanitized, inspected real app captures.
