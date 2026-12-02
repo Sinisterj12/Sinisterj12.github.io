@@ -1255,6 +1255,112 @@ p {
   white-space: pre-wrap;
 }
 
+/* Role-Fit Fast-Track Bar, Before->After Strips & Why I Build Band */
+.role-fit-strip {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.role-fit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.95rem 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cobalt);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.role-fit-card:hover {
+  border-color: var(--cobalt);
+  transform: translateY(-1px);
+}
+
+.role-fit-card span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cobalt);
+}
+
+.role-fit-card strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.role-fit-card em {
+  font-style: normal;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.before-after-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+}
+
+.before-after-strip div strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 0.15rem;
+}
+
+.before-after-strip div:last-child strong {
+  color: var(--emerald);
+}
+
+.why-build-band {
+  margin-top: 1.5rem;
+  padding: 1.35rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cobalt);
+  border-radius: var(--radius-md);
+}
+
+.why-build-band h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.45rem;
+}
+
+.why-build-band p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  color: var(--ink-body);
+  max-width: 82ch;
+}
+
+@media (max-width: 900px) {
+  .role-fit-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .before-after-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    Team Training & AI Practice Sections
    ========================================================================== */

@@ -152,15 +152,15 @@
     <section class="career-hero" aria-labelledby="main-title">
       <div class="container career-hero-grid">
         <div class="career-intro">
-          <p class="career-kicker">Wichita, Kansas · Technical Support Manager &amp; POS Operations Lead</p>
+          <p class="career-kicker">Wichita, Kansas · Senior POS Escalations, SQL Recovery &amp; AI Tooling</p>
           <h1 id="main-title" tabindex="-1">I keep grocery <em>POS, SQL &amp; payments</em> running under pressure.</h1>
-          <p class="career-lead">18 years in retail point-of-sale support. I lead a grocery helpdesk, own the hardest NCR Encor database recoveries, run office NinjaOne fleet administration, and coordinate payment and partner escalations.</p>
-          <p class="career-subtitle">I taught myself to build production tools by directing AI coding agents on my own time. I even registered the YouTube handle <strong>PromptCoder</strong> before "vibe coding" became a buzzword. I don't write syntax from memory. My edge is 18 years of knowing what actually breaks in a store, then holding AI agents to clear specs, isolated labs, and bit-exact rollback checks.</p>
+          <p class="career-lead">18 years in retail point of sale. I started on the helpdesk with zero experience, got handed the wheel, and now carry our office's hardest NCR Encor database recoveries, NinjaOne fleet administration, and payment escalations.</p>
+          <p class="career-subtitle">With so much manual work on one desk, turning to AI in my spare time was natural. I registered the YouTube handle <strong>PromptCoder</strong> before "vibe coding" became a buzzword, and I build verified Rust, Go, C#, and PowerShell tools by holding AI agents to clear specs, isolated labs, and bit-exact rollback gates.</p>
           <div class="hero-credential-strip" aria-label="Core operating domains">
             <span>18 Yrs Retail POS</span>
-            <span>AI-Directed Builder (PromptCoder)</span>
+            <span>AI Support &amp; Solutions Builder (PromptCoder)</span>
             <span>NCR Encor &amp; SQL Recovery</span>
-            <span>NinjaOne Fleet Admin</span>
+            <span>NinjaOne Fleet &amp; MCP</span>
             <span>Rust · Go · C# · PowerShell</span>
           </div>
           <div class="career-actions">
@@ -194,6 +194,26 @@
             </a>
           </div>
         </aside>
+      </div>
+
+      <div class="container">
+        <div class="role-fit-strip" aria-label="Quick navigation by hiring focus">
+          <a class="role-fit-card" href="#spchecker">
+            <span>Hiring for AI Support Engineering?</span>
+            <strong>SPChecker &amp; NinjaOne MCP →</strong>
+            <em>Complex escalations turned into parity-tested diagnostics and GET-only MCP tools.</em>
+          </a>
+          <a class="role-fit-card" href="#sales-recovery">
+            <span>Hiring for POS &amp; Partner Solutions?</span>
+            <strong>Sales Rebuilder &amp; Integrations →</strong>
+            <em>Live SQL recovery without stopping checkout, DoorDash/Instacart feeds, Fiserv, Worldpay.</em>
+          </a>
+          <a class="role-fit-card" href="#ai-practice">
+            <span>Hiring for Support AI &amp; Automation?</span>
+            <strong>PromptCoder Method &amp; S4HookChecker →</strong>
+            <em>Directing Codex &amp; Antigravity with specs, reference fixtures, and rollback gates.</em>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -257,6 +277,10 @@
             <div class="career-case-copy">
               <p class="career-status"><span></span>Live 4-day recovery verified · Rust onsite build lab-qualified</p>
               <h3>RDS Sales Rebuilder: Splitting a combined Encor close without stopping checkout</h3>
+              <div class="before-after-strip">
+                <div><strong>Before</strong>Multi-hour backup shuttle to an off-site lab while stores waited on blank reports.</div>
+                <div><strong>After</strong>4-day live repair verified (204 SQL checks) + &lt;15s onsite Rust scratch &amp; rollback in lab.</div>
+              </div>
               <p><strong>The failure:</strong> A live grocery store had three consecutive days of blank daily sales reports. Transactions from those days had accumulated inside a later day’s store close, leaving accounting with one combined figure and no accurate day-by-day breakdown.</p>
               <p><strong>Live repair (Map 2 workflow):</strong> I led the historical recovery from original register journals and an isolated copy of the store’s SQL database, separated the combined close back into four trading days, reconciled sales and tender totals in the lab, and prepared a rollback path before touching production. Store checkout stayed open throughout the repair, and follow-up confirmed the store was balancing again.</p>
               <p><strong>Next-generation Rust architecture (Map 3, lab-qualified):</strong> To eliminate shuttling multi-gigabyte backups off-site, I directed Codex and Antigravity to build a standalone 32-bit <code>SalesRebuilder.exe</code> (<code>v0.8.0</code>). It clones a lightweight scratch DB from the live server in under 15 seconds, isolates <code>TranRule.dll</code> via multi-module PE IAT boundary hooks so legacy EOD/COM calls cannot touch live lanes, maps all 51 transfer tables dynamically via <code>sys.columns</code> down to SQL Server 2008 R2, and passes full-cycle <code>Apply -&gt; Verify -&gt; Bit-Exact Rollback</code> in <code>1.0.16.0</code> and <code>1.0.14.0</code> labs while <code>POS_Srv_Manager</code> stays running.</p>
@@ -342,6 +366,10 @@
           <article id="spchecker" class="career-case">
             <p class="career-status"><span></span>Fleet &amp; lab qualified · v2.2.10</p>
             <h3>SPChecker: Preserving ambiguity when two Encor builds look identical on disk</h3>
+            <div class="before-after-strip">
+              <div><strong>Before</strong>Naive file-version checks guessed wrong when Encor DLLs tied across service packs.</div>
+              <div><strong>After</strong>171 releases indexed in &lt;160 KB PS 2.0–7.x; ties preserved until SQL oracles break them.</div>
+            </div>
             <p>Store servers and registers frequently accumulate mixed DLLs across upgrades. Relying on a single executable version label misidentifies what service pack is actually installed, and picking the wrong one breaks an upgrade.</p>
             <p>I directed a dual-engine diagnostic (single-file C# <code>SPChecker.exe</code> plus a <code>&lt;160 KB</code> NinjaOne script compatible back to PowerShell 2.0 / CLR 2.0 on Windows 7/POSReady 7) backed by a 171-release catalog across 21 Encor base families (<code>1.0.5.0</code>–<code>1.0.17.0</code>). It inspects runtime hashes, staged SQL, <code>sys.sql_modules</code>, GSP flags, and all 6 local <code>DeployDB</code> databases.</p>
 
@@ -383,6 +411,10 @@ Action      : Preserve ambiguity. Run live SQL oracle before patching.</pre>
           <article id="ninjaone" class="career-case">
             <p class="career-status"><span></span>Fleet architecture · Live SQL &amp; canary verified</p>
             <h3>NinjaOne Fleet Operations: Solo agent-managed onboarding, online SQL recovery &amp; firewall RCA</h3>
+            <div class="before-after-strip">
+              <div><strong>Before</strong>Manual store checks, 10 GB SQL Express ceiling risk, and Gen 5 firewall crashes.</div>
+              <div><strong>After</strong>2.59 GB reclaimed online in 442 ms, 12-FQDN firewall bypass, and read-only MCP tooling.</div>
+            </div>
             <p>I structured and staged our office’s NinjaOne fleet transition myself alongside AI agents, designing org/location/role hierarchies, agent-maintained onboarding tracking spreadsheets, a read-only GET-only <code>ninjaone-mcp</code> server (27/27 PowerShell + stdio JSON-RPC tests), and PowerShell remediation.</p>
             <p>In production, an audit-first online script saved a store sitting 469 MB from SQL Express’s 10 GB crash limit (reclaiming 2.59 GB in 442 ms while checkout stayed open), a SonicWALL Gen 5 DNS-gleaning RCA audited 80 firewalls with a 12-FQDN slim whitelist, and a live canary caught an unclosed alert before wider rollout.</p>
 
@@ -412,6 +444,10 @@ Action      : Preserve ambiguity. Run live SQL oracle before patching.</pre>
           <article id="s4hookchecker" class="career-case">
             <p class="career-status career-status-lab"><span></span>Active diagnostic build · Twin to SPChecker</p>
             <h3>S4HookChecker: Detecting silent register hook collisions &amp; copy drift</h3>
+            <div class="before-after-strip">
+              <div><strong>Before</strong>WinPOS patches silently overwrote third-party DRV32 hooks or missed staged DLLs.</div>
+              <div><strong>After</strong>Automated mode classification, WPHOOK chain parsing, and ProgramData copy-drift alerts.</div>
+            </div>
             <p>Third-party loyalty, WIC/double-up, and check-processing hooks inside WinPOS <code>DRV32\wphook.dll</code> sit outside NCR’s standard installers. Upgrading a register blindly, or assuming an installer copied a DLL into <code>DRV32</code>, can silently strip active hooks or crash lanes.</p>
             <p>I designed <code>S4HookChecker</code> on the same CLR 2.0 / <code>&lt;160 KB</code> NinjaOne script pattern as <code>SPChecker</code>. It classifies <code>wphook.dll</code> modes (Stock NCR, Hook Manager, Direct Single Hook, Backup), parses <code>WPHOOK_01..16</code> chains, hashes <code>ProgramData</code> vs. <code>DRV32</code> to expose copy drift, and flags known installer upgrade hazards.</p>
 
@@ -676,6 +712,10 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
             <span>E-Commerce Feeds</span>
             <span>Remote &amp; Store Infra</span>
           </div>
+          <div class="why-build-band">
+            <h3>Why I build</h3>
+            <p>I started on the helpdesk with zero experience, got handed the wheel, and raised my kids in a single-income household while chasing every new wave of technology I could get my hands on. Today, juggling 30 operational hats at once is what pushed me to master AI tooling in my spare time so there is no ceiling on what I can learn, automate, and solve when focused on high-leverage technical problems.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -842,7 +882,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
         <div class="contact-card">
           <p class="section-label">Contact</p>
           <h2 id="contact-title">Direct engineering &amp; support inquiries</h2>
-          <p>Based in Wichita, Kansas. Open to conversations about senior technical support engineering, POS &amp; payment infrastructure, partner implementation engineering, and AI-assisted operational tooling.</p>
+          <p>Based in Wichita, Kansas. Open to hands-on roles in AI Support Engineering, POS &amp; Partner Technical Solutions, and Support AI / Fleet Operations where deep troubleshooting and automation impact matter.</p>
           <div class="career-actions">
             <a class="button button-primary" href="mailto:pctechclark@gmail.com">Email pctechclark@gmail.com</a>
             <a class="button button-ghost" href="https://github.com/Sinisterj12" target="_blank" rel="me noreferrer">GitHub Profile</a>
