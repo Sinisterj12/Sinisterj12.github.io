@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")||"light dark"}catch{}</script>
-  <title>NinjaOne Fleet Operations, MCP &amp; Space Recovery | James Clark</title>
-  <meta name="description" content="How James Clark led and staged agent-managed NinjaOne fleet operations: tracking spreadsheets, online SQL Express 10 GB space recovery, SonicWALL DNS-gleaning RCA, read-only MCP tooling, and production canary gates." />
+  <title>NinjaOne Fleet Automation, Lab Gates &amp; MCP | James Clark</title>
+  <meta name="description" content="How James Clark engineers NinjaOne fleet automation across live grocery stores: PS 2.0-7.x lab tests, canary gates with rollback pairs, online SQL Express 10 GB space recovery, GCleaner disk cleanup, condition auto-healing, SonicWALL 80-site RCA, and Observe/Operate API gateways." />
   <meta name="author" content="James Clark" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sinisterj12.github.io/cases/ninjaone-fleet.html" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="NinjaOne Fleet Operations, MCP &amp; Space Recovery | James Clark" />
-  <meta property="og:description" content="Solo agent-managed NinjaOne fleet onboarding, online SQL Express 10 GB remediation, SonicWALL 80-firewall DNS-gleaning RCA, and read-only MCP server." />
+  <meta property="og:title" content="NinjaOne Fleet Automation, Lab Gates &amp; MCP | James Clark" />
+  <meta property="og:description" content="Lab-to-canary NinjaOne RMM pipeline: GCleaner, online SQL Express shrink, condition auto-healing, SonicWALL 80-site RCA, and dual Observe/Operate gateways." />
   <meta property="og:url" content="https://sinisterj12.github.io/cases/ninjaone-fleet.html" />
   <meta property="og:image" content="https://sinisterj12.github.io/assets/james-clark-brainstorming.jpg" />
   <link rel="icon" type="image/jpeg" href="../assets/james-clark-brainstorming.jpg" />
@@ -25,15 +25,15 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "NinjaOne Fleet Operations, MCP Server & Online SQL Space Recovery",
+    "headline": "NinjaOne Fleet Automation, Lab Qualification, Canary Gates & MCP Governance",
     "url": "https://sinisterj12.github.io/cases/ninjaone-fleet.html",
-    "dateModified": "2026-12-01",
+    "dateModified": "2026-12-02",
     "author": {
       "@type": "Person",
       "name": "James Clark",
       "url": "https://sinisterj12.github.io/"
     },
-    "about": ["NinjaOne", "Fleet Automation", "PowerShell", "SQL Server Express", "SonicWALL", "MCP", "Retail POS Operations"]
+    "about": ["NinjaOne", "RMM Fleet Automation", "PowerShell", "SQL Server Express", "SonicWALL", "MCP", "Canary Testing"]
   }
   </script>
 </head>
@@ -58,109 +58,264 @@
       <div class="container">
         <div class="detail-hero-panel">
           <a class="crumb-link" href="../index.html#ninjaone">← Back to case studies</a>
-          <h1 id="main-title" tabindex="-1">NinjaOne Fleet Operations: Agent-managed onboarding, live SQL recovery &amp; firewall RCA</h1>
-          <p>Alongside running daily helpdesk escalations, I led and staged our office’s NinjaOne fleet transition alongside AI agents, from structured tracking sheets and org/role hierarchies to online SQL Express 10 GB remediation, SonicWALL crash root-cause analysis, and a read-only MCP server.</p>
+          <h1 id="main-title" tabindex="-1">NinjaOne Fleet Automation: Lab gates, canary holds &amp; zero-downtime remediation</h1>
+          <p>When a bad fleet push can knock checkout lanes offline before dinner rush, you do not blast raw scripts into production. Alongside handling live escalations, I built an end-to-end NinjaOne workflow across legacy Windows 7/POSReady and modern Windows 11 endpoints: offline PowerShell 2.0-7.x checks, isolated lab testing, rollback-paired scripts, single-store canaries, and strict read/write API separation.</p>
           <div class="detail-meta-row">
-            <span>Daily Fleet Administration</span>
-            <span>Agent-Maintained Tracking</span>
-            <span>Read-Only NinjaOne MCP</span>
-            <span>Online SQL Express Recovery</span>
+            <span>Lab → Canary → Fleet Gate</span>
+            <span>PS 2.0 to 7.x Compatible</span>
+            <span>SQL Express 10 GB Shrink</span>
+            <span>GCleaner Disk Recovery</span>
+            <span>Condition Auto-Healing</span>
+            <span>Observe GET + Operate PKCE</span>
             <span>SonicWALL 80-Site Audit</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- PROMOTION PIPELINE -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">How updates earn fleet trust</p>
+            <h2>My 4-stage Lab → Canary → Fleet promotion ladder</h2>
+          </div>
+          <p class="section-note">Every production automation follows a silent healing contract: stale or ambiguous data does nothing, every fix has an undo script, and every healing trigger has a kill switch.</p>
+        </div>
+
+        <ol class="career-method">
+          <li>
+            <strong>Offline compatibility &amp; host-trap tests (PS 2.0 through PS 7.x)</strong>
+            <span>Validate behavior across legacy Windows 7 / Server 2008 R2 (<code>PowerShell 2.0</code>, <code>CLR 2.0</code>) and Windows 11 / Server 2022 before upload. One subtle trap I caught early: NinjaOne marks an activity green <code>SUCCESS</code> on the outside even when a PS 2.0 box throws <code>UnsupportedPowerShell</code> inside, so my collectors inspect structured output payloads rather than trusting the badge alone.</span>
+          </li>
+          <li>
+            <strong>Isolated Lab policy + SHA-256 source matching</strong>
+            <span>Run candidates against dedicated legacy and modern lab machines under an isolated lab-only policy (effective target count = <code>1</code>, zero shared customer inheritance). Match SHA-256 digests between local Git source and saved NinjaOne scripts, and stage paired <code>-production.ps1</code> / <code>-rollback.ps1</code> files before touching any store.</span>
+          </li>
+          <li>
+            <strong>Single-store canary &amp; alert readback verification</strong>
+            <span>Stage on one real production endpoint and wait for an organic event or safe read-only audit first. On a real Windows network-profile trigger, the canary cleared the target custom field cleanly while leaving the active alert open, proving why I read back the full alert panel and held wider rollout until fixed.</span>
+          </li>
+          <li>
+            <strong>Fleet policy promotion with kill-switch safety</strong>
+            <span>Promote into role-specific policies (separating MFS servers, LFS controllers, staffed lanes, and self-checkout) with frequency cooldowns, explicit device-role exclusions, and a kill switch that disables automated remediation without turning off monitoring.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FLEET AUTOMATION CATALOG -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Production &amp; lab automation library</p>
+            <h2>What my NinjaOne automations actually handle</h2>
+          </div>
+          <p class="section-note">From online SQL Express surgery and event-triggered self-healing to overnight EOD watchdogs and register peripheral discovery.</p>
+        </div>
+
+        <div class="ai-matrix-wrap">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ninjaone-catalog-cap">
+            <table class="telemetry-table stack-mobile">
+              <caption id="ninjaone-catalog-cap">NinjaOne automation families, built-in safety guards, and verified outcomes</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Automation Family</th>
+                  <th scope="col">What It Automates</th>
+                  <th scope="col">Built-In Fail-Closed Guardrails</th>
+                  <th scope="col">Verified Lab &amp; Field Proof</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">SQL Express 10 GB Space Recovery</th>
+                  <td data-label="What It Automates">Truncates bloated <code>dbo.RPT_HSTR</code> report history BLOBs and runs online <code>DBCC SHRINKFILE</code> before stores hit SQL Express's 10 GB crash wall.</td>
+                  <td data-label="Built-In Guardrails">Refuses execution unless EOD is idle (<code>SYS_PRM 382='0'</code>, zero active EOD steps, no <code>.FLG</code> locks); resolves filenames from <code>sys.database_files</code>; zero touch to accounting tables.</td>
+                  <td data-label="Verified Proof">Passed PS 2.0 &amp; modern labs; audited store at <code>9,771 MB</code>, truncated <code>190,272</code> rows in <code>442 ms</code>, reclaimed <code>2.59 GB</code> online with clean overnight EOD.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Condition-Based Network Auto-Repair</th>
+                  <td data-label="What It Automates">Uses Script Result Conditions (Evaluator + Repair pair) to catch and fix Windows network profile drift automatically when events fire.</td>
+                  <td data-label="Built-In Guardrails">Fails closed (no network change) on ambiguous or multi-NIC matches; enforced cooldown windows, kill switch, and full alert-reset verification.</td>
+                  <td data-label="Verified Proof">Replaced noisy 15-min polling across 4 fleet policies, cutting tens of thousands of daily runs while holding ambiguous targets cleanly.</td>
+                </tr>
+                <tr>
+                  <th scope="row">GCleaner C: Disk &amp; Backup Recovery</th>
+                  <td data-label="What It Automates">Condition-driven disk cleanup across MFS controllers plus safely previewed archival of aged <code>FrontOff</code> backup sets.</td>
+                  <td data-label="Built-In Guardrails">Skips active/locked SQL transaction logs (<code>TLOG</code>), preserves core DB/POS folders, keeps a <code>5 GiB</code> / <code>10%</code> capacity floor, and stages undoable archive moves.</td>
+                  <td data-label="Verified Proof">Passed <code>189/189</code> local qualification tests and clean whole-host runs on both legacy Windows 7/PS2 and Windows 11 labs.</td>
+                </tr>
+                <tr>
+                  <th scope="row">SQL Auth-Stop &amp; EOD Self-Healing</th>
+                  <td data-label="What It Automates">Prevents noisy monitoring loops from locking out SQL accounts and watches overnight EOD checkpoints &amp; missed-start states.</td>
+                  <td data-label="Built-In Guardrails">Serializes SQL checks via shared protected-state helper (trips on SQL error <code>18456</code>, ignores empty EOD history cleanly with zero blind retries).</td>
+                  <td data-label="Verified Proof">Paired SHA-256 saved sources + canary state verification + 15-case offline EOD normalization suite.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tax, eWIC &amp; Service Hygiene</th>
+                  <td data-label="What It Automates">Automates morning tax rate/setting snapshots, eWIC APL discovery, nightly transaction log shrinks, and Encor service cleanup.</td>
+                  <td data-label="Built-In Guardrails">Separates read-only rate capture from optional daily totals; pairs every service-hygiene script with an exact rollback script.</td>
+                  <td data-label="Verified Proof">Verified clean morning snapshots across legacy lab + canary targets without breaking POS services.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lane Hardware &amp; Guarded Reboots</th>
+                  <td data-label="What It Automates">Audits pinpad models, scanner/scale bindings, BIOS/virtualization state, and executes role-safe nightly maintenance reboots.</td>
+                  <td data-label="Built-In Guardrails">Zero cardholder, IP, MAC, or credential fields emitted; resets cross-policy overrides so self-checkout lanes never inherit staffed-lane reboots.</td>
+                  <td data-label="Verified Proof">Audited lane exception telemetry and separated Reboot/Service controls away from general Helpdesk roles.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL DEEP DIVES -->
     <section class="section">
       <div class="container detail-grid">
         <div>
           <article class="detail-card">
-            <h2>1. Agent-managed fleet architecture &amp; tracking hub</h2>
-            <p>Transitioning distributed grocery stores off legacy remote-access tooling onto NinjaOne requires strict organization, location, device-role, and policy mapping so register lanes, MFS servers, and LFS controllers never inherit the wrong reboot or patching rules.</p>
+            <h2>1. Online SQL Express 10 GB space recovery without stopping checkout</h2>
+            <p>Older store servers running SQL Server Express hit a brick wall at 10 GB. When binary report history in <code>dbo.RPT_HSTR</code> bloats past 9.5 GB, an unguarded mid-day outage can lock up the back office, yet stopping POS services or running a shrink during End-of-Day breaks store closes.</p>
+            <div class="visual-meter-panel" aria-label="SQL Express space recovery visual bar">
+              <div class="meter-row">
+                <div class="meter-labels">
+                  <strong>Live Store SQL Express DB (10,240 MB Ceiling)</strong>
+                  <span>9,771 MB → 7,177 MB (2.59 GB freed in 442 ms)</span>
+                </div>
+                <div class="meter-track" role="img" aria-label="Database shrank from 95% full to 70% full">
+                  <div class="meter-fill-safe" style="width: 70.1%"></div>
+                  <div class="meter-fill-reclaimed" style="width: 25.3%"></div>
+                </div>
+              </div>
+            </div>
             <div class="detail-list">
               <div>
-                <strong>Structured onboarding &amp; agent-maintained tracking</strong>
-                <span>I partnered with AI agents to design the org/location/role taxonomy (separating OS node classes from operational roles like MFS, LFS, and Lane), map Vigilix-to-NinjaOne migration steps, and maintain structured fleet-onboarding and qualification spreadsheets so no store state lives only in memory.</span>
-              </div>
-              <div>
-                <strong>Custom Read-Only NinjaOne MCP (<code>ninjaone-mcp</code>)</strong>
-                <span>To let coding and operations agents inspect device summaries, policies, alerts, and activities safely, I directed a GET-only NinjaOne MCP server backed by an OAuth 2.0 Monitoring client (Windows user-bound credential encryption), automatic 4 KB SHA-256 payload offloading, a fail-closed live mutation block, 27/27 PowerShell behavioral tests, and live Antigravity native read qualification.</span>
+                <strong>Audit-first live execution</strong>
+                <span>Built a single script spanning Server 2008 R2 / PS 2.0 through Server 2022 / PS 7.x. After lab proof, ran <code>-AuditOnly</code> on a store sitting just <code>469 MB</code> from the 10 GB cliff, verified EOD idle (<code>SYS_PRM 382='0'</code>), truncated <code>190,272</code> BLOB rows in <code>442 ms</code>, reclaimed <code>2.59 GB</code> while registers stayed ringing, and confirmed overnight EOD passed cleanly.</span>
               </div>
             </div>
           </article>
 
           <article class="detail-card">
-            <h2>2. Online SQL Express 10 GB space recovery without stopping checkout</h2>
-            <p>Older Encor stores running SQL Server Express face a hard 10 GB database ceiling. When <code>dbo.RPT_HSTR</code> (binary report history BLOBs) bloats toward 10 GB, the database risks going down mid-day, yet running an unsafe shrink during EOD or stopping POS services disrupts live lanes.</p>
+            <h2>2. SonicWALL Gen 5 DNS-gleaning crash RCA &amp; 12-FQDN whitelist</h2>
+            <p>When older store SonicWALL units began locking up and watchdog-rebooting under NinjaOne's broad wildcard whitelist (<code>*.ninjarmm.com</code>), standard support guidance blamed general network load.</p>
+            <div class="visual-meter-panel" aria-label="SonicWALL 80-site audit bar">
+              <div class="meter-row">
+                <div class="meter-labels">
+                  <strong>80 Store Firewalls Audited</strong>
+                  <span>36 Gen 6/7 Ready · 44 Legacy Gen 5 Upgraded/Bypassed</span>
+                </div>
+                <div class="meter-track" role="img" aria-label="36 of 80 firewalls ready, 44 flagged for upgrade">
+                  <div class="meter-fill-safe" style="width: 45%"></div>
+                  <div class="meter-fill-warn" style="width: 55%"></div>
+                </div>
+              </div>
+            </div>
             <div class="detail-list">
               <div>
-                <strong>Fail-closed online automation</strong>
-                <span>Built a dual-compatible script (Windows Server 2008 R2 / PowerShell 2.0 / SQL 2008 R2 through Server 2022 / PowerShell 7 / SQL 2022) that verifies EOD is idle (<code>SYS_PRM 382 = '0'</code>, zero active EOD steps, no <code>.FLG</code> locks), discovers logical file names dynamically via <code>sys.database_files</code>, truncates pure report-history BLOBs, and shrinks safely while registers keep ringing.</span>
-              </div>
-              <div>
-                <strong>Audit-first production proof</strong>
-                <span>Passed lab runs first, then ran <code>-AuditOnly</code> on a live store sitting at <code>9,771 MB</code> (only <code>469 MB</code> below the 10 GB crash limit). Approved remediation truncated <code>190,272</code> bloated rows in <code>442 ms</code>, shrank the physical DB to <code>7,177 MB</code> (<code>2.59 GB</code> reclaimed), and verified overnight EOD completed cleanly.</span>
+                <strong>Core 0 CPU spike isolated + TCP-443 bypass</strong>
+                <span>Legacy SonicOS 5.8/5.9 single-core Gen 5 boxes rely on DNS Gleaning to match wildcard FQDN objects, inspecting every DNS response packet until Core 0 pins at 100%. I audited <code>80</code> store firewalls and narrowed NinjaOne access down to <code>12</code> discrete, non-wildcard FQDNs over outbound <code>TCP 443</code> only, keeping Remote Control, File Manager, and Scripts online without crashing legacy boxes before hardware replacement.</span>
               </div>
             </div>
           </article>
 
           <article class="detail-card">
-            <h2>3. SonicWALL Gen 5 DNS-gleaning crash RCA &amp; 12-FQDN whitelist</h2>
-            <p>When store SonicWALL firewalls began locking up and watchdog-rebooting under NinjaOne wildcard whitelists (<code>*.ninjarmm.com</code>), standard support advice didn’t explain why only older stores crashed.</p>
+            <h2>3. Dual-credential API governance (Observe vs. Operate), RBAC &amp; SolidCore migration</h2>
+            <p>I do not give an AI agent raw admin keys to a live RMM tenant. I separated read-only discovery from user-authorized execution and locked down technician boundaries inside NinjaOne:</p>
             <div class="detail-list">
               <div>
-                <strong>Root cause isolated</strong>
-                <span>Legacy SonicOS 5.8/5.9 (Gen 5 single-core hardware) relies on DNS Gleaning to resolve wildcard FQDN rules by inspecting every DNS response packet, spiking Core 0 to 100% CPU under dynamic cloud DNS traffic.</span>
+                <strong><code>NinjaOne Observe</code> (Read-Only MCP &amp; Collectors)</strong>
+                <span>Machine-to-machine OAuth Monitoring client encrypted with Windows user-bound DPAPI, exposing <code>27</code> named GET-only operations, <code>4 KB</code> SHA-256 payload offloading, automatic SQL credential redaction in activity logs, strict <code>rolePolicyId</code> vs. UI effective-policy separation, and <code>27/27</code> MCP behavioral tests.</span>
               </div>
               <div>
-                <strong>80-site audit &amp; slim TCP-443 bypass</strong>
-                <span>Audited 80 store firewall models (36 Gen 6/7 supported vs. 44 legacy Gen 5 units requiring hardware upgrades) and engineered a minimal 12-FQDN, non-wildcard, outbound TCP-443-only whitelist that keeps Remote Control, File Manager, and Scripts operational without tripping DNS gleaning.</span>
+                <strong><code>NinjaOne Operate</code> (PKCE User-Delegated Gateway)</strong>
+                <span>Separate Native App via OAuth 2.0 <code>PKCE S256</code> requiring human sign-in, <code>5-field</code> target contract verification (Device ID, Org, Location, System Name, Display Name) before any dispatch, strict output allowlisting, and <code>66/66</code> safety test assertions across 14 sections.</span>
+              </div>
+              <div>
+                <strong>Technician RBAC split &amp; Vigilix/SolidCore packaging</strong>
+                <span>Split standard Helpdesk roles from an <code>Automation Technician</code> role (<code>88</code> explicit permission controls across 8 sections) so routine staff keep daily support tools without accidental bulk script or shared-policy edits. Documented Vigilix-to-NinjaOne installer delivery rules covering <code>%~dp0</code> staging, clean single-payload checks, and McAfee SolidCore update-mode (<code>sadmin bu</code> / <code>eu</code>) handoffs.</span>
               </div>
             </div>
-          </article>
-
-          <article class="detail-card">
-            <h2>4. Production canary gate: Stopping a rollout when an alert stayed open</h2>
-            <p>When testing an automated network-status remediation script, I staged it on one live store system and waited for a real Windows network event. The trigger fired and cleared the target NinjaOne device field, but checking the full alert view showed the active alert itself stayed open. Holding wider rollout until the alert-reset path was checked prevented false-clear alerts across the fleet.</p>
           </article>
         </div>
 
         <aside class="detail-preview-panel">
           <figure class="career-receipt">
             <figcaption>
-              <span>Online SQL Express 10 GB remediation</span>
+              <span>Promotion gate &amp; lab simulator</span>
+              <span class="exhibit-badge">Interactive Check</span>
+            </figcaption>
+            <div class="sim-controls" role="group" aria-label="NinjaOne gate scenarios" style="padding: 0.75rem 0.75rem 0;">
+              <button type="button" class="sim-btn" data-nj-gate="ps2" aria-pressed="true">PS 2.0 Trap</button>
+              <button type="button" class="sim-btn" data-nj-gate="canary" aria-pressed="false">Canary Hold</button>
+              <button type="button" class="sim-btn" data-nj-gate="sql" aria-pressed="false">SQL EOD Lock</button>
+              <button type="button" class="sim-btn" data-nj-gate="operate" aria-pressed="false">Operate 5-Key</button>
+            </div>
+            <pre id="ninjaone-gate-out" class="sim-output" aria-live="polite" style="margin: 0.75rem;">Check     : PS 2.0 / CLR 2.0 Host Verification
+NinjaOne  : Outer job status reported SUCCESS
+Parsed    : UnsupportedPowerShell (required=5.1 detected=2.0)
+Decision  : Do NOT trust green badge. Rewrite to PS 2.0 compat &amp; retest.</pre>
+          </figure>
+
+          <figure class="career-receipt">
+            <figcaption>
+              <span>Verified lab &amp; production readbacks</span>
               <span class="exhibit-badge">Verified Readback</span>
             </figcaption>
             <dl>
-              <div><dt>Pre-repair DB size (audit)</dt><dd>9,771 MB (469 MB left)</dd></div>
-              <div><dt>Bloated report-history rows</dt><dd>190,272 truncated in 442 ms</dd></div>
-              <div><dt>Post-shrink DB size</dt><dd>7,177 MB (2.59 GB reclaimed)</dd></div>
-              <div><dt>POS checkout during run</dt><dd>Remained online</dd></div>
-              <div><dt>Overnight EOD verification</dt><dd>Completed cleanly</dd></div>
+              <div><dt>SQL Express online trim</dt><dd>9,771 → 7,177 MB (2.59 GB freed / 442 ms)</dd></div>
+              <div><dt>GCleaner safety suite</dt><dd>189/189 checks + Win7/Win11 lab pass</dd></div>
+              <div><dt>Condition network repair</dt><dd>4 policies migrated off 15-min polling</dd></div>
+              <div><dt>Canary rollout decision</dt><dd>Held when active alert stayed open</dd></div>
+              <div><dt>SonicWALL fleet audit</dt><dd>80 sites (36 ready / 44 Gen 5 + 12-FQDN)</dd></div>
+              <div><dt>Observe MCP / Operate API</dt><dd>27/27 read tests · 66/66 PKCE assertions</dd></div>
+              <div><dt>RBAC governance role</dt><dd>88 granular controls across 8 sections</dd></div>
             </dl>
           </figure>
 
           <figure class="career-receipt">
             <figcaption>
-              <span>SonicWALL fleet audit &amp; NinjaOne MCP</span>
-              <span class="exhibit-badge exhibit-badge-info">Engineering Proof</span>
+              <span>Lab → Canary → Fleet &amp; Dual Gateway</span>
+              <span class="exhibit-badge exhibit-badge-info">Architecture Diagram</span>
             </figcaption>
-            <dl>
-              <div><dt>Store firewalls audited</dt><dd>80 (36 Gen 6/7 · 44 Gen 5)</dd></div>
-              <div><dt>Wildcard crash workaround</dt><dd>12 non-wildcard FQDNs (TCP 443)</dd></div>
-              <div><dt>MCP transport &amp; safety</dt><dd>GET-only OAuth · fail-closed mutation</dd></div>
-              <div><dt>MCP behavioral suite</dt><dd>27/27 PS + stdio JSON-RPC passed</dd></div>
-              <div><dt>Canary rollout decision</dt><dd>Held when alert stayed open</dd></div>
-            </dl>
+            <div class="diagram-frame">
+              <svg role="img" viewBox="0 0 540 112" xmlns="http://www.w3.org/2000/svg" aria-labelledby="ninjaone-dossier-svg">
+                <title id="ninjaone-dossier-svg">Four-stage NinjaOne lab to fleet promotion pipeline with Observe and Operate gateways</title>
+                <rect x="6" y="14" width="120" height="82" rx="8" fill="#151b24" stroke="#2a3444"/>
+                <text x="16" y="36" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">1. PS 2.0-7.X TEST</text>
+                <text x="16" y="54" fill="#e6edf3" font-family="Inter, sans-serif" font-size="10">Offline suites</text>
+                <text x="16" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="8.5">Fail-closed mocks</text>
+                <path d="M128 55 L140 55" stroke="#38bdf8" stroke-width="2"/>
+                <rect x="142" y="14" width="120" height="82" rx="8" fill="#151b24" stroke="#2a3444"/>
+                <text x="152" y="36" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">2. LAB POLICY</text>
+                <text x="152" y="54" fill="#e6edf3" font-family="Inter, sans-serif" font-size="10">Win7 + Win11 labs</text>
+                <text x="152" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="8.5">SHA-256 + rollback</text>
+                <path d="M264 55 L276 55" stroke="#38bdf8" stroke-width="2"/>
+                <rect x="278" y="14" width="120" height="82" rx="8" fill="#151b24" stroke="#fb7185"/>
+                <text x="288" y="36" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">3. CANARY HOLD</text>
+                <text x="288" y="54" fill="#e6edf3" font-family="Inter, sans-serif" font-size="10">1 live store + readback</text>
+                <text x="288" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="8.5">Halt on open alert</text>
+                <path d="M400 55 L412 55" stroke="#34d399" stroke-width="2"/>
+                <rect x="414" y="14" width="120" height="82" rx="8" fill="#151b24" stroke="#34d399"/>
+                <text x="424" y="36" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">4. FLEET POLICY</text>
+                <text x="424" y="54" fill="#e6edf3" font-family="Inter, sans-serif" font-size="10">Condition + Kill switch</text>
+                <text x="424" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="8.5">Observe / Operate PKCE</text>
+              </svg>
+            </div>
           </figure>
 
           <div class="tags">
             <span>NinjaOne</span>
-            <span>PowerShell 2.0–7.x</span>
+            <span>PowerShell 2.0-7.x</span>
+            <span>Lab → Canary → Fleet</span>
+            <span>GCleaner</span>
             <span>SQL Express 10 GB</span>
             <span>SonicWALL RCA</span>
-            <span>MCP Server</span>
-            <span>Canary Rollouts</span>
+            <span>Observe MCP</span>
+            <span>Operate PKCE</span>
           </div>
         </aside>
       </div>
@@ -185,5 +340,25 @@
       <a href="../index.html#contact">Contact</a>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const gateBtns = document.querySelectorAll('[data-nj-gate]');
+      const gateOut = document.getElementById('ninjaone-gate-out');
+      const gateMap = {
+        ps2: "Check     : PS 2.0 / CLR 2.0 Host Verification\nNinjaOne  : Outer job status reported SUCCESS\nParsed    : UnsupportedPowerShell (required=5.1 detected=2.0)\nDecision  : Do NOT trust green badge. Rewrite to PS 2.0 compat & retest.",
+        canary: "Check     : Live Store Network Profile Trigger Canary\nField     : Custom field cleared to Healthy cleanly\nAlertView : Active alert remained OPEN in NinjaOne alert panel\nDecision  : HELD fleet push across 4 policies until alert-reset fixed.",
+        sql: "Check     : Online SQL Express 10 GB Shrink Preflight\nGuard     : Verify SYS_PRM 382='0', zero EOD steps, no .FLG lock\nAction    : Truncated 190,272 dbo.RPT_HSTR rows in 442 ms (9,771->7,177 MB)\nDecision  : Checkout stayed live; overnight EOD passed cleanly.",
+        operate: "Check     : Dual-Credential Operate Gateway Dispatch\nContract  : Enforce 5-key match (Device/Org/Loc/System/Display) + PKCE\nVerified  : 66/66 safety assertions + 27/27 GET-only Observe MCP tests\nDecision  : AI reads safely; human approves every live fleet action."
+      };
+      gateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-nj-gate');
+          gateBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (gateOut && gateMap[k]) gateOut.textContent = gateMap[k];
+        });
+      });
+    });
+  </script>
 </body>
 </html>

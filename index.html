@@ -204,9 +204,9 @@
               <span>&lt;160 KB NinjaOne script + C# scanner catching 6-DB schema drift and identical SP3/SP4 DLL ties.</span>
             </a>
             <a href="#ninjaone">
-              <em class="evidence-tag">03 · FLEET &amp; MCP</em>
-              <strong>2.59 GB SQL trim online + 80 firewalls + canary hold</strong>
-              <span>Saved a store near the 10 GB Express cap live, audited 80 firewalls, and built a GET-only NinjaOne MCP.</span>
+              <em class="evidence-tag">03 · LAB-GATED FLEET &amp; MCP</em>
+              <strong>Lab → Canary → Fleet automations + 2.59 GB live SQL shrink</strong>
+              <span>Promotes PS 2.0-7.x scripts (SQL shrink, GCleaner, condition auto-heal, EOD/auth guards) through isolated labs, canaries, and Observe/Operate gateways.</span>
             </a>
           </div>
         </aside>
@@ -433,14 +433,14 @@ Action      : Preserve ambiguity. Run live SQL oracle before patching.</pre>
 
           <!-- NINJAONE FLEET OPERATIONS -->
           <article id="ninjaone" class="career-case">
-            <p class="career-status"><span></span>Fleet architecture · Live SQL &amp; canary verified</p>
-            <h3>NinjaOne Fleet Operations: Agent-managed onboarding, online SQL recovery &amp; firewall RCA</h3>
+            <p class="career-status"><span></span>Lab → Canary → Fleet · Live RMM &amp; MCP</p>
+            <h3>NinjaOne Fleet Operations: Lab-gated automations, canary holds &amp; online SQL recovery</h3>
             <div class="before-after-strip">
-              <div><strong>Before</strong>Manual store checks, 10 GB SQL Express ceiling risk, and Gen 5 firewall crashes.</div>
-              <div><strong>After</strong>2.59 GB reclaimed online in 442 ms, 12-FQDN firewall bypass, and read-only MCP tooling.</div>
+              <div><strong>Before</strong>Manual triage, noisy 15-min polling, 10 GB SQL crash limits, and risky fleet pushes.</div>
+              <div><strong>After</strong>Lab-tested PS 2.0-7.x automations, rollback scripts, canary holds, and Observe/Operate gateways.</div>
             </div>
-            <p>I led and staged our office’s NinjaOne fleet transition alongside AI agents, designing org/location/role hierarchies, agent-maintained onboarding tracking spreadsheets, a read-only GET-only <code>ninjaone-mcp</code> server (27/27 PowerShell + stdio JSON-RPC tests), and PowerShell remediation.</p>
-            <p>In production, an audit-first online script saved a store sitting 469 MB from SQL Express’s 10 GB crash limit (reclaiming 2.59 GB in 442 ms while checkout stayed open), a SonicWALL Gen 5 DNS-gleaning RCA audited 80 firewalls with a 12-FQDN slim whitelist, and a live canary caught an unclosed alert before wider rollout.</p>
+            <p>I run NinjaOne like an engineered RMM platform: org/policy separation, Vigilix/SolidCore packaging rules, strict RBAC limits (<code>88</code> permission controls), and a promotion ladder where scripts prove PS 2.0-7.x compatibility in isolated labs with paired <code>-rollback</code> scripts before touching a single canary store.</p>
+            <p>From shrinking bloated live SQL Express databases online (<code>9,771 → 7,177 MB</code>) and condition-driven <code>GCleaner</code> disk recovery (<code>189/189</code> checks) to silent event-triggered network repair, SQL lockout guards, overnight EOD watchdogs, and SonicWALL 80-site firewall analysis, every automation is fail-closed and backed by a read-only <code>Observe</code> MCP (<code>27/27</code> tests) and <code>PKCE</code> <code>Operate</code> gateway (<code>66/66</code> assertions).</p>
 
             <div class="visual-meter-panel" aria-label="SQL Express space recovery and SonicWALL audit visual bars">
               <div class="meter-row">
@@ -465,22 +465,26 @@ Action      : Preserve ambiguity. Run live SQL oracle before patching.</pre>
               </div>
             </div>
 
-            <details>
-              <summary>Read the canary gate, SQL Express recovery, and firewall RCA</summary>
-              <p><strong>Canary gate:</strong> A real Windows network event fired the script and cleared the device field, yet an active alert stayed open. I held broader rollout until the alert-reset path was verified. <strong>SQL space recovery:</strong> Fail-closed EOD guards checked <code>SYS_PRM 382='0'</code> before truncating 190,272 report-history BLOB rows and running <code>DBCC SHRINKFILE</code> online.</p>
-            </details>
+            <div class="sim-panel" id="ninjaone-sim" aria-label="Interactive NinjaOne Fleet Automation Explorer">
+              <div class="sim-header">
+                <span class="sim-title">Fleet automation &amp; canary explorer</span>
+                <span class="sim-hint">Inspect lab gates &amp; live fleet runs</span>
+              </div>
+              <div class="sim-controls" role="group" aria-label="NinjaOne automation scenarios">
+                <button type="button" class="sim-btn" data-nj-case="sql" aria-pressed="true">SQL Shrink</button>
+                <button type="button" class="sim-btn" data-nj-case="gcleaner" aria-pressed="false">GCleaner Disk</button>
+                <button type="button" class="sim-btn" data-nj-case="network" aria-pressed="false">Auto-Heal Net</button>
+                <button type="button" class="sim-btn" data-nj-case="canary" aria-pressed="false">Canary Hold</button>
+              </div>
+              <pre id="ninjaone-sim-out" class="sim-output" aria-live="polite">Automation : Online SQL Express 10 GB Space Recovery (PS 2.0-7.x)
+Preflight  : SYS_PRM 382='0' (EOD idle) + Audit-only pass (9,771 MB)
+Live Run   : Truncated 190,272 dbo.RPT_HSTR rows in 442 ms -> 7,177 MB</pre>
+            </div>
 
-            <figure class="career-receipt">
-              <figcaption>
-                <span>Fleet automation &amp; canary readback</span>
-                <span class="exhibit-badge">Verified Readback</span>
-              </figcaption>
-              <dl>
-                <div><dt>Online SQL Express recovery</dt><dd>9,771 → 7,177 MB (2.59 GB freed)</dd></div>
-                <div><dt>SonicWALL Gen 5 crash bypass</dt><dd>80 sites audited · 12-FQDN whitelist</dd></div>
-                <div><dt>NinjaOne MCP &amp; canary gate</dt><dd>GET-only OAuth · open alert caught</dd></div>
-              </dl>
-            </figure>
+            <details>
+              <summary>How lab checks, EOD/SQL-auth guards, and rollback pairs keep stores safe</summary>
+              <p><strong>PS 2.0 verification:</strong> NinjaOne can mark an outer script job green <code>SUCCESS</code> even when an inner PS 2.0 endpoint throws <code>UnsupportedPowerShell</code>, so my scripts parse structured inner output. <strong>Auto-healing contract:</strong> Ambiguous inputs exit with zero mutations, every condition keeps a kill switch + paired rollback script, and the <code>Observe</code>/<code>Operate</code> API split stops AI from modifying a live tenant without 5-key target match and human approval.</p>
+            </details>
 
             <figure class="career-receipt">
               <figcaption>
@@ -489,27 +493,27 @@ Action      : Preserve ambiguity. Run live SQL oracle before patching.</pre>
               </figcaption>
               <div class="diagram-frame">
                 <svg role="img" viewBox="0 0 540 100" xmlns="http://www.w3.org/2000/svg" aria-labelledby="ninjaone-mcp-svg-title">
-                  <title id="ninjaone-mcp-svg-title">Read-only GET-only NinjaOne MCP flow with SHA-256 offload and fail-closed canary hold</title>
+                  <title id="ninjaone-mcp-svg-title">Lab to Canary to Fleet flow with GET-only Observe MCP and PKCE Operate gate</title>
                   <rect x="6" y="14" width="156" height="72" rx="8" fill="#151b24" stroke="#2a3444"/>
-                  <text x="18" y="38" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1. GET-ONLY OAUTH</text>
-                  <text x="18" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">Monitoring scope only</text>
-                  <text x="18" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">27/27 tests pass</text>
+                  <text x="18" y="38" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1. LAB + OBSERVE MCP</text>
+                  <text x="18" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">Win7/Win11 + GET-only</text>
+                  <text x="18" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">27/27 MCP tests pass</text>
                   <path d="M166 50 L188 50" stroke="#38bdf8" stroke-width="2"/>
                   <rect x="192" y="14" width="156" height="72" rx="8" fill="#151b24" stroke="#2a3444"/>
-                  <text x="204" y="38" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">2. PAYLOAD GUARD</text>
-                  <text x="204" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">4 KB SHA-256 offload</text>
-                  <text x="204" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">No blind mutation</text>
+                  <text x="204" y="38" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">2. CANARY + ROLLBACK</text>
+                  <text x="204" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">1 store + alert readback</text>
+                  <text x="204" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">Held rollout on alert</text>
                   <path d="M352 50 L374 50" stroke="#38bdf8" stroke-width="2"/>
                   <rect x="378" y="14" width="156" height="72" rx="8" fill="#151b24" stroke="#34d399"/>
-                  <text x="390" y="38" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">3. CANARY GATE</text>
-                  <text x="390" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">Checks open alerts</text>
-                  <text x="390" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">Held fleet rollout</text>
+                  <text x="390" y="38" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">3. FLEET + PKCE</text>
+                  <text x="390" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">Condition + 5-key contract</text>
+                  <text x="390" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">66/66 Operate assertions</text>
                 </svg>
               </div>
             </figure>
 
             <div class="case-links-row">
-              <a class="career-text-link" href="cases/ninjaone-fleet.html">Read the full NinjaOne &amp; MCP dossier →</a>
+              <a class="career-text-link" href="cases/ninjaone-fleet.html">Read the full NinjaOne lab, canary &amp; automation dossier →</a>
             </div>
           </article>
 
@@ -887,10 +891,10 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           </article>
 
           <article class="project-card filter-flagship">
-            <p class="career-status"><span></span>Production canary</p>
+            <p class="career-status"><span></span>Lab → Canary → Fleet</p>
             <h3>NinjaOne Fleet Operations</h3>
-            <div class="card-metric">2.59 GB freed · 80 firewalls</div>
-            <p>Policy administration, inventory checks, and staged PowerShell canary verification for distributed grocery endpoints.</p>
+            <div class="card-metric">2.59 GB freed · 189/189 GCleaner · 66/66 PKCE</div>
+            <p>Lab-gated PS 2.0-7.x fleet automation (SQL shrink, GCleaner, condition auto-heal, EOD/auth guards), RBAC split, and Observe/Operate gateways.</p>
             <div class="tags"><span>NinjaOne</span><span>PowerShell</span><span>Windows</span></div>
             <div class="case-links-row"><a class="career-text-link" href="cases/ninjaone-fleet.html">Open dossier →</a></div>
           </article>
@@ -1280,6 +1284,23 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           const key = btn.getAttribute('data-rb-stage');
           rbButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
           if (rbOut && rbStages[key]) rbOut.textContent = rbStages[key];
+        });
+      });
+
+      // --- Interactive NinjaOne Fleet Automation Explorer ---
+      const njButtons = document.querySelectorAll('[data-nj-case]');
+      const njOut = document.getElementById('ninjaone-sim-out');
+      const njCases = {
+        sql: "Automation : Online SQL Express 10 GB Space Recovery (PS 2.0-7.x)\nPreflight  : SYS_PRM 382='0' (EOD idle) + Audit-only pass (9,771 MB)\nLive Run   : Truncated 190,272 dbo.RPT_HSTR rows in 442 ms -> 7,177 MB",
+        gcleaner: "Automation : GCleaner C: Recovery + Aged Backup Archiver\nSafety     : Skips locked SQL TLOGs, enforces 5 GiB / 10% floor, undoable move\nVerified   : 189/189 local checks + legacy Win7/PS2 & Win11 lab pass",
+        network: "Automation : Condition-Driven Network Profile Auto-Repair\nArchitecture: Script Result Condition pair replaces noisy 15-min polling\nSafety     : Holds on ambiguous NICs + kill switch + paired rollback script",
+        canary: "Check      : Live Network-Event Canary + API Safety Gate\nFinding    : Target field cleared cleanly, but active alert stayed open\nDecision   : Held fleet rollout; backed by 27/27 Observe & 66/66 PKCE tests"
+      };
+      njButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-nj-case');
+          njButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (njOut && njCases[key]) njOut.textContent = njCases[key];
         });
       });
 
