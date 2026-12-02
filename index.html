@@ -1284,26 +1284,6 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           }
         });
       }
-
-      // --- Subtle Scroll Reveal (respects prefers-reduced-motion) ---
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const revealEls = document.querySelectorAll('.career-case, .workload-grid article, .map-stage, .project-card');
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-        revealEls.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top > window.innerHeight) {
-            el.classList.add('reveal-ready');
-            io.observe(el);
-          }
-        });
-      }
     });
   </script>
 </body>
