@@ -16,7 +16,6 @@ This repository is James Clark's public GitHub Pages portfolio. The homepage lea
 - Interactive cursor/focus polish: `assets/spotlight.js`
 - Proof log: `proof-log.html`
 - Project pages:
-  - `projects/rdscore.html`
   - `projects/auditme-codexsystem.html`
   - `projects/gthreads.html`
   - `projects/project-launcher.html`
@@ -80,5 +79,5 @@ The paste-ready handoff is saved locally at private-source-materials/ANTIGRAVITY
 - **Branch:** `antigravity/field-engineering-portfolio` (branched from `codex/career-portfolio` at `69a417e`; `main` at `bf20d6d` and `codex/career-portfolio` remain untouched).
 - **Strategy & Starter Pack:** Permanent operating contract, strategy, source-truth matrix, distribution roadmap, and `portfolio-refresh` skill saved in `c:\Projects\Website\`.
 - **Visual & Architectural Upgrade:** Rebuilt with a Technical Field Manual + Dark Telemetry Console design system (`style.css?v=2.0.0`), inline architecture SVGs, semantic responsive telemetry tables, and explicit artifact labels (`Verified Readback`, `Recorded Fixture`, `Architecture Diagram`, `Representative Format`, `Approved Demo Capture`).
-- **New Dedicated Case Pages:** Added `cases/rds-sales-rebuilder.html`, `cases/spchecker.html`, `cases/ninjaone-fleet.html`, and `cases/s4hookchecker.html`, plus updated `proof-log.html`, `sitemap.xml`, and `llms.txt` (10 total public HTML routes).
+- **New Dedicated Case Pages:** Added `cases/sales-rebuilder.html`, `cases/spchecker.html`, `cases/ninjaone-fleet.html`, and `cases/s4hookchecker.html`, plus updated `proof-log.html`, `sitemap.xml`, and `llms.txt` (`RDSCore` and old `RDS` prefix retired).
 - **Truth Updates Applied:** Kept Map 2 live 4-day recovery distinct from Map 3 `SalesRebuilder.exe` `v0.8.0` lab full-cycle Apply/Rollback; updated SPChecker to `v2.2.10` (171 releases / 21 base families, 6-DB `DeployDB`, 566/566 + 645/645 parity); added S4HookChecker; kept GPing `2.0.0-rc.8` distinct from the public repo; preserved bounded DoorDash partner-support wording. Not pushed or deployed without James's approval.

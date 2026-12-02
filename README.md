@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  This repository powers my public GitHub Pages portfolio. The real showcase lives on the site below.
+  Public portfolio and technical field dossiers for James Clark (DevBuddy / PromptCoder).
 </p>
 
 <p align="center">
@@ -17,48 +17,21 @@
 
 ---
 
-### 🌐 Live Portfolio
-**Start here:** [https://sinisterj12.github.io/](https://sinisterj12.github.io/)
-
-This repository is the deployment source for my public portfolio. The site is where I present the broader picture: public proof of work, private operational systems, AI-assisted builds, and the kind of real-world tooling I actually spend time creating.
-
----
-
-### 🚀 What the Site Shows
-- Featured public repositories you can inspect directly
-- Private and internal operational systems presented at the product level
-- Public-safe project detail pages for RDSCore, AuditME / CodexSystem, GThreads, and Project Launcher
-- A proof log / build journal for visible progress and verification notes
-- DevBuddy branding and portfolio direction
-- Real-world support, automation, and operational tooling work
-
----
-
-### 📌 Public Proof Repositories
-- [PQManager](https://github.com/Sinisterj12/PQManager) — tray-based Windows utility built to stabilize a failing print queue in a live NCR environment
-- [Gping](https://github.com/Sinisterj12/Gping) — network diagnostics and monitoring project evolving toward a service-based operational tool
+### What the Site Covers
+- **Flagship Field & Lab Case Dossiers:**
+  - [Sales Rebuilder](https://sinisterj12.github.io/cases/sales-rebuilder.html): four-day live store close recovery + isolated Rust scratch-DB app
+  - [SPChecker](https://sinisterj12.github.io/cases/spchecker.html): Windows &amp; NinjaOne scanner checking 171 saved Encor updates across PS 2.0-7.x
+  - [NinjaOne Fleet Operations](https://sinisterj12.github.io/cases/ninjaone-fleet.html): lab-first RMM automation pipeline, canary gates, online SQL Express 10 GB shrink, GCleaner, SonicWALL audit, and read-only `Observe` / human-approved `Operate` API boundaries
+  - [S4HookChecker](https://sinisterj12.github.io/cases/s4hookchecker.html): register `wphook.dll` mode diagnostics and copy-drift detection
+- **Public Proof Repositories:**
+  - [Gping](https://github.com/Sinisterj12/Gping): dual-target Windows network monitor written in Go
+  - [PQManager](https://github.com/Sinisterj12/PQManager): Windows tray utility for resetting stalled NCR virtual-terminal print queues
+- **Workflow &amp; Past Utility Pages:**
+  - [AuditME / CodexSystem](https://sinisterj12.github.io/projects/auditme-codexsystem.html)
+  - [GThreads](https://sinisterj12.github.io/projects/gthreads.html)
+  - [Project Launcher](https://sinisterj12.github.io/projects/project-launcher.html)
+  - [Proof Log](https://sinisterj12.github.io/proof-log.html)
 
 ---
-
-### 🧭 Private / Operational Work Featured on the Site
-The live portfolio also references internal and private work that is not fully public on GitHub, including operational systems and command-center style builds such as **RDSCore**.
-
-Project detail pages:
-- [RDSCore CRM Workspace](https://sinisterj12.github.io/projects/rdscore.html)
-- [AuditME / CodexSystem](https://sinisterj12.github.io/projects/auditme-codexsystem.html)
-- [GThreads](https://sinisterj12.github.io/projects/gthreads.html)
-- [Project Launcher](https://sinisterj12.github.io/projects/project-launcher.html)
-- [Proof Log](https://sinisterj12.github.io/proof-log.html)
-
----
-
-### 👤 GitHub Profile
-More repositories and activity:
 
 **GitHub:** [github.com/Sinisterj12](https://github.com/Sinisterj12)
-
----
-
-<div align="center">
-  <sub>Built by <a href="https://github.com/Sinisterj12">Sinisterj12</a> · DevBuddy Portfolio</sub>
-</div>

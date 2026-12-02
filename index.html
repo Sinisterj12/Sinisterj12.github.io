@@ -436,7 +436,7 @@ Action      : Preserve ambiguity. Run live SQL oracle before patching.</pre>
             <p class="career-status"><span></span>Lab → Canary → Fleet · Live RMM &amp; MCP</p>
             <h3>NinjaOne Fleet Operations: Lab-gated automations, canary holds &amp; online SQL recovery</h3>
             <div class="before-after-strip">
-              <div><strong>Before</strong>Manual triage, noisy 15-min polling, 10 GB SQL crash limits, and risky fleet pushes.</div>
+              <div><strong>Before</strong>Manual triage, noisy 15-min polling, 10 GB SQL crash limits, and one-off manual scripts.</div>
               <div><strong>After</strong>Lab-tested PS 2.0-7.x automations, rollback scripts, canary holds, and Observe/Operate gateways.</div>
             </div>
             <p>I run NinjaOne like an engineered RMM platform: org/policy separation, Vigilix/SolidCore packaging rules, strict RBAC limits (<code>88</code> permission controls), and a promotion ladder where scripts prove PS 2.0-7.x compatibility in isolated labs with paired <code>-rollback</code> scripts before touching a single canary store.</p>
@@ -706,9 +706,9 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <div>
             <p class="career-kicker">PromptCoder to Vibe Coding</p>
             <h2 id="ai-practice-title">Didn't go to school for code. Vibe coded with AI. Built to survive a store close.</h2>
-            <p>I picked the screen name <strong>PromptCoder</strong> before people called it "vibe coding," and I'm upfront about how I work: I don't code by hand or type Rust and PowerShell from scratch. When AI tools first came out, nobody really knew how to work with them, and everyone was fumbling through prompts in the dark. As weekly and monthly model updates rolled out, I stuck with it through late nights and hundreds of broken practice runs until I figured out my own ways to steer AI so it actually does the job right.</p>
-            <p>Because my repos and agent instructions are already structured cleanly, I recently spent roughly 30 minutes setting up an AI workflow to stage and send our Vigilix-to-NinjaOne installer patches while the team was buried in live store support. Instead of losing hours to manual clicks, I built myself an AI tech that follows my exact package rules.</p>
-            <p>After 18 years of store closes, register lockups, and live SQL emergencies, what separates a fragile prompt demo from a tool I can trust is knowing <strong>what breaks in production, what evidence proves a fix is safe, and where the AI is guessing.</strong></p>
+            <p>I picked the screen name <strong>PromptCoder</strong> before people called it "vibe coding," and I'm upfront about how I work: I don't code by hand or type Rust and PowerShell from scratch. When I first started using AI for real support tooling, I worked strictly inside <strong>isolated labs only</strong>. Every script AI wrote got reviewed by me, tested on a lab server, fixed, and tested again across different Windows and POS versions before I ever brought a careful test to one live site.</p>
+            <p>Whenever an agent slipped up early on, I turned that miss into a stricter rule in my global instructions and repo checklists. Over time those ongoing rules cut mistakes way down, keeping security checks tight and human review in charge. Because those repo guardrails are already in place, I recently spent roughly 30 minutes spinning up an AI prep workflow to verify and stage Vigilix-to-NinjaOne installer kits for human review and approved dispatch during busy rollout weeks.</p>
+            <p>After 18 years of store closes, register lockups, and live SQL emergencies, the safety line stays simple: <strong>labs first, AI read-only or offline, and a human holds the keys for any live store change.</strong></p>
             <div class="case-links-row">
               <a class="career-text-link" href="proof-log.html">Read the Proof Log build journal →</a>
             </div>
@@ -716,20 +716,20 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
 
           <ol class="career-method">
             <li>
-              <strong>Start with the real store mess</strong>
-              <span>Grab exact DLL hashes, SQL schemas, register journals, or NinjaOne event logs before asking an AI to write a single line.</span>
+              <strong>Isolated labs only before any store</strong>
+              <span>I started in lab VMs and spare test boxes with zero customer contact, matching real Windows and POS files before trusting a line.</span>
             </li>
             <li>
-              <strong>Make it match a working machine</strong>
-              <span>Force every build to match a known-good baseline, like 16 Windows test packages or running the C# and PowerShell scans side by side.</span>
+              <strong>Review, lab test, revise, test more versions</strong>
+              <span>Read what AI writes, test it on my lab myself, fix edge cases, and retest across older Win7 and newer Win11 builds until both agree.</span>
             </li>
             <li>
-              <strong>Test in a sandbox with an undo button</strong>
-              <span>Run changes inside a scratch database, safe isolated bounds, or one test store first and prove a clean rollback before going near a fleet.</span>
+              <strong>One careful live check with an undo script ready</strong>
+              <span>Test on a single site only after lab passes across versions, with a clean rollback script ready and full alert/status readback verified.</span>
             </li>
             <li>
-              <strong>Write down the rules so AI remembers</strong>
-              <span>Save verified facts, version matrices, and check logs in Git so the next session never starts over with amnesia.</span>
+              <strong>Harden global &amp; repo rules ongoing</strong>
+              <span>Every new catch becomes a permanent check in my Git rules, export scanners, and read-only guardrails so safety keeps tightening.</span>
             </li>
           </ol>
         </div>
@@ -737,7 +737,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
         <div class="ai-matrix-wrap">
           <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ai-judgment-cap">
             <table class="telemetry-table stack-mobile">
-              <caption id="ai-judgment-cap">How I keep AI from breaking live store tools</caption>
+              <caption id="ai-judgment-cap">How I keep AI locked down and safe around live store tools</caption>
               <thead>
                 <tr>
                   <th scope="col">Tool</th>
@@ -766,13 +766,36 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
                   <td data-label="How I proved it was safe">Spotted an open alert; held fleet rollout</td>
                 </tr>
                 <tr>
-                  <th scope="row">Vigilix → NinjaOne Rollout</th>
-                  <td data-label="What I had AI build">~30-min agent workflow built from repo instructions to prep and send store installer patches</td>
-                  <td data-label="Where I stepped in">Locked it to my package layout, payload verification, and single-store safety checks</td>
-                  <td data-label="How I proved it was safe">Repeatable AI tech offloading rollout clicks</td>
+                  <th scope="row">Vigilix → NinjaOne Prep</th>
+                  <td data-label="What I had AI build">~30-min rule-locked workflow staging and verifying store installer kits before rollout</td>
+                  <td data-label="Where I stepped in">Locked it to my package layout, payload verification, and human-only live dispatch approval</td>
+                  <td data-label="How I proved it was safe">Human holds dispatch; zero blind runs</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <div class="security-lock-strip" aria-label="Security and safety non-negotiables">
+          <div class="lock-tile">
+            <span>01 · Labs First</span>
+            <strong>Multi-Version Lab Gate</strong>
+            <em>Scripts iterate across Windows 7 &amp; Windows 11 labs before touching any live endpoint.</em>
+          </div>
+          <div class="lock-tile">
+            <span>02 · Zero Exposed Secrets</span>
+            <strong>User-Bound Vaults Only</strong>
+            <em>OAuth tokens stay in Windows DPAPI local storage, never in Git, chat, or scripts.</em>
+          </div>
+          <div class="lock-tile">
+            <span>03 · Human Controls Keys</span>
+            <strong>No Blind AI Dispatch</strong>
+            <em>AI runs read-only telemetry or local prep; humans sign in and approve live runs.</em>
+          </div>
+          <div class="lock-tile">
+            <span>04 · Ongoing Hardening</span>
+            <strong>Rules Tighten Over Time</strong>
+            <em>Every slip updates global rules, RBAC boundaries, and automated export scanners.</em>
           </div>
         </div>
       </div>

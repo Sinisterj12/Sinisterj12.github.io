@@ -81,25 +81,25 @@
             <p class="section-label">How updates earn fleet trust</p>
             <h2>My 4-stage Lab → Canary → Fleet promotion ladder</h2>
           </div>
-          <p class="section-note">Every production automation follows a silent healing contract: stale or ambiguous data does nothing, every fix has an undo script, and every healing trigger has a kill switch.</p>
+          <p class="section-note">I started strictly in isolated labs with AI, reviewing every script, testing across OS versions, and tightening my global and repo rules continuously before trusting any live check.</p>
         </div>
 
         <ol class="career-method">
           <li>
-            <strong>Offline compatibility &amp; host-trap tests (PS 2.0 through PS 7.x)</strong>
-            <span>Validate behavior across legacy Windows 7 / Server 2008 R2 (<code>PowerShell 2.0</code>, <code>CLR 2.0</code>) and Windows 11 / Server 2022 before upload. One subtle trap I caught early: NinjaOne marks an activity green <code>SUCCESS</code> on the outside even when a PS 2.0 box throws <code>UnsupportedPowerShell</code> inside, so my collectors inspect structured output payloads rather than trusting the badge alone.</span>
+            <strong>Labs-only origin &amp; offline compatibility (PS 2.0 through PS 7.x)</strong>
+            <span>Every early script stayed inside isolated labs while I built up permanent review rules. I validate behavior across legacy Windows 7 / Server 2008 R2 (<code>PowerShell 2.0</code>, <code>CLR 2.0</code>) and Windows 11 / Server 2022 before upload, and inspect structured inner output so an outer green NinjaOne <code>SUCCESS</code> badge never masks a PS 2.0 error.</span>
           </li>
           <li>
-            <strong>Isolated Lab policy + SHA-256 source matching</strong>
-            <span>Run candidates against dedicated legacy and modern lab machines under an isolated lab-only policy (effective target count = <code>1</code>, zero shared customer inheritance). Match SHA-256 digests between local Git source and saved NinjaOne scripts, and stage paired <code>-production.ps1</code> / <code>-rollback.ps1</code> files before touching any store.</span>
+            <strong>Review, lab test myself, revise &amp; retest across versions</strong>
+            <span>Run candidates myself against dedicated legacy and modern lab machines under an isolated lab-only policy (effective target count = <code>1</code>, zero shared store inheritance), match SHA-256 digests between local source and saved scripts, and stage paired <code>-production.ps1</code> / <code>-rollback.ps1</code> files before touching any store.</span>
           </li>
           <li>
-            <strong>Single-store canary &amp; alert readback verification</strong>
-            <span>Stage on one real production endpoint and wait for an organic event or safe read-only audit first. On a real Windows network-profile trigger, the canary cleared the target custom field cleanly while leaving the active alert open, proving why I read back the full alert panel and held wider rollout until fixed.</span>
+            <strong>Single-store careful check &amp; alert readback</strong>
+            <span>Only after multi-version lab passes do I run one carefully observed check on a single live system. When a real Windows network-profile trigger cleared the custom field cleanly while leaving the active alert open, reading the full alert panel caught the gap and held broader rollout immediately.</span>
           </li>
           <li>
-            <strong>Fleet policy promotion with kill-switch safety</strong>
-            <span>Promote into role-specific policies (separating MFS servers, LFS controllers, staffed lanes, and self-checkout) with frequency cooldowns, explicit device-role exclusions, and a kill switch that disables automated remediation without turning off monitoring.</span>
+            <strong>Ongoing rule hardening &amp; kill-switch governance</strong>
+            <span>Every edge case tightens my global rules, repo preflight checklists, and fail-closed healing contracts (cooldowns, role exclusions, and a kill switch that disables auto-healing without shutting off monitoring).</span>
           </li>
         </ol>
       </div>
@@ -201,7 +201,7 @@
 
           <article class="detail-card">
             <h2>2. SonicWALL Gen 5 DNS-gleaning crash RCA &amp; 12-FQDN whitelist</h2>
-            <p>When older store SonicWALL units began locking up and watchdog-rebooting under NinjaOne's broad wildcard whitelist (<code>*.ninjarmm.com</code>), standard support guidance blamed general network load.</p>
+            <p>When older store firewall units began locking up and watchdog-rebooting under broad wildcard RMM whitelists, standard support guidance blamed general network load.</p>
             <div class="visual-meter-panel" aria-label="SonicWALL 80-site audit bar">
               <div class="meter-row">
                 <div class="meter-labels">
@@ -235,8 +235,8 @@
                 <span>Separate Native App via OAuth 2.0 <code>PKCE S256</code> requiring human sign-in, <code>5-field</code> target contract verification (Device ID, Org, Location, System Name, Display Name) before any dispatch, strict output allowlisting, and <code>66/66</code> safety test assertions across 14 sections.</span>
               </div>
               <div>
-                <strong>Technician RBAC split, 30-min Vigilix-to-NinjaOne AI rollout &amp; SolidCore packaging</strong>
-                <span>Split standard Helpdesk roles from an <code>Automation Technician</code> role (<code>88</code> explicit permission controls across 8 sections) so routine staff keep daily support tools without accidental bulk script or shared-policy edits. Documented Vigilix-to-NinjaOne installer delivery rules covering <code>%~dp0</code> staging, clean single-payload checks, and McAfee SolidCore update-mode (<code>sadmin bu</code> / <code>eu</code>) handoffs. Because those repo rules were already structured cleanly, spinning up an AI agent workflow to prepare and dispatch Vigilix-to-NinjaOne installer patches took roughly 30 minutes, working like a dependable extra AI tech while the team stayed on live escalations.</span>
+                <strong>Technician RBAC split, 30-min human-approved migration prep &amp; SolidCore packaging</strong>
+                <span>Split standard Helpdesk roles from an <code>Automation Technician</code> role (<code>88</code> explicit permission controls across 8 sections) so routine staff keep daily support tools without accidental bulk script or shared-policy edits. Documented Vigilix-to-NinjaOne installer delivery rules covering <code>%~dp0</code> staging, clean single-payload checks, and McAfee SolidCore update-mode (<code>sadmin bu</code> / <code>eu</code>) handoffs. Because those repo rules and guardrails keep tightening over time, setting up an AI prep workflow to check hashes and stage Vigilix-to-NinjaOne installer kits for human review and approved dispatch took roughly 30 minutes.</span>
               </div>
             </div>
           </article>
