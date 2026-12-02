@@ -173,13 +173,17 @@
             <span>Rust · Go · C# · PowerShell</span>
           </div>
           <div class="career-actions">
-            <a class="button button-primary" href="#accomplishments">Inspect the case studies</a>
-            <a class="button button-ghost" href="cases/sales-rebuilder.html">Flagship SQL recovery dossier</a>
+            <a class="button button-primary" href="#accomplishments">Explore case studies</a>
+            <a class="button button-ghost" href="cases/sales-rebuilder.html">Flagship SQL dossier</a>
             <a class="button button-ghost" href="https://github.com/Sinisterj12" target="_blank" rel="me noreferrer">GitHub</a>
           </div>
         </div>
 
         <aside class="career-evidence" aria-label="Verified work highlights">
+          <div class="dossier-header-bar">
+            <span><i class="status-pulse" aria-hidden="true"></i>FIELD TELEMETRY // WICHITA, KS</span>
+            <span class="dossier-badge">3 VERIFIED CASES</span>
+          </div>
           <div class="career-profile">
             <img src="assets/james-clark-brainstorming.jpg" alt="James Clark, Technical Support Manager" width="675" height="675" />
             <div>
@@ -187,19 +191,22 @@
               <span>Grocery POS · Escalations · Automation</span>
             </div>
           </div>
-          <p class="dossier-heading">Jump directly to verified case evidence</p>
+          <p class="dossier-heading">Jump straight to the proof</p>
           <div class="career-evidence-list">
             <a href="#sales-recovery">
-              <strong>Split a combined Encor store close back into 4 trading days</strong>
-              <span>Three days of reports were blank while checkout stayed live. Rebuilt from register journals and verified with 204 repaired SQL checks and 12 native reports.</span>
+              <em class="evidence-tag">01 · SQL RECOVERY</em>
+              <strong>Split a combined Encor close back into 4 trading days</strong>
+              <span>Checkout stayed open while 3 blank days came back cleanly (204 SQL checks + 12 native reports).</span>
             </a>
             <a href="#spchecker">
+              <em class="evidence-tag">02 · FLEET DIAGNOSTIC</em>
               <strong>Indexed 171 Encor releases across 21 base families</strong>
-              <span>Built a single-file diagnostic + &lt;160 KB NinjaOne script that catches 6-database schema drift and preserves identical-binary SP3/SP4 ties instead of guessing.</span>
+              <span>&lt;160 KB NinjaOne script + C# scanner catching 6-DB schema drift and identical SP3/SP4 DLL ties.</span>
             </a>
             <a href="#ninjaone">
-              <strong>Engineered solo NinjaOne onboarding, live SQL space recovery &amp; canary gates</strong>
-              <span>Recovered 2.59 GB on a store 469 MB from the 10 GB SQL Express limit without closing lanes, diagnosed 80 store firewalls, built a read-only MCP server, and stopped a canary rollout over an unclosed alert.</span>
+              <em class="evidence-tag">03 · FLEET &amp; MCP</em>
+              <strong>2.59 GB SQL trim online + 80 firewalls + canary hold</strong>
+              <span>Saved a store near the 10 GB Express cap live, audited 80 firewalls, and built a GET-only NinjaOne MCP.</span>
             </a>
           </div>
         </aside>
@@ -473,6 +480,32 @@ Action      : Preserve ambiguity. Run live SQL oracle before patching.</pre>
                 <div><dt>SonicWALL Gen 5 crash bypass</dt><dd>80 sites audited · 12-FQDN whitelist</dd></div>
                 <div><dt>NinjaOne MCP &amp; canary gate</dt><dd>GET-only OAuth · open alert caught</dd></div>
               </dl>
+            </figure>
+
+            <figure class="career-receipt">
+              <figcaption>
+                <span>Read-only NinjaOne MCP + canary safety path</span>
+                <span class="exhibit-badge exhibit-badge-info">Architecture Diagram</span>
+              </figcaption>
+              <div class="diagram-frame">
+                <svg role="img" viewBox="0 0 540 100" xmlns="http://www.w3.org/2000/svg" aria-labelledby="ninjaone-mcp-svg-title">
+                  <title id="ninjaone-mcp-svg-title">Read-only GET-only NinjaOne MCP flow with SHA-256 offload and fail-closed canary hold</title>
+                  <rect x="6" y="14" width="156" height="72" rx="8" fill="#151b24" stroke="#2a3444"/>
+                  <text x="18" y="38" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1. GET-ONLY OAUTH</text>
+                  <text x="18" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">Monitoring scope only</text>
+                  <text x="18" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">27/27 tests pass</text>
+                  <path d="M166 50 L188 50" stroke="#38bdf8" stroke-width="2"/>
+                  <rect x="192" y="14" width="156" height="72" rx="8" fill="#151b24" stroke="#2a3444"/>
+                  <text x="204" y="38" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">2. PAYLOAD GUARD</text>
+                  <text x="204" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">4 KB SHA-256 offload</text>
+                  <text x="204" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">No blind mutation</text>
+                  <path d="M352 50 L374 50" stroke="#38bdf8" stroke-width="2"/>
+                  <rect x="378" y="14" width="156" height="72" rx="8" fill="#151b24" stroke="#34d399"/>
+                  <text x="390" y="38" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">3. CANARY GATE</text>
+                  <text x="390" y="56" fill="#e6edf3" font-family="Inter, sans-serif" font-size="11">Checks open alerts</text>
+                  <text x="390" y="72" fill="#98a6ba" font-family="JetBrains Mono, monospace" font-size="9">Held fleet rollout</text>
+                </svg>
+              </div>
             </figure>
 
             <div class="case-links-row">
@@ -753,6 +786,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
             <span>Remote &amp; Store Infra</span>
           </div>
           <div class="why-build-band">
+            <span class="why-build-kicker">Origin &amp; Drive</span>
             <h3>Why I build</h3>
             <p>Growing up, I was always chasing the next wave of tech. Nothing ever felt fast enough, and later on, raising my kids in a single-income household with no safety net only pushed me harder to figure things out on my own. I started on a POS helpdesk with zero experience, got handed the wheel on tough store escalations, and kept pushing forward.</p>
             <p>When AI first dropped, nobody really knew how to work with it yet. As updates rolled out faster and the tools got sharper, I stuck with it through late nights, busted practice runs, and hundreds of trial builds until I found my own ways to keep AI honest. Once I paired tight testing habits with real store instincts, it felt like the ceiling disappeared.</p>
@@ -835,9 +869,10 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
 
         <div class="project-archive-grid">
           <article class="project-card filter-flagship">
-            <p class="career-status"><span></span>Live verified + Rust lab-qualified</p>
+            <p class="career-status"><span></span>Live verified · Lab EXE</p>
             <h3>Sales Rebuilder</h3>
-            <p>Four-day live Encor sales recovery from combined close + standalone Map 3 Rust EXE with PE IAT hooks and bit-exact lab rollback.</p>
+            <div class="card-metric">204 SQL checks · v0.8.0 lab</div>
+            <p>Four-day live Encor sales recovery from combined close + standalone Map 3 Rust EXE with PE IAT hooks and byte-for-byte lab rollback.</p>
             <div class="tags"><span>Rust</span><span>SQL Server</span><span>Encor</span></div>
             <div class="case-links-row"><a class="career-text-link" href="cases/sales-rebuilder.html">Open dossier →</a></div>
           </article>
@@ -845,6 +880,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <article class="project-card filter-flagship">
             <p class="career-status"><span></span>Fleet &amp; lab qualified</p>
             <h3>SPChecker</h3>
+            <div class="card-metric">171 releases · 566/566 tests</div>
             <p>Single-file diagnostic + &lt;160 KB NinjaOne script indexing 171 Encor releases, 6-DB DeployDB checks, and SQL tie-breakers.</p>
             <div class="tags"><span>C#</span><span>PowerShell</span><span>CLR 2.0</span></div>
             <div class="case-links-row"><a class="career-text-link" href="cases/spchecker.html">Open dossier →</a></div>
@@ -853,6 +889,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <article class="project-card filter-flagship">
             <p class="career-status"><span></span>Production canary</p>
             <h3>NinjaOne Fleet Operations</h3>
+            <div class="card-metric">2.59 GB freed · 80 firewalls</div>
             <p>Policy administration, inventory checks, and staged PowerShell canary verification for distributed grocery endpoints.</p>
             <div class="tags"><span>NinjaOne</span><span>PowerShell</span><span>Windows</span></div>
             <div class="case-links-row"><a class="career-text-link" href="cases/ninjaone-fleet.html">Open dossier →</a></div>
@@ -861,14 +898,16 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <article class="project-card filter-flagship">
             <p class="career-status career-status-lab"><span></span>Active diagnostic build</p>
             <h3>S4HookChecker</h3>
+            <div class="card-metric">WPHOOK_01..16 · Copy drift</div>
             <p>WinPOS DRV32 hook mode classifier, WPHOOK chain parser, ProgramData copy-drift detector, and upgrade hazard guard.</p>
             <div class="tags"><span>C#</span><span>PowerShell</span><span>WinPOS</span></div>
             <div class="case-links-row"><a class="career-text-link" href="cases/s4hookchecker.html">Open dossier →</a></div>
           </article>
 
           <article class="project-card filter-public filter-flagship">
-            <p class="career-status career-status-public"><span></span>Public GitHub + rc.8 candidate</p>
+            <p class="career-status career-status-public"><span></span>Public GitHub · rc.8</p>
             <h3>GPing</h3>
+            <div class="card-metric">Dual target · 6-col CSV</div>
             <p>Go Windows network monitor comparing gateway vs. dual outside targets with a 6-column Excel-safe drop-ledger CSV.</p>
             <div class="tags"><span>Go</span><span>Networking</span><span>CSV</span></div>
             <div class="case-links-row"><a class="career-text-link" href="https://github.com/Sinisterj12/Gping" target="_blank" rel="noopener noreferrer">View GitHub →</a></div>
@@ -877,6 +916,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <article class="project-card filter-public">
             <p class="career-status career-status-public"><span></span>Public GitHub</p>
             <h3>PQManager</h3>
+            <div class="card-metric">Tray utility · Zero lane reboot</div>
             <p>Windows tray utility built to monitor and reset stalled NCR virtual-terminal print queues without rebooting the lane.</p>
             <div class="tags"><span>Windows</span><span>Tray Utility</span><span>POS</span></div>
             <div class="case-links-row"><a class="career-text-link" href="https://github.com/Sinisterj12/PQManager" target="_blank" rel="noopener noreferrer">View GitHub →</a></div>
@@ -885,6 +925,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <article class="project-card filter-concept">
             <p class="career-status career-status-lab"><span></span>AI workflow</p>
             <h3>AuditME / CodexSystem</h3>
+            <div class="card-metric">Handoff rules · Check logs</div>
             <p>Markdown handoffs, check receipts, and closeout rules I built after getting burned by AI forgetting context across sessions.</p>
             <div class="tags"><span>AI Ops</span><span>Git</span><span>Verification</span></div>
             <div class="case-links-row"><a class="career-text-link" href="projects/auditme-codexsystem.html">View workflow page →</a></div>
@@ -893,6 +934,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <article class="project-card filter-concept">
             <p class="career-status career-status-lab"><span></span>Past project</p>
             <h3>GThreads</h3>
+            <div class="card-metric">Gmail API · Named threads</div>
             <p>Local-first Gmail case workspace I built to turn messy customer and vendor threads into named, trackable cases.</p>
             <div class="tags"><span>Gmail API</span><span>Workspace</span><span>Triage</span></div>
             <div class="case-links-row"><a class="career-text-link" href="projects/gthreads.html">View project page →</a></div>
@@ -901,6 +943,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <article class="project-card filter-concept">
             <p class="career-status career-status-lab"><span></span>Past utility</p>
             <h3>Project Launcher</h3>
+            <div class="card-metric">PySide6 · Dev stack runner</div>
             <p>PySide6 Windows desktop tool built to start, health-check, tunnel, and cleanly stop local dev stacks while testing AI builds.</p>
             <div class="tags"><span>PySide6</span><span>Windows</span><span>DevOps</span></div>
             <div class="case-links-row"><a class="career-text-link" href="projects/project-launcher.html">View utility page →</a></div>

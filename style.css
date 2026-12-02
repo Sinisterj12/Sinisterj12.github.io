@@ -499,9 +499,14 @@ p {
    ========================================================================== */
 
 .career-hero {
-  padding-block: clamp(2.5rem, 5.5vw, 4.5rem);
+  padding-block: clamp(1.85rem, 4vw, 3.15rem);
   position: relative;
   z-index: 1;
+  background: radial-gradient(
+    720px circle at 12% 18%,
+    light-dark(rgba(29, 78, 216, 0.065), rgba(56, 189, 248, 0.075)),
+    transparent 65%
+  );
 }
 
 .career-hero-grid {
@@ -512,10 +517,11 @@ p {
 }
 
 .career-intro h1 {
-  font-size: clamp(2.15rem, 4.6vw, 3.4rem);
-  margin-bottom: 1.1rem;
+  font-size: clamp(2.15rem, 4.6vw, 3.45rem);
+  margin-bottom: 1.05rem;
   letter-spacing: -0.035em;
-  line-height: 1.07;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
 .career-intro h1 em {
@@ -528,32 +534,36 @@ p {
   color: var(--ink);
   font-weight: 500;
   max-width: 58ch;
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
+  text-wrap: pretty;
 }
 
 .career-subtitle {
   font-size: 0.96rem;
   color: var(--ink-muted);
-  max-width: 56ch;
-  margin-bottom: 1.5rem;
+  max-width: 58ch;
+  margin-bottom: 1.35rem;
+  text-wrap: pretty;
 }
 
 .hero-credential-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 1.65rem;
+  flex-wrap: balance;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-credential-strip span {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--ink-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.28rem 0.72rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.26rem 0.65rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .career-actions {
@@ -564,26 +574,67 @@ p {
 
 /* Dark Telemetry Dossier Card in Hero */
 .career-evidence {
-  background: var(--term-bg);
+  background: linear-gradient(180deg, #101620 0%, #0b0f16 100%);
   color: var(--term-ink);
   border: 1px solid var(--term-border);
+  border-top: 3px solid var(--term-cyan);
   border-radius: var(--radius-lg);
-  padding: clamp(1.15rem, 2.5vw, 1.5rem);
-  box-shadow: var(--shadow-term);
+  padding: 0 0 clamp(1.1rem, 2.2vw, 1.35rem);
+  box-shadow: var(--shadow-term), inset 0 1px 0 rgba(56, 189, 248, 0.14);
+  overflow: hidden;
+}
+
+.dossier-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.6rem clamp(1.1rem, 2.2vw, 1.35rem);
+  background: rgba(21, 27, 36, 0.9);
+  border-bottom: 1px solid var(--term-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--term-cyan);
+}
+
+.dossier-header-bar > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.status-pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--term-emerald);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+}
+
+.dossier-badge {
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--term-emerald);
 }
 
 .career-profile {
   display: flex;
   align-items: center;
-  gap: 0.95rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1rem;
+  gap: 0.9rem;
+  padding: 1rem clamp(1.1rem, 2.2vw, 1.35rem) 0.9rem;
+  margin-bottom: 0.85rem;
   border-bottom: 1px solid var(--term-border);
 }
 
 .career-profile img {
-  width: 60px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--term-cyan);
@@ -606,46 +657,63 @@ p {
 
 .dossier-heading {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--term-muted);
-  margin: 0 0 0.75rem;
+  margin: 0 clamp(1.1rem, 2.2vw, 1.35rem) 0.65rem;
 }
 
 .career-evidence-list {
   display: grid;
-  gap: 0.7rem;
+  gap: 0.65rem;
+  padding-inline: clamp(1.1rem, 2.2vw, 1.35rem);
 }
 
 .career-evidence-list a {
   display: block;
-  padding: 0.85rem 0.95rem;
+  padding: 0.78rem 0.9rem;
   background: var(--term-surface);
   border: 1px solid var(--term-border);
+  border-left: 3px solid rgba(52, 211, 153, 0.55);
   border-radius: var(--radius-md);
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
 }
 
 .career-evidence-list a:hover {
   border-color: var(--term-cyan);
+  border-left-color: var(--term-cyan);
+  background: #1a2230;
   transform: translateY(-1px);
+}
+
+.evidence-tag {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--term-cyan);
+  margin-bottom: 0.18rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .career-evidence-list a strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  color: var(--term-emerald);
-  margin-bottom: 0.25rem;
+  font-size: 0.94rem;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 0.22rem;
 }
 
 .career-evidence-list a span {
   display: block;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--term-ink);
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: #b7c4d6;
 }
 
 /* ==========================================================================
@@ -717,17 +785,28 @@ p {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
+  align-items: stretch;
 }
 
 .career-case {
+  container-type: inline-size;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--emerald);
   border-radius: var(--radius-lg);
   padding: clamp(1.25rem, 2.5vw, 1.75rem);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+}
+
+.career-case:has(.career-status-lab) {
+  border-top-color: var(--amber);
+}
+
+.career-case:has(.career-status-public) {
+  border-top-color: var(--cobalt);
 }
 
 .career-case-feature {
@@ -749,27 +828,30 @@ p {
 .career-case h3 {
   font-size: clamp(1.2rem, 2vw, 1.48rem);
   margin-bottom: 0;
+  text-wrap: balance;
 }
 
 .career-case p {
   margin-bottom: 0;
   font-size: 0.95rem;
   color: var(--ink-body);
+  text-wrap: pretty;
 }
 
 .career-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
   align-self: flex-start;
-  margin-bottom: 0.15rem;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
+  margin-bottom: 0.1rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  line-height: 1.25;
   background: var(--emerald-soft);
   color: var(--emerald);
   border: 1px solid var(--emerald-border);
@@ -1338,24 +1420,41 @@ p {
 }
 
 .why-build-band {
-  margin-top: 1.5rem;
-  padding: 1.35rem 1.5rem;
-  background: var(--surface);
+  margin-top: 1.65rem;
+  padding: 1.4rem 1.55rem;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-subtle) 100%);
   border: 1px solid var(--border);
   border-left: 4px solid var(--cobalt);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.why-build-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--cobalt);
+  margin-bottom: 0.25rem;
 }
 
 .why-build-band h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.45rem;
+  font-size: 1.15rem;
+  margin-bottom: 0.55rem;
 }
 
 .why-build-band p {
-  margin-bottom: 0;
+  margin-bottom: 0.75rem;
   font-size: 0.95rem;
   color: var(--ink-body);
-  max-width: 82ch;
+  max-width: 74ch;
+  text-wrap: pretty;
+}
+
+.why-build-band p:last-child {
+  margin-bottom: 0;
 }
 
 @media (max-width: 900px) {
@@ -1394,32 +1493,35 @@ p {
 
 /* Bento Telemetry Strip in Hero */
 .bento-metrics-strip {
-  margin-top: 1.5rem;
+  margin-top: 1.65rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.85rem;
 }
 
 .bento-tile {
-  background: var(--term-bg);
+  background: linear-gradient(180deg, var(--term-surface) 0%, var(--term-bg) 100%);
   color: var(--term-ink);
   border: 1px solid var(--term-border);
+  border-top: 2px solid var(--term-cyan);
   border-radius: var(--radius-md);
   padding: 0.95rem 1.05rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.22rem;
+  box-shadow: var(--shadow-sm);
   transition: transform 0.18s ease, border-color 0.18s ease;
 }
 
 .bento-tile:hover {
   transform: translateY(-2px);
-  border-color: var(--term-cyan);
+  border-color: var(--term-emerald);
 }
 
 .bento-tile strong {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.78rem);
+  font-variant-numeric: tabular-nums;
   color: var(--term-emerald);
   line-height: 1.1;
 }
@@ -1658,9 +1760,11 @@ p {
 .career-practice-grid h2 {
   font-size: clamp(1.65rem, 2.9vw, 2.25rem);
   margin-bottom: 1rem;
+  text-wrap: balance;
 }
 
 .career-method {
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1669,24 +1773,51 @@ p {
   counter-reset: method;
 }
 
+.career-method::before {
+  content: "";
+  position: absolute;
+  left: 1.52rem;
+  top: 1.65rem;
+  bottom: 1.65rem;
+  width: 2px;
+  background: var(--border-strong);
+  z-index: 0;
+}
+
 .career-method li {
   counter-increment: method;
   position: relative;
-  padding: 1rem 1.1rem 1rem 3.1rem;
+  z-index: 1;
+  padding: 1rem 1.1rem 1rem 3.4rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease;
+}
+
+.career-method li:hover {
+  border-color: var(--cobalt-border);
 }
 
 .career-method li::before {
   content: "0" counter(method);
   position: absolute;
-  left: 1rem;
-  top: 1rem;
+  left: 0.9rem;
+  top: 0.95rem;
+  width: 1.95rem;
+  height: 1.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--cobalt);
+  background: var(--cobalt-soft);
+  border: 1px solid var(--cobalt-border);
+  border-radius: 5px;
 }
 
 .career-method li strong {
@@ -1712,7 +1843,7 @@ p {
 }
 
 /* ==========================================================================
-   Featured RDSCore Build & Systems Map
+   Systems Map
    ========================================================================== */
 
 .flagship-build {
@@ -1839,13 +1970,32 @@ p {
 }
 
 .map-stage {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--cobalt);
   border-radius: var(--radius-md);
   padding: 1.05rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 1025px) {
+  .map-stage:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -0.78rem;
+    top: 1.05rem;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--cobalt);
+    background: var(--paper);
+    padding-inline: 0.1rem;
+  }
 }
 
 .map-stage > span {
@@ -2007,19 +2157,31 @@ p {
 }
 
 .project-card {
+  container-type: inline-size;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--emerald);
   border-radius: var(--radius-md);
-  padding: 1.25rem;
+  padding: 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  transition: opacity 0.25s ease, transform 0.2s ease;
+  gap: 0.55rem;
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.25s ease, transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.project-card.filter-public {
+  border-top-color: var(--cobalt);
+}
+
+.project-card.filter-concept {
+  border-top-color: var(--amber);
 }
 
 .project-card:hover {
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .project-card.fade-out {
@@ -2031,14 +2193,36 @@ p {
 }
 
 .project-card h3 {
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   margin-bottom: 0;
+  text-wrap: balance;
+}
+
+.card-metric {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.18rem 0.52rem;
 }
 
 .project-card p {
   font-size: 0.91rem;
   margin-bottom: 0;
   color: var(--ink-body);
+  text-wrap: pretty;
+}
+
+.project-card .case-links-row {
+  border-top: 1px solid var(--border);
+  padding-top: 0.55rem;
+  margin-top: 0.25rem;
 }
 
 .tags {
