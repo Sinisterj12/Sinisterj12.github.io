@@ -200,8 +200,8 @@
             </a>
             <a href="#spchecker">
               <em class="evidence-tag">02 · FLEET DIAGNOSTIC</em>
-              <strong>Indexed 171 Encor releases across 21 base families</strong>
-              <span>&lt;160 KB NinjaOne script + C# scanner catching 6-DB schema drift and identical SP3/SP4 DLL ties.</span>
+              <strong>Checks 171 saved Encor updates across 21 base families</strong>
+              <span>Windows scanner + &lt;160 KB NinjaOne script catching SQL schema drift and identical SP3/SP4 DLL ties.</span>
             </a>
             <a href="#ninjaone">
               <em class="evidence-tag">03 · LAB-GATED FLEET &amp; MCP</em>
@@ -225,9 +225,9 @@
             <em>Saved store 469 MB from 10 GB crash</em>
           </div>
           <div class="bento-tile">
-            <span>Encor Catalog</span>
-            <strong>171 Releases</strong>
-            <em>21 base families · 566/566 tests</em>
+            <span>Encor Update Checks</span>
+            <strong>171 Updates</strong>
+            <em>21 base families · 566 auto checks</em>
           </div>
           <div class="bento-tile">
             <span>Firewall Audit</span>
@@ -706,7 +706,8 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <div>
             <p class="career-kicker">PromptCoder to Vibe Coding</p>
             <h2 id="ai-practice-title">Didn't go to school for code. Vibe coded with AI. Built to survive a store close.</h2>
-            <p>I picked the screen name <strong>PromptCoder</strong> before people called it "vibe coding," and I'm upfront about how I work: I don't write syntax from memory. When AI tools first came out, nobody really knew how to work with them, and everyone was fumbling through prompts in the dark. As weekly and monthly model updates rolled out, I stuck with it through late nights and hundreds of broken practice runs until I figured out my own ways to steer AI so it actually does the job right.</p>
+            <p>I picked the screen name <strong>PromptCoder</strong> before people called it "vibe coding," and I'm upfront about how I work: I don't code by hand or type Rust and PowerShell from scratch. When AI tools first came out, nobody really knew how to work with them, and everyone was fumbling through prompts in the dark. As weekly and monthly model updates rolled out, I stuck with it through late nights and hundreds of broken practice runs until I figured out my own ways to steer AI so it actually does the job right.</p>
+            <p>Because my repos and agent instructions are already structured cleanly, I recently spent roughly 30 minutes setting up an AI workflow to stage and send our Vigilix-to-NinjaOne installer patches while the team was buried in live store support. Instead of losing hours to manual clicks, I built myself an AI tech that follows my exact package rules.</p>
             <p>After 18 years of store closes, register lockups, and live SQL emergencies, what separates a fragile prompt demo from a tool I can trust is knowing <strong>what breaks in production, what evidence proves a fix is safe, and where the AI is guessing.</strong></p>
             <div class="case-links-row">
               <a class="career-text-link" href="proof-log.html">Read the Proof Log build journal →</a>
@@ -724,7 +725,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
             </li>
             <li>
               <strong>Test in a sandbox with an undo button</strong>
-              <span>Run changes inside lightweight scratch databases, PE boundaries, or one test store first and prove a clean rollback before going near a fleet.</span>
+              <span>Run changes inside a scratch database, safe isolated bounds, or one test store first and prove a clean rollback before going near a fleet.</span>
             </li>
             <li>
               <strong>Write down the rules so AI remembers</strong>
@@ -748,21 +749,27 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
               <tbody>
                 <tr>
                   <th scope="row">Sales Rebuilder</th>
-                  <td data-label="What I had AI build">32-bit Rust EXE, PE hooks, 51-table SQL mapper</td>
-                  <td data-label="Where I stepped in">Told the AI POS_Srv_Manager has to stay up, and if anything fails it has to roll back byte-for-byte</td>
+                  <td data-label="What I had AI build">Standalone Windows recovery tool (in Rust) that tests and rebuilds missing days in a scratch copy first</td>
+                  <td data-label="Where I stepped in">Told the AI POS_Srv_Manager cannot go down, and if anything fails it has to roll back cleanly</td>
                   <td data-label="How I proved it was safe">Lab Apply + Rollback on 1.0.14 &amp; 1.0.16</td>
                 </tr>
                 <tr>
                   <th scope="row">SPChecker</th>
-                  <td data-label="What I had AI build">Dual C# / PowerShell 2.0–7.x scanner &amp; 171-release index</td>
+                  <td data-label="What I had AI build">Windows scanner + NinjaOne script checking old and new servers against 171 saved Encor updates</td>
                   <td data-label="Where I stepped in">Caught that SP3 and SP4 share identical DLL hashes and banned the AI from guessing on ties</td>
-                  <td data-label="How I proved it was safe">566/566 engine + 645/645 parity tests</td>
+                  <td data-label="How I proved it was safe">566 automated checks + verified both versions match</td>
                 </tr>
                 <tr>
                   <th scope="row">NinjaOne Automation</th>
-                  <td data-label="What I had AI build">Event-triggered PowerShell status remediation script</td>
+                  <td data-label="What I had AI build">NinjaOne script that catches a Windows network change and fixes store status automatically</td>
                   <td data-label="Where I stepped in">Stopped it from pushing to every store and checked the test machine myself beyond the target field</td>
                   <td data-label="How I proved it was safe">Spotted an open alert; held fleet rollout</td>
+                </tr>
+                <tr>
+                  <th scope="row">Vigilix → NinjaOne Rollout</th>
+                  <td data-label="What I had AI build">~30-min agent workflow built from repo instructions to prep and send store installer patches</td>
+                  <td data-label="Where I stepped in">Locked it to my package layout, payload verification, and single-store safety checks</td>
+                  <td data-label="How I proved it was safe">Repeatable AI tech offloading rollout clicks</td>
                 </tr>
               </tbody>
             </table>
@@ -876,7 +883,7 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
             <p class="career-status"><span></span>Live verified · Lab EXE</p>
             <h3>Sales Rebuilder</h3>
             <div class="card-metric">204 SQL checks · v0.8.0 lab</div>
-            <p>Four-day live Encor sales recovery from combined close + standalone Map 3 Rust EXE with PE IAT hooks and byte-for-byte lab rollback.</p>
+            <p>Four-day live Encor sales recovery from a combined store close + standalone Windows recovery EXE tested in isolated scratch labs.</p>
             <div class="tags"><span>Rust</span><span>SQL Server</span><span>Encor</span></div>
             <div class="case-links-row"><a class="career-text-link" href="cases/sales-rebuilder.html">Open dossier →</a></div>
           </article>
@@ -884,9 +891,9 @@ CSV Row   : 2026-08-19, 14:12:04, 1.1.1.1, TIMEOUT, , Gateway OK; both outside t
           <article class="project-card filter-flagship">
             <p class="career-status"><span></span>Fleet &amp; lab qualified</p>
             <h3>SPChecker</h3>
-            <div class="card-metric">171 releases · 566/566 tests</div>
-            <p>Single-file diagnostic + &lt;160 KB NinjaOne script indexing 171 Encor releases, 6-DB DeployDB checks, and SQL tie-breakers.</p>
-            <div class="tags"><span>C#</span><span>PowerShell</span><span>CLR 2.0</span></div>
+            <div class="card-metric">171 Encor updates · 566/566 checks</div>
+            <p>Windows scanner + &lt;160 KB NinjaOne script checking 171 saved Encor updates, 6 store DBs, and identical SP3/SP4 ties.</p>
+            <div class="tags"><span>Windows</span><span>PowerShell</span><span>Encor</span></div>
             <div class="case-links-row"><a class="career-text-link" href="cases/spchecker.html">Open dossier →</a></div>
           </article>
 
