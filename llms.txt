@@ -10,7 +10,7 @@ James Clark (DevBuddy / PromptCoder) is a Wichita, Kansas retail POS escalation 
 
 ## Dedicated Case Study Dossiers
 
-- **RDS Sales Rebuilder** (https://sinisterj12.github.io/cases/rds-sales-rebuilder.html):
+- **Sales Rebuilder** (https://sinisterj12.github.io/cases/sales-rebuilder.html):
   - *Live Map 2 Recovery:* Split a combined Encor close back into four trading days from original register journals while store checkout stayed open (204 repaired SQL table readbacks, 102 neighboring checks, 12 saved native Encor reports matched).
   - *Map 3 Onsite Rust App (v0.8.0, lab-qualified):* Standalone 32-bit Rust EXE using <15s lightweight scratch DB clone, dynamic multi-module PE IAT boundary hooks on TranRule.dll, dynamic sys.columns mapping across 51 transfer tables (SQL 2008 R2+ compat 100), and full-cycle Apply -> Verify -> Bit-Exact Rollback on 1.0.16.0 SP12 and 1.0.14.0 lab servers with POS_Srv_Manager running.
 - **SPChecker** (https://sinisterj12.github.io/cases/spchecker.html):
@@ -27,4 +27,4 @@ James Clark (DevBuddy / PromptCoder) is a Wichita, Kansas retail POS escalation 
 - **After-Hours Emergency Alerts** (https://sinisterj12.github.io/#after-hours): Early AI-assisted Google Apps Script + Google Chat workflow bringing urgent voicemails into a shared team acknowledgment space.
 - **Third-Party Grocery Integrations & Vendor Ecosystem** (https://sinisterj12.github.io/#integrations): Team support for DoorDash (supporting SFTP testing, connectivity, auth error triage), Instacart inventory feeds, S4 eXchange coordination, fleet/helpdesk APIs, and a 40-vendor grocery POS support ecosystem spanning POS (NCR Encor, S4, BRData, Storewise, AWG, Rice Lake, ESL Vusion/SES Imagotag), Payments (Fiserv, Worldpay, First Data, Paysafe, Discover, Blackhawk, InComm), Benefits/WIC (Nations Benefits, State EBT/WIC, S3 Card), E-Commerce/Loyalty (AppCard, Freshop, ShopHero, Loyalty Lane, RSA America, Nielsen IQ), and Infrastructure (NinjaOne, Vigilix, SonicWALL, Cybera/PDI, Acumera, Nex-Tech, Viking Guard).
 - **Team Training & Reference** (https://sinisterj12.github.io/#team): Four recorded customer-service training videos and a searchable 40-vendor support reference across Retail POS, Payments, Loyalty, Benefits, E-Commerce, and Infrastructure.
-- **Prototypes & Proof Log**: `proof-log.html`, `projects/rdscore.html`, `projects/auditme-codexsystem.html`, `projects/gthreads.html`, `projects/project-launcher.html`.
+- **Prototypes & Proof Log**: `proof-log.html`, `projects/auditme-codexsystem.html`, `projects/gthreads.html`, `projects/project-launcher.html`.
