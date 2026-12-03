@@ -373,10 +373,10 @@ body.dashboard-mode #accomplishments .career-partner-note {
 
 body.dashboard-mode:not(.tab-profile) .career-hero,
 body.dashboard-mode:not(.tab-profile) #scope,
-body.dashboard-mode:not(.tab-profile) #team,
 body.dashboard-mode:not(.tab-profile) #about,
 body.dashboard-mode:not(.tab-work) #accomplishments,
 body.dashboard-mode:not(.tab-systems) #ai-practice,
+body.dashboard-mode:not(.tab-systems) #team,
 body.dashboard-mode:not(.tab-systems) #systems-map,
 body.dashboard-mode:not(.tab-systems) #tools,
 body.dashboard-mode:not(.tab-lessons) #projects,
@@ -1420,41 +1420,52 @@ p {
 }
 
 .why-build-band {
-  margin-top: 1.65rem;
-  padding: 1.4rem 1.55rem;
-  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-subtle) 100%);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--cobalt);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  margin-top: 0;
+  padding: clamp(1.35rem, 2.8vw, 1.85rem);
+  background: linear-gradient(135deg, #101620 0%, #0b0f16 100%);
+  color: var(--term-ink);
+  border: 1px solid var(--term-border);
+  border-left: 4px solid var(--term-cyan);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-term);
 }
 
 .why-build-kicker {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--cobalt);
-  margin-bottom: 0.25rem;
+  letter-spacing: 0.08em;
+  color: var(--term-emerald);
+  margin-bottom: 0.35rem;
 }
 
 .why-build-band h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.55rem;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  color: #ffffff;
+  margin-bottom: 0.75rem;
 }
 
 .why-build-band p {
-  margin-bottom: 0.75rem;
-  font-size: 0.95rem;
-  color: var(--ink-body);
-  max-width: 74ch;
+  margin-bottom: 0.85rem;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 78ch;
   text-wrap: pretty;
+}
+
+.why-build-band strong {
+  color: #ffffff;
 }
 
 .why-build-band p:last-child {
   margin-bottom: 0;
+}
+
+.team-subgrid {
+  margin-top: 2.35rem;
 }
 
 @media (max-width: 900px) {
