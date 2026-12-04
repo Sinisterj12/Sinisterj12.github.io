@@ -6,13 +6,13 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")||"light dark"}catch{}</script>
   <title>SPChecker Case Study | James Clark</title>
-  <meta name="description" content="How SPChecker verifies NCR Encor service packs across 171 releases and 21 base families, checks 6 DeployDB databases, runs in <160 KB over NinjaOne, and preserves identical-binary ties." />
+  <meta name="description" content="How SPChecker verifies multi-generation NCR Encor service packs, checks local store DBs, runs in <160 KB over NinjaOne, and preserves identical-binary ties." />
   <meta name="author" content="James Clark" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sinisterj12.github.io/cases/spchecker.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="SPChecker Case Study | James Clark" />
-  <meta property="og:description" content="Forensic Encor version verification with 171 indexed releases, CLR 2.0/PS 2.0 compatibility, and honest tie preservation." />
+  <meta property="og:description" content="Forensic Encor version verification across major build families with CLR 2.0/PS 2.0 compatibility and honest tie preservation." />
   <meta property="og:url" content="https://sinisterj12.github.io/cases/spchecker.html" />
   <meta property="og:image" content="https://sinisterj12.github.io/assets/james-clark-brainstorming.jpg" />
   <link rel="icon" type="image/jpeg" href="../assets/james-clark-brainstorming.jpg" />
@@ -59,10 +59,10 @@
         <div class="detail-hero-panel">
           <a class="crumb-link" href="../index.html#spchecker">← Back to case studies</a>
           <h1 id="main-title" tabindex="-1">SPChecker: Knowing the exact Encor service pack, and refusing to guess on a tie</h1>
-          <p>Mixed DLLs, partial hotfixes, and identical PE version stamps across NCR Encor generations make naive file-version checks dangerous. SPChecker inventories 171 releases across 21 base families and preserves ambiguity whenever disk evidence alone cannot separate two releases.</p>
+          <p>Mixed DLLs, partial hotfixes, and identical PE version stamps across NCR Encor generations make naive file-version checks dangerous. SPChecker checks multi-generation Encor build signatures and preserves ambiguity whenever disk evidence alone cannot separate two releases.</p>
           <div class="detail-meta-row">
             <span>v2.2.10 Qualified</span>
-            <span>171 Releases / 21 Base Families</span>
+            <span>Multi-Generation Encor Catalog</span>
             <span>&lt;160 KB NinjaOne Script</span>
             <span>CLR 2.0 &amp; PS 2.0–7.x</span>
           </div>
@@ -113,9 +113,9 @@
               <span class="exhibit-badge">Verified Suite</span>
             </figcaption>
             <dl>
-              <div><dt>Indexed catalog scope</dt><dd>171 releases · 21 base families</dd></div>
+              <div><dt>Catalog scope</dt><dd>1.0.5 – 1.0.17 build generations</dd></div>
               <div><dt>Engine test suite (PS 7 &amp; 5.1)</dt><dd>566 / 566 passed</dd></div>
-              <div><dt>3-way field snapshot parity</dt><dd>645 / 645 passed</dd></div>
+              <div><dt>Multi-way snapshot parity</dt><dd>645 / 645 passed</dd></div>
               <div><dt>x86 / x64 component &amp; intake</dt><dd>16/16 + 16/16 passed</dd></div>
               <div><dt>Layered install &amp; legacy suites</dt><dd>144/144 + 156/156 passed</dd></div>
               <div><dt>NinjaOne payload ceiling</dt><dd>&lt; 160 KB single-file PS</dd></div>
@@ -159,7 +159,7 @@ DeployDB (6) : <span class="ok">All 6 databases synced (UpdateStatus=Y)</span></
 
   <footer class="site-footer">
     <div class="container">
-      <span>James Clark · DevBuddy · Wichita, KS</span>
+      <span>James Clark · DevBuddy</span>
       <a href="../proof-log.html">Proof Log</a>
       <a href="../index.html#contact">Contact</a>
     </div>

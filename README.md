@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  Public portfolio and technical field dossiers for James Clark (DevBuddy / PromptCoder).
+  Public portfolio and technical case studies for James Clark (DevBuddy / PromptCoder).
 </p>
 
 <p align="center">
@@ -19,9 +19,9 @@
 
 ### What the Site Covers
 - **Flagship Field & Lab Case Dossiers:**
-  - [Sales Rebuilder](https://sinisterj12.github.io/cases/sales-rebuilder.html): four-day live store close recovery + isolated Rust scratch-DB app
-  - [SPChecker](https://sinisterj12.github.io/cases/spchecker.html): Windows &amp; NinjaOne scanner checking 171 saved Encor updates across PS 2.0-7.x
-  - [NinjaOne Fleet Operations](https://sinisterj12.github.io/cases/ninjaone-fleet.html): lab-first RMM automation pipeline, canary gates, online SQL Express 10 GB shrink, GCleaner, SonicWALL audit, and read-only `Observe` / human-approved `Operate` API boundaries
+  - [Sales Rebuilder](https://sinisterj12.github.io/cases/sales-rebuilder.html): four-day live SQL close recovery + isolated Rust scratch-DB tool
+  - [SPChecker](https://sinisterj12.github.io/cases/spchecker.html): Windows &amp; NinjaOne scanner verifying multi-generation Encor builds across PS 2.0-7.x
+  - [NinjaOne RMM & SQL Automation](https://sinisterj12.github.io/cases/ninjaone-fleet.html): legacy RMM-to-NinjaOne migration engineering, lab-first gates, online SQL Express 10 GB space recovery, condition-based auto-healing, and read-only `Observe` / human-signed `Operate` boundaries
   - [S4HookChecker](https://sinisterj12.github.io/cases/s4hookchecker.html): register `wphook.dll` mode diagnostics and copy-drift detection
 - **Public Proof Repositories:**
   - [Gping](https://github.com/Sinisterj12/Gping): dual-target Windows network monitor written in Go
