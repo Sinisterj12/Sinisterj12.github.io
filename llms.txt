@@ -1,28 +1,6 @@
-# James Clark (DevBuddy)
+# James Clark
 
-James Clark (DevBuddy / PromptCoder) is a retail POS escalation specialist, SQL recovery lead, and practical vibe coder with 18 years in grocery and retail point of sale. Starting on a POS helpdesk with zero experience and taking full ownership of hard escalations, installations, senior technical repairs, and RMM migrations onto NinjaOne, he pairs relentless curiosity for the next wave of technology with strict checklists, isolated multi-version lab testing, and ongoing hardened Git guardrails so nothing rides on memory.
+James Clark works in grocery point of sale, technical support, retail payments, and store installations.
 
-- **Portfolio Website:** https://sinisterj12.github.io/
-- **GitHub Profile:** https://github.com/Sinisterj12
-- **Primary Contact:** pctechclark@gmail.com
-
----
-
-## Dedicated Case Study Dossiers
-
-- **Sales Rebuilder** (https://sinisterj12.github.io/cases/sales-rebuilder.html):
-  - *Live Recovery:* Split a combined Encor close back into four trading days from original register journals while live checkout stayed open (204 repaired SQL checks, 12 saved native Encor reports matched).
-  - *Standalone Rust Tool (v0.8.0, lab-qualified):* Standalone 32-bit Rust EXE creating a <15s scratch DB copy, isolating TranRule.dll calls so replay cannot touch live checkout, and proving Apply -> Verify -> Clean Rollback in isolated 1.0.16 and 1.0.14 labs while POS_Srv_Manager stayed running.
-- **SPChecker** (https://sinisterj12.github.io/cases/spchecker.html):
-  - Single-file Windows scanner + <160 KB NinjaOne PowerShell script (PS 2.0-7.x) checking a multi-generation Encor build catalog (1.0.5-1.0.17), 566 automated checks, and matched field snapshots, preserving identical-binary ties (e.g. SP3/SP4) until SQL verification breaks the tie cleanly.
-- **NinjaOne RMM & SQL Automation** (https://sinisterj12.github.io/cases/ninjaone-fleet.html):
-  - Led legacy RMM-to-NinjaOne migration engineering: role/policy design, RBAC boundaries, PS 2.0/Win7 through PS 7.x/Win11 offline lab suites (checking structured inner output rather than trusting outer NinjaOne exit badges), paired -production/-rollback scripts, a single-site canary hold when an active alert remained open, and ~30-min rule-locked AI prep workflows staging migration kits for human approval. Covers online SQL Express 10 GB space recovery (~2.59 GB freed in 442 ms while checkout stayed open), GCleaner C: disk cleanup (189 checks, locked TLOG skip, undoable staging), Condition-Driven Network Auto-Repair, SQL auth-stop lockout protection, EOD watchdogs, SonicWALL Gen 5 wildcard CPU bypass (12-FQDN TCP-443 rule), and separated GET-only Observe MCP (27/27 tests, DPAPI vault) + human-signed Operate PKCE (66/66 safety checks).
-- **S4HookChecker** (https://sinisterj12.github.io/cases/s4hookchecker.html):
-  - Twin diagnostic classifying WinPOS wphook.dll hook modes, parsing WPHOOK_01..16 chains, detecting staged-vs-live copy drift, and flagging upgrade hazards.
-
-## Additional Work & Platforms
-
-- **GPing** (https://github.com/Sinisterj12/Gping): Public Go/Windows dual-target network monitor + 2.0.0-rc.8 candidate logging 6-column Excel-safe drop ledgers.
-- **PQManager** (https://github.com/Sinisterj12/PQManager): Public Windows tray utility for monitoring and resetting stalled NCR virtual-terminal print queues without rebooting the register.
-- **Platform & Third-Party Familiarity**: Worked across top retail/payments/RMM ecosystems including NCR Encor, SQL Server, NinjaOne, DoorDash (SFTP testing & connectivity support), Instacart, Fiserv, Worldpay, SonicWALL, State EBT/WIC, and PowerShell / Rust / Go tooling.
-- **Workflow & Utility Pages**: `proof-log.html`, `projects/auditme-codexsystem.html`, `projects/gthreads.html`, `projects/project-launcher.html`.
+- Portfolio: https://sinisterj12.github.io/
+- GitHub: https://github.com/Sinisterj12
