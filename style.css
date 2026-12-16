@@ -1016,6 +1016,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    text-align: start;
     padding: 0.7rem 0.85rem;
     border-block-end: 1px solid var(--border);
     white-space: nowrap;
@@ -1026,6 +1027,7 @@
     padding: 0.78rem 0.85rem;
     border-block-end: 1px solid var(--border);
     vertical-align: top;
+    text-align: start;
   }
 
   .cc-table tbody th {
@@ -1142,7 +1144,8 @@
   }
 
   .cc-flow-grid li,
-  .cc-rule-card {
+  .cc-rule-card,
+  .cc-caught-card {
     background: var(--surface-subtle);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -1152,7 +1155,8 @@
     align-content: start;
   }
 
-  .cc-flow-grid em {
+  .cc-flow-grid em,
+  .cc-caught-card em {
     font-style: normal;
     font-family: var(--font-mono);
     font-size: 0.68rem;
@@ -1162,13 +1166,15 @@
   }
 
   .cc-flow-grid strong,
-  .cc-rule-card strong {
+  .cc-rule-card strong,
+  .cc-caught-card strong {
     font-size: 0.95rem;
     color: var(--ink);
   }
 
   .cc-flow-grid span,
-  .cc-rule-card span {
+  .cc-rule-card span,
+  .cc-caught-card span {
     font-size: 0.85rem;
     color: var(--ink-muted);
   }
@@ -1176,6 +1182,12 @@
   .cc-rules-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .cc-caught-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.85rem;
   }
 
@@ -1391,6 +1403,12 @@
     }
   }
 
+  @media (max-width: 860px) {
+    .cc-caught-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 760px) {
     .cc-rules-grid {
       grid-template-columns: 1fr;
@@ -1403,6 +1421,20 @@
     .method-strip,
     .cc-flow-grid {
       grid-template-columns: 1fr;
+    }
+
+    .back-to-top {
+      inline-size: 36px;
+      block-size: 36px;
+      inset-block-end: 0.85rem;
+      inset-inline-end: 0.85rem;
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .site-footer {
+      padding-block-end: 3.75rem;
     }
   }
 
@@ -1423,6 +1455,7 @@
     .control-center,
     .cc-flow-grid li,
     .cc-rule-card,
+    .cc-caught-card,
     .cc-badge,
     .method-strip li,
     .capability-wrap,

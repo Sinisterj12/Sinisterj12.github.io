@@ -61,9 +61,19 @@
     const header = document.querySelector(".site-header");
     const headerInner = header?.querySelector(".header-inner");
     const siteMenu = document.getElementById("site-menu");
+    const menuBtn = header?.querySelector(".menu-button");
 
     if (header && headerInner && siteMenu) {
       let lastWidth = header.clientWidth;
+
+      const syncMenuExpanded = () => {
+        if (!menuBtn) return;
+        if (header.classList.contains("is-wide")) {
+          menuBtn.removeAttribute("aria-expanded");
+        } else {
+          menuBtn.setAttribute("aria-expanded", String(siteMenu.matches(":popover-open")));
+        }
+      };
 
       const measureNav = () => {
         const wasOpen = !header.classList.contains("is-wide") && siteMenu.matches(":popover-open");
@@ -86,10 +96,13 @@
           }
         }
 
+        syncMenuExpanded();
         requestAnimationFrame(() => header.classList.remove("is-measuring"));
       };
 
       measureNav();
+
+      siteMenu.addEventListener("toggle", syncMenuExpanded);
 
       if (window.ResizeObserver) {
         const ro = new ResizeObserver(() => {
