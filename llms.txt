@@ -1,6 +1,22 @@
 # James Clark
 
-James Clark works in grocery point of sale, technical support, retail payments, and store installations.
+Multi-Site IT Operations Manager & Production Automation Architect leading technical support operations across ~300 retail locations and 1,400+ mixed Windows 7 through Windows 11 endpoints managed via NinjaOne.
 
-- Portfolio: https://sinisterj12.github.io/
-- GitHub: https://github.com/Sinisterj12
+- **Website:** https://sinisterj12.github.io/
+- **LinkedIn:** https://www.linkedin.com/in/pctechclark/
+- **GitHub:** https://github.com/Sinisterj12
+- **Contact:** pctechclark@gmail.com
+
+## Executive Fleet Overhaul (Two-Week Solo Sprint)
+
+- **Scale & Cutover:** Migrated ~97% of ~300 retail sites (1,400+ live endpoints) onto NinjaOne and off legacy remote access solo ahead of a hard deadline with 0 forced daytime outages and 0 forced checkout lane reboots.
+- **Efficiency & Cost Impact:** Avoided 420+ manual technician hours, delivering 280+ net tech hours saved (7+ FTE weeks net capacity) at $0 outside contractor or software spend.
+- **Proactive Self-Healing:** Built nearly 20 continuous NinjaOne monitors (1,000+ automated preventions, 165+ GB disk recovery on critically low hosts) plus fail-closed SQL Server Express remediation reclaiming 48+ GB across at-risk store servers ahead of the 10 GB database limit.
+- **Security & Governance:** Self-service vendor/customer access intake, automated owner approvals, 2-minute least-privilege provisioning, 2-minute automated billing-hold enforcement with mass-delete guards, and Just-In-Time (JIT) auto-revoking temporary vendor admin across Win7-Win11.
+- **Executive Visibility & Spend Benchmark:** Automated daily morning fleet command center tracking offline/hold/closed status, hidden errors masked behind green badges, 0% policy drift across 1,400+ eligible endpoints, and ~200 servers (~700 GB) benchmarked for 80-90% recurring cloud backup cost savings.
+- **Concurrent Day-Job Leadership:** Delivered while running daily support queues (97%+ everyday store ops across hundreds of concurrent tickets and calls), leading frontline techs through holiday staffing gaps, handling hiring/payroll/escalations, and advising corporate IT and peer teams on API and fleet automation standards.
+
+## Capabilities & Engineering Discipline
+
+- NinjaOne Fleet Automation, PowerShell (Win7-Win11), SQL Server Express Recovery, REST API & OAuth Orchestration, Security Governance, Multi-Site Retail Leadership, Lab-First AI Execution (6-Gate release pipeline, rollback preimages, canary matrices).
+- Public GitHub utilities: GPing (https://github.com/Sinisterj12/Gping), PQManager (https://github.com/Sinisterj12/PQManager).

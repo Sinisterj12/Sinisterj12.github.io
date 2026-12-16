@@ -1,0 +1,152 @@
+(() => {
+  if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+    import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // Two-state Dark / Light Theme Toggle (modern-web-guidance dark-mode-toggle)
+    const themeBtn = document.getElementById("theme-toggle");
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    const sysDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const getStoredTheme = () => {
+      try {
+        const val = localStorage.getItem("color-scheme");
+        return val === "light" || val === "dark" ? val : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const getRenderedTheme = () => getStoredTheme() || (sysDark.matches ? "dark" : "light");
+
+    const syncThemeUi = () => {
+      if (!themeBtn) return;
+      const rendered = getRenderedTheme();
+      const next = rendered === "dark" ? "light" : "dark";
+      themeBtn.setAttribute("aria-label", `Switch to ${next} theme`);
+      const label = themeBtn.querySelector(".theme-text");
+      if (label) label.textContent = rendered === "dark" ? "Light" : "Dark";
+    };
+
+    if (themeBtn && colorSchemeMeta) {
+      syncThemeUi();
+      themeBtn.addEventListener("click", () => {
+        const target = getRenderedTheme() === "dark" ? "light" : "dark";
+        const osPref = sysDark.matches ? "dark" : "light";
+        try {
+          if (target === osPref) {
+            localStorage.removeItem("color-scheme");
+            colorSchemeMeta.content = "light dark";
+          } else {
+            localStorage.setItem("color-scheme", target);
+            colorSchemeMeta.content = target;
+          }
+        } catch {
+          colorSchemeMeta.content = target;
+        }
+        syncThemeUi();
+      });
+
+      sysDark.addEventListener("change", syncThemeUi);
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") {
+          colorSchemeMeta.content = e.newValue || "light dark";
+          syncThemeUi();
+        }
+      });
+    }
+
+    // Single-Row Adaptive Navigation (modern-web-guidance navbar pattern)
+    const header = document.querySelector(".site-header");
+    const headerInner = header?.querySelector(".header-inner");
+    const siteMenu = document.getElementById("site-menu");
+
+    if (header && headerInner && siteMenu) {
+      let lastWidth = header.clientWidth;
+
+      const measureNav = () => {
+        const wasOpen = !header.classList.contains("is-wide") && siteMenu.matches(":popover-open");
+        if (wasOpen) {
+          try { siteMenu.hidePopover(); } catch {}
+        }
+
+        header.classList.add("is-measuring", "is-wide");
+        siteMenu.removeAttribute("popover");
+        const fits = headerInner.scrollWidth <= headerInner.clientWidth + 1;
+
+        if (fits) {
+          header.classList.add("is-wide");
+          siteMenu.removeAttribute("popover");
+        } else {
+          header.classList.remove("is-wide");
+          siteMenu.setAttribute("popover", "auto");
+          if (wasOpen) {
+            try { siteMenu.showPopover(); } catch {}
+          }
+        }
+
+        requestAnimationFrame(() => header.classList.remove("is-measuring"));
+      };
+
+      measureNav();
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => {
+          const w = header.clientWidth;
+          if (header.classList.contains("is-wide") || w > lastWidth) {
+            lastWidth = w;
+            measureNav();
+          } else {
+            lastWidth = w;
+          }
+        });
+        ro.observe(header);
+        ro.observe(siteMenu);
+      }
+
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(measureNav);
+      }
+
+      siteMenu.addEventListener("click", (e) => {
+        if (!header.classList.contains("is-wide") && e.target.closest("a")) {
+          try { siteMenu.hidePopover(); } catch {}
+        }
+      });
+    }
+
+    // Scroll Spy
+    const navAnchors = [...document.querySelectorAll('.site-menu a[href^="#"]')];
+    const trackedSections = [...document.querySelectorAll("main section[id]")];
+    if (navAnchors.length && trackedSections.length) {
+      const updateSpy = () => {
+        const y = window.scrollY + 120;
+        let current = "";
+        for (const sec of trackedSections) {
+          if (y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight) {
+            current = sec.id;
+            break;
+          }
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+          current = trackedSections[trackedSections.length - 1]?.id || current;
+        }
+        navAnchors.forEach((a) => {
+          a.classList.toggle("is-active", Boolean(current && a.getAttribute("href") === `#${current}`));
+        });
+      };
+      window.addEventListener("scroll", updateSpy, { passive: true });
+      updateSpy();
+    }
+
+    // Back to Top
+    const topBtn = document.getElementById("back-to-top");
+    if (topBtn) {
+      const syncTop = () => topBtn.classList.toggle("show", window.scrollY > 500);
+      window.addEventListener("scroll", syncTop, { passive: true });
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      syncTop();
+    }
+  });
+})();
