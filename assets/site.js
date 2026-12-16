@@ -140,6 +140,72 @@
       updateSpy();
     }
 
+    // Control Center Accessible Tabs (Modern Web Guidance tabs + search-hidden-content)
+    for (const root of document.querySelectorAll("[data-tabs]")) {
+      const tablist = root.querySelector('[role="tablist"]');
+      const tabs = [...root.querySelectorAll('[role="tab"]')];
+      const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+      const panelsWrap = root.querySelector(".cc-panels");
+      if (!tablist || !tabs.length || !panels.length) continue;
+
+      const activateTab = (nextTab, { focus = false, scroll = true } = {}) => {
+        const targetId = nextTab.id;
+        for (const tab of tabs) {
+          const isSelected = tab === nextTab;
+          tab.setAttribute("aria-selected", String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+          tab.toggleAttribute("focusgroupstart", isSelected);
+        }
+        for (const panel of panels) {
+          const matches = panel.getAttribute("aria-labelledby") === targetId;
+          if (matches) {
+            panel.removeAttribute("hidden");
+            panel.setAttribute("tabindex", "0");
+          } else {
+            panel.setAttribute("hidden", "until-found");
+            panel.removeAttribute("tabindex");
+          }
+        }
+        if (scroll) {
+          try {
+            nextTab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+          } catch {
+            nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+          }
+        }
+        if (focus) nextTab.focus();
+      };
+
+      tablist.addEventListener("click", (e) => {
+        const tab = e.target.closest('[role="tab"]');
+        if (tab && tablist.contains(tab)) activateTab(tab);
+      });
+
+      tablist.addEventListener("keydown", (e) => {
+        const current = e.target.closest('[role="tab"]');
+        if (!current) return;
+        const idx = tabs.indexOf(current);
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          activateTab(next, { focus: true });
+        }
+      });
+
+      if (panelsWrap) {
+        panelsWrap.addEventListener("beforematch", (e) => {
+          const matchedPanel = e.target.closest('[role="tabpanel"]');
+          if (!matchedPanel) return;
+          const matchingTab = tabs.find((t) => t.id === matchedPanel.getAttribute("aria-labelledby"));
+          if (matchingTab) activateTab(matchingTab, { focus: false, scroll: true });
+        });
+      }
+    }
+
     // Back to Top
     const topBtn = document.getElementById("back-to-top");
     if (topBtn) {

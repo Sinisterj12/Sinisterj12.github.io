@@ -18,5 +18,6 @@ Multi-Site IT Operations Manager & Production Automation Architect leading techn
 
 ## Capabilities & Engineering Discipline
 
-- NinjaOne Fleet Automation, PowerShell (Win7-Win11), SQL Server Express Recovery, REST API & OAuth Orchestration, Security Governance, Multi-Site Retail Leadership, Lab-First AI Execution (6-Gate release pipeline, rollback preimages, canary matrices).
+- **Endpoint Security & Control Center Playbook:** Caught a severe legacy endpoint-security register memory leak prior to cutover via read-only fleet auditing, fail-closed version guards, and automated overnight disarms. Operates a daily auto-synced NinjaOne Automation Control Center spreadsheet and Operator Toolbox shared by leadership, support technicians (plain-English readiness tiers closing the speed-to-training gap), and AI agents (Reuse-Before-Build, Zero-Whack-a-Mole rule, Mandatory AI Pushback, Cold-Start Runbooks, automated preflight cohort isolation).
+- **Stack & Release Controls:** NinjaOne Fleet Automation, PowerShell (Win7-Win11), SQL Server Express Recovery, REST API & OAuth Orchestration, Security Governance, Multi-Site Retail Leadership, Lab-First AI Execution (6-Gate release pipeline, rollback preimages, canary matrices).
 - Public GitHub utilities: GPing (https://github.com/Sinisterj12/Gping), PQManager (https://github.com/Sinisterj12/PQManager).

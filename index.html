@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4.0.0" />
-  <script src="assets/site.js?v=4.0.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=4.1.0" />
+  <script src="assets/site.js?v=4.1.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -199,12 +199,19 @@
             <h3>Zero-Downtime Migration &amp; Safety Engineering</h3>
             <div class="compare-box">
               <div class="compare-row"><strong>Bare minimum</strong>Manual one-by-one remote installs during store hours, risking register freezes and mismatched service states.</div>
-              <div class="compare-row is-engineered"><strong>Engineered</strong>Built phased "lanes-first, server-last" NinjaOne wave automation across mixed Win7 (PowerShell 2.0) through Win11 POS hardware. Caught hidden endpoint-security lockup edge cases before field teams hit them and executed controlled overnight recoveries with zero daytime disruption.</div>
+              <div class="compare-row is-engineered">
+                <strong>Engineered</strong>
+                <ul class="engineered-list">
+                  <li><b>Memory-leak catch:</b> Remembered a severe register memory-leak defect on a legacy endpoint-security build before cutover, ran a fleet-wide read-only version audit, built a fail-closed version guard, and automated overnight disarms before techs ever saw a ticket.</li>
+                  <li><b>Phased rollout waves:</b> Engineered lanes-first, server-last NinjaOne wave automation across mixed Windows 7 (PowerShell 2.0) through Windows 11 POS hardware.</li>
+                  <li><b>Zero daytime disruption:</b> Executed controlled overnight recoveries with zero forced daytime checkout reboots.</li>
+                </ul>
+              </div>
             </div>
             <div class="pillar-proof">
-              <span>Lanes-first / server-last gates</span>
+              <span>Memory-leak build guard</span>
+              <span>Lanes-first / server-last</span>
               <span>Win7 PS 2.0 parity</span>
-              <span>Controlled overnight waves</span>
             </div>
           </article>
 
@@ -213,7 +220,13 @@
             <h3>Proactive Self-Healing &amp; SQL Express Recovery</h3>
             <div class="compare-box">
               <div class="compare-row"><strong>Bare minimum</strong>Wait for slow back offices or full hard drives to crash live stores, then fix tickets reactively one at a time.</div>
-              <div class="compare-row is-engineered"><strong>Engineered</strong>Deployed nearly 20 continuous NinjaOne monitors (network profiles, core services, disk cleanup freeing 165+ GB on critically low systems, overnight close and tax checks) plus fail-closed SQL Server Express cleanup (verified backup, chunked trim, integrity check) freeing 48+ GB across at-risk servers before the 10 GB crash limit.</div>
+              <div class="compare-row is-engineered">
+                <strong>Engineered</strong>
+                <ul class="engineered-list">
+                  <li><b>Continuous fleet monitors:</b> Deployed nearly 20 NinjaOne self-healing checks covering network profiles, core services, disk hygiene (165+ GB reclaimed on critically low systems), and overnight close and tax health.</li>
+                  <li><b>Fail-closed SQL recovery:</b> Automated verified-backup, chunked-trim, and integrity-checked SQL Server Express cleanup reclaiming 48+ GB across at-risk servers before the 10 GB crash ceiling.</li>
+                </ul>
+              </div>
             </div>
             <div class="pillar-proof">
               <span>48+ GB SQL reclaimed</span>
@@ -227,7 +240,13 @@
             <h3>Automated Access, Security &amp; Billing Enforcement</h3>
             <div class="compare-box">
               <div class="compare-row"><strong>Bare minimum</strong>Handle remote login requests manually by email, leave shared admin credentials active, and check billing hold spreadsheets by hand.</div>
-              <div class="compare-row is-engineered"><strong>Engineered</strong>Built self-service customer/vendor intake paired with automated store-owner sign-off and 2-minute least-privilege NinjaOne provisioning (back-office defaults, multi-site scoping), a 2-minute billing-hold policy sync with mass-delete guards, and Just-In-Time (JIT) auto-revoking vendor admin across Win7-Win11.</div>
+              <div class="compare-row is-engineered">
+                <strong>Engineered</strong>
+                <ul class="engineered-list">
+                  <li><b>Self-service least privilege:</b> Replaced email requests with customer and vendor intake, automated store-owner sign-off, and 2-minute NinjaOne provisioning (back-office defaults and multi-site scoping).</li>
+                  <li><b>Billing &amp; JIT controls:</b> Built a 2-minute billing-hold policy sync with mass-delete guards plus Just-In-Time (JIT) auto-revoking temporary vendor admin across Win7-Win11.</li>
+                </ul>
+              </div>
             </div>
             <div class="pillar-proof">
               <span>2-min least-privilege provisioning</span>
@@ -241,7 +260,13 @@
             <h3>Executive Fleet Visibility &amp; Cost Optimization</h3>
             <div class="compare-box">
               <div class="compare-row"><strong>Bare minimum</strong>Trust green RMM status icons and keep paying recurring per-device fees on closed stores and legacy backup agents.</div>
-              <div class="compare-row is-engineered"><strong>Engineered</strong>Automated a daily morning fleet command center tracking offline/hold/closed splits, disk and SQL watchlists, silent failures masked behind green badges, and 0% policy drift across 1,400+ eligible endpoints. Audited closed sites to cut waste and measured ~200 live servers (~700 GB) to benchmark cloud backups 80-90% cheaper.</div>
+              <div class="compare-row is-engineered">
+                <strong>Engineered</strong>
+                <ul class="engineered-list">
+                  <li><b>Daily morning command center:</b> Automated fleet health reporting surfacing offline/hold/closed splits, low-disk and SQL watchlists, silent failures masked behind green badges, and 0% policy drift across 1,400+ eligible endpoints.</li>
+                  <li><b>Waste &amp; backup savings:</b> Audited closed sites to cut wasted recurring fees and measured ~200 live servers (~700 GB) to benchmark cloud backups 80-90% cheaper.</li>
+                </ul>
+              </div>
             </div>
             <div class="pillar-proof">
               <span>0% policy drift (1,400+ PCs)</span>
@@ -281,6 +306,7 @@
 
           <p>This entire infrastructure overhaul was not built in a quiet sandbox away from customers. It shipped concurrently while running everyday retail support operations across ~300 stores, coaching technicians through peak holiday call spikes and staffing absences, managing hiring and payroll sign-offs, and handling senior store escalations directly.</p>
           <p>With tight global rules, isolated dual-OS lab tests, and automated rollback gates already in place, I executed solo what normally requires a multi-person infrastructure team, creating 7+ FTE weeks of net capacity at $0 outside software or contractor spend while advising corporate IT and peer offices on API authentication and automation standards.</p>
+          <p class="spotlight-callout"><strong>Closing the velocity-to-training gap:</strong> Shipping NinjaOne automation faster than a busy support desk can absorb it creates a real bottleneck. That is why every capability lives in one shared Control Center with plain-English "when and how to run" guidance and safety tiers, so technicians and AI agents follow the exact same playbook.</p>
         </div>
       </div>
     </section>
@@ -296,18 +322,123 @@
           <p class="section-note">Before shipping anything to live endpoints, every script and diagnostic passes automated checks, isolated legacy/modern lab proofs, and fail-closed rollback rules.</p>
         </div>
 
-        <div class="depth-grid">
-          <article class="depth-card">
-            <span class="depth-label">Zero-Downtime Database Depth</span>
-            <h3>Historical SQL Recovery &amp; Sandboxed Replay</h3>
-            <p>When live retail closes combined multiple missing business days into a single report, I reconstructed individual trading dates from raw register journals in an isolated SQL lab while keeping store checkout lanes open. To replace hours of manual backup shuttling, I directed standalone Rust recovery prototypes proving sandboxed library replay and bit-exact rollback across multiple database generations.</p>
-          </article>
+        <div class="control-center" data-tabs>
+          <div class="cc-header">
+            <div>
+              <span class="cc-eyebrow">Live Operating Blueprint · Shared Human, Tech &amp; AI System</span>
+              <h3>NinjaOne Automation Control Center</h3>
+            </div>
+            <div class="cc-meta-pills" aria-label="Control Center guarantees">
+              <span>Daily Auto-Sync</span>
+              <span>Reuse Before Build</span>
+              <span>1 Unified Queue</span>
+            </div>
+          </div>
 
-          <article class="depth-card">
-            <span class="depth-label">Forensic Safety &amp; Tie Preservation</span>
-            <h3>Cross-Version Diagnostics That Refuse to Guess</h3>
-            <p>Mixed patch histories across older Windows 7 and modern Windows 11 registers frequently break naive file-version checks when separate updates share identical binary hashes. I engineered lightweight PowerShell and C# diagnostics that preserve ambiguous disk ties until live SQL verification breaks the tie cleanly and surface silent file drift before upgrades touch a lane.</p>
-          </article>
+          <div class="cc-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Control Center operating views">
+            <button type="button" role="tab" class="cc-tab" id="cc-tab-toolbox" aria-selected="true" tabindex="0" focusgroupstart>Operator Toolbox (Tech + AI)</button>
+            <button type="button" role="tab" class="cc-tab" id="cc-tab-leak" aria-selected="false" tabindex="-1">Memory-Leak Defense Case</button>
+            <button type="button" role="tab" class="cc-tab" id="cc-tab-rules" aria-selected="false" tabindex="-1">Operating Guardrails</button>
+          </div>
+
+          <div class="cc-panels">
+            <div role="tabpanel" aria-labelledby="cc-tab-toolbox" tabindex="0">
+              <div class="cc-panel-body">
+                <p class="cc-intro">When features ship daily, technician training cannot keep up through meetings alone. Both support staff and AI agents work from one living NinjaOne Control Center spreadsheet tracking safety tiers, plain-English run rules, and existing automations before anything new is written.</p>
+                <div tabindex="0" role="region" aria-labelledby="cc-toolbox-caption" class="cc-table-wrap">
+                  <table class="cc-table">
+                    <caption id="cc-toolbox-caption" class="sr-only">Anonymized NinjaOne Operator Toolbox sample entries</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Automation Capability</th>
+                        <th scope="col">Tier</th>
+                        <th scope="col">Plain-English Tech Guidance</th>
+                        <th scope="col">AI &amp; Safety Gate</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Endpoint Memory-Leak Guard</th>
+                        <td><span class="cc-badge is-ready">Bulletproof</span></td>
+                        <td>Verify security build and next-boot state before any register reboot</td>
+                        <td>Fail-closed halt on defective or unreadable version</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">SQL Express Capacity Trim</th>
+                        <td><span class="cc-badge is-ready">Bulletproof</span></td>
+                        <td>Run when a store server enters the 8+ GB database watchlist</td>
+                        <td>Verified backup, chunked trim, and DB integrity check</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">JIT Vendor Admin Window</th>
+                        <td><span class="cc-badge is-ready">Bulletproof</span></td>
+                        <td>Grant temporary vendor access with automatic timed revocation</td>
+                        <td>Least-privilege scope verified across Win7-Win11</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">New Fleet Candidate Script</th>
+                        <td><span class="cc-badge is-gate">Lab Gate</span></td>
+                        <td>Held out of technician toolbox until dual-OS lab suite passes</td>
+                        <td>AI checks reuse ledger first and refuses shortcuts</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="cc-tab-leak" hidden="until-found">
+              <div class="cc-panel-body">
+                <p class="cc-intro">Mid-sprint, operational memory stopped a hidden defect from becoming a fleet-wide support wave: a legacy endpoint-security build carried a severe register memory leak if blindly re-enabled during migration.</p>
+                <ol class="cc-flow-grid">
+                  <li>
+                    <em>STEP 01 · DOMAIN MEMORY</em>
+                    <strong>Spotted the Leak Trap</strong>
+                    <span>Flagged the risky security build early before mass cutover reboots triggered register instability across live stores.</span>
+                  </li>
+                  <li>
+                    <em>STEP 02 · READ-ONLY AUDIT</em>
+                    <strong>Inventoried Version &amp; Boot State</strong>
+                    <span>Ran non-intrusive NinjaOne version and state reads across 1,400+ endpoints without altering live protections or reading credentials.</span>
+                  </li>
+                  <li>
+                    <em>STEP 03 · FAIL-CLOSED GUARD</em>
+                    <strong>Blocked Unsafe Execution</strong>
+                    <span>Hardened automation to inspect actual build output first and immediately halt if a matching or unreadable version appeared.</span>
+                  </li>
+                  <li>
+                    <em>STEP 04 · OVERNIGHT DISARM</em>
+                    <strong>Protected Stores &amp; Techs</strong>
+                    <span>Executed controlled overnight disarms across affected endpoints so registers stayed healthy and techs never saw a leak ticket surge.</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="cc-tab-rules" hidden="until-found">
+              <div class="cc-panel-body">
+                <p class="cc-intro">Fast AI execution only works in live retail environments when hard engineering rules stay non-negotiable for both humans and coding agents.</p>
+                <div class="cc-rules-grid">
+                  <div class="cc-rule-card">
+                    <strong>Zero-Whack-a-Mole Rule</strong>
+                    <span>Never live-patch a script during a fleet rollout. Any syntax or compatibility tweak invalidates prior sign-off and restarts full dual-OS lab verification.</span>
+                  </div>
+                  <div class="cc-rule-card">
+                    <strong>Mandatory AI Pushback</strong>
+                    <span>Global and repo rules instruct AI agents to challenge and refuse any request that skips isolated labs, canary gates, or saved-source readback.</span>
+                  </div>
+                  <div class="cc-rule-card">
+                    <strong>Cold-Start Runbooks</strong>
+                    <span>Every procedure records prerequisites, commands, expected readback, and rollback steps so another technician or fresh AI session needs zero chat memory.</span>
+                  </div>
+                  <div class="cc-rule-card">
+                    <strong>Preflight Cohort Isolation</strong>
+                    <span>Automated preflight checks compute exact scope, exclude lab devices automatically, separate offline hosts from errors, and nominate a qualified canary.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <ol class="method-strip" aria-label="Four-stage AI engineering promotion pipeline">
@@ -328,6 +459,20 @@
             <span>AI accelerates discovery and prep cleanly; schedules, policy edits, SQL writes, and rollouts stay gated behind human sign-off.</span>
           </li>
         </ol>
+
+        <div class="depth-grid">
+          <article class="depth-card">
+            <span class="depth-label">Zero-Downtime Database Depth</span>
+            <h3>Historical SQL Recovery &amp; Sandboxed Replay</h3>
+            <p>When live retail closes combined multiple missing business days into a single report, I reconstructed individual trading dates from raw register journals in an isolated SQL lab while keeping store checkout lanes open. To replace hours of manual backup shuttling, I directed standalone Rust recovery prototypes proving sandboxed library replay and bit-exact rollback across multiple database generations.</p>
+          </article>
+
+          <article class="depth-card">
+            <span class="depth-label">Forensic Safety &amp; Tie Preservation</span>
+            <h3>Cross-Version Diagnostics That Refuse to Guess</h3>
+            <p>Mixed patch histories across older Windows 7 and modern Windows 11 registers frequently break naive file-version checks when separate updates share identical binary hashes. I engineered lightweight PowerShell and C# diagnostics that preserve ambiguous disk ties until live SQL verification breaks the tie cleanly and surface silent file drift before upgrades touch a lane.</p>
+          </article>
+        </div>
 
         <div id="capabilities" class="capability-wrap">
           <h3>Core Technical &amp; Operational Capabilities</h3>

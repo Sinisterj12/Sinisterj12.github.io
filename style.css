@@ -156,6 +156,18 @@
   .skip-link:focus {
     inset-block-start: 1rem;
   }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
 }
 
 @layer layout {
@@ -738,6 +750,36 @@
     color: var(--blue);
   }
 
+  .engineered-list {
+    margin: 0.45rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .engineered-list li {
+    position: relative;
+    padding-inline-start: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .engineered-list li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.54em;
+    inset-inline-start: 0;
+    inline-size: 5px;
+    block-size: 5px;
+    border-radius: 999px;
+    background: var(--blue);
+  }
+
+  .engineered-list b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .pillar-proof {
     display: flex;
     flex-wrap: wrap;
@@ -822,12 +864,327 @@
     margin-block-start: 0.15rem;
   }
 
+  .spotlight-callout {
+    padding: 0.9rem 1.05rem;
+    border-radius: var(--radius-md);
+    background: rgba(37, 99, 235, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.32);
+    border-inline-start: 4px solid #60a5fa;
+    font-size: 0.93rem;
+    color: #e2e8f0;
+  }
+
+  /* Control Center Interactive Blueprint + Depth Grid */
+  .control-center {
+    background: var(--surface);
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-block-end: 1.5rem;
+  }
+
+  .cc-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem 1.5rem;
+    padding: 1.1rem 1.35rem;
+    background: var(--surface-subtle);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .cc-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    margin-block-end: 0.2rem;
+  }
+
+  .cc-header h3 {
+    font-size: clamp(1.08rem, 1.8vw, 1.3rem);
+  }
+
+  .cc-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .cc-meta-pills span {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    border: 1px solid var(--emerald-border);
+    color: var(--emerald);
+  }
+
+  .cc-tablist {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 0.35rem;
+    padding-inline: 1rem;
+    background: var(--surface);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .cc-tab {
+    position: relative;
+    flex: none;
+    white-space: nowrap;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0.85rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+
+  .cc-tab:hover {
+    color: var(--ink);
+  }
+
+  .cc-tab[aria-selected="true"] {
+    color: var(--blue);
+  }
+
+  .cc-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--blue);
+  }
+
+  .cc-panels {
+    display: grid;
+  }
+
+  .cc-panels > [role="tabpanel"] {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+  }
+
+  .cc-panel-body {
+    padding: 1.25rem 1.35rem 1.35rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .cc-intro {
+    font-size: 0.93rem;
+    color: var(--ink-body);
+    max-inline-size: 76ch;
+  }
+
+  .cc-table-wrap {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .cc-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.88rem;
+    text-align: start;
+    --label-2: "Tier";
+    --label-3: "Tech Guidance";
+    --label-4: "AI & Safety Gate";
+  }
+
+  .cc-table thead th {
+    background: var(--surface-subtle);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.7rem 0.85rem;
+    border-block-end: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .cc-table tbody th,
+  .cc-table tbody td {
+    padding: 0.78rem 0.85rem;
+    border-block-end: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .cc-table tbody th {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cc-table tbody tr:last-child th,
+  .cc-table tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  .cc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.56rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cc-badge.is-ready {
+    background: var(--emerald-soft);
+    border: 1px solid var(--emerald-border);
+    color: var(--emerald);
+  }
+
+  .cc-badge.is-gate {
+    background: var(--blue-soft);
+    border: 1px solid var(--border-blue);
+    color: var(--blue-strong);
+  }
+
+  @container (width < 640px) {
+    .cc-table-wrap {
+      border: 0;
+      background: transparent;
+    }
+
+    .cc-table,
+    .cc-table thead,
+    .cc-table tbody,
+    .cc-table tr,
+    .cc-table th,
+    .cc-table td {
+      display: block;
+    }
+
+    .cc-table thead {
+      display: none;
+    }
+
+    .cc-table tbody tr {
+      margin-block-end: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .cc-table tbody tr:last-child {
+      margin-block-end: 0;
+    }
+
+    .cc-table tbody th {
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .cc-table tbody td {
+      border-block-end: 1px solid var(--border);
+      padding-block: 0.58rem;
+    }
+
+    .cc-table tbody td:nth-child(2)::before {
+      content: var(--label-2) ": ";
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-inline-end: 0.45rem;
+    }
+
+    .cc-table tbody td:nth-child(3)::before {
+      content: var(--label-3) ": ";
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: block;
+      margin-block-end: 0.12rem;
+    }
+
+    .cc-table tbody td:nth-child(4)::before {
+      content: var(--label-4) ": ";
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: block;
+      margin-block-end: 0.12rem;
+    }
+  }
+
+  .cc-flow-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .cc-flow-grid li,
+  .cc-rule-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.95rem;
+    display: grid;
+    gap: 0.28rem;
+    align-content: start;
+  }
+
+  .cc-flow-grid em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--blue);
+  }
+
+  .cc-flow-grid strong,
+  .cc-rule-card strong {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .cc-flow-grid span,
+  .cc-rule-card span {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .cc-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
   /* Complexity Depth + 4-Step AI Engineering Method */
   .depth-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.2rem;
-    margin-block-end: 1.5rem;
+    margin-block-start: 1.5rem;
   }
 
   .depth-card {
@@ -1028,15 +1385,23 @@
 
     .metrics-strip,
     .spotlight-stats,
-    .method-strip {
+    .method-strip,
+    .cc-flow-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cc-rules-grid {
+      grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 580px) {
     .metrics-strip,
     .spotlight-stats,
-    .method-strip {
+    .method-strip,
+    .cc-flow-grid {
       grid-template-columns: 1fr;
     }
   }
@@ -1054,6 +1419,11 @@
     .pillar-card,
     .depth-card,
     .spotlight-band,
+    .spotlight-callout,
+    .control-center,
+    .cc-flow-grid li,
+    .cc-rule-card,
+    .cc-badge,
     .method-strip li,
     .capability-wrap,
     .contact-card,
