@@ -29,9 +29,11 @@
       if (label) label.textContent = rendered === "dark" ? "Light" : "Dark";
     };
 
+    const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (themeBtn && colorSchemeMeta) {
       syncThemeUi();
-      themeBtn.addEventListener("click", () => {
+      const applyThemeSwitch = () => {
         const target = getRenderedTheme() === "dark" ? "light" : "dark";
         const osPref = sysDark.matches ? "dark" : "light";
         try {
@@ -46,6 +48,46 @@
           colorSchemeMeta.content = target;
         }
         syncThemeUi();
+      };
+
+      themeBtn.addEventListener("click", () => {
+        if (typeof document.startViewTransition === "function" && !prefersReducedMotion()) {
+          const rect = themeBtn.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const endRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
+          document.documentElement.dataset.themeTransition = "true";
+          const vt = document.startViewTransition(() => {
+            applyThemeSwitch();
+          });
+          vt.ready
+            .then(() => {
+              document.documentElement.animate(
+                {
+                  clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${endRadius}px at ${x}px ${y}px)`
+                  ]
+                },
+                {
+                  duration: 360,
+                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                  pseudoElement: "::view-transition-new(root)"
+                }
+              );
+            })
+            .catch(() => {});
+          vt.finished
+            .finally(() => {
+              delete document.documentElement.dataset.themeTransition;
+            })
+            .catch(() => {});
+        } else {
+          applyThemeSwitch();
+        }
       });
 
       sysDark.addEventListener("change", syncThemeUi);
@@ -55,6 +97,64 @@
           syncThemeUi();
         }
       });
+    }
+
+    // Scroll Progress Fallback (when CSS scroll-driven animation-timeline is unavailable)
+    const progressEl = document.getElementById("scroll-progress");
+    if (progressEl && !CSS.supports("animation-timeline", "scroll()")) {
+      const updateProgress = () => {
+        if (prefersReducedMotion()) {
+          progressEl.style.transform = "scaleX(0)";
+          return;
+        }
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        progressEl.style.transform = `scaleX(${ratio})`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+    }
+
+    // Cursor-Tracked Specular Spotlight & Micro-3D Perspective Tilt (fine pointer only)
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      for (const card of document.querySelectorAll("[data-glow]")) {
+        let rafId = 0;
+        const canTilt = card.hasAttribute("data-tilt");
+        card.addEventListener("pointermove", (e) => {
+          if (rafId) return;
+          const clientX = e.clientX;
+          const clientY = e.clientY;
+          rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            const rect = card.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+            card.style.setProperty("--my", `${y.toFixed(1)}px`);
+            if (canTilt && !prefersReducedMotion()) {
+              const px = x / rect.width - 0.5;
+              const py = y / rect.height - 0.5;
+              card.classList.add("is-tilting");
+              card.style.setProperty("--rx", `${(-py * 3.0).toFixed(2)}deg`);
+              card.style.setProperty("--ry", `${(px * 3.0).toFixed(2)}deg`);
+              card.style.setProperty("--lift", "-2px");
+            }
+          });
+        });
+
+        card.addEventListener("pointerleave", () => {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          if (canTilt) {
+            card.classList.remove("is-tilting");
+            card.style.setProperty("--rx", "0deg");
+            card.style.setProperty("--ry", "0deg");
+            card.style.setProperty("--lift", "0px");
+          }
+        });
+      }
     }
 
     // Single-Row Adaptive Navigation (modern-web-guidance navbar pattern)

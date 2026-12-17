@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4.3.0" />
-  <script src="assets/site.js?v=4.3.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=5.0.0" />
+  <script src="assets/site.js?v=5.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -69,6 +69,7 @@
   <a class="skip-link" href="#main-title">Skip to main content</a>
 
   <header class="site-header">
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a class="site-logo" href="#top">
         <span class="logo-mark" aria-hidden="true">JC</span>
@@ -92,6 +93,7 @@
             <li><a href="#leadership">Day-Job Scale</a></li>
             <li><a href="#depth">AI &amp; Depth</a></li>
             <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#mindset">Mindset</a></li>
             <li><a class="nav-cta" href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -125,7 +127,7 @@
             </div>
           </div>
 
-          <aside class="hero-card" aria-label="Four-discipline operating bridge">
+          <aside class="hero-card" data-glow data-tilt aria-label="Four-discipline operating bridge">
             <div class="hero-portrait-row">
               <img class="portrait-img" src="assets/james-clark-portrait.webp" alt="James Clark" width="400" height="400" fetchpriority="high" />
               <div class="hero-card-meta">
@@ -161,22 +163,22 @@
         </div>
 
         <div class="metrics-strip" aria-label="Flagship fleet sprint outcomes">
-          <div class="metric-card">
+          <div class="metric-card" data-glow data-tilt>
             <span>Solo Fleet Migration</span>
             <strong>~300 Sites · 1,400+</strong>
             <em>~97% migrated onto NinjaOne &amp; off legacy remote access ahead of deadline</em>
           </div>
-          <div class="metric-card">
+          <div class="metric-card" data-glow data-tilt>
             <span>Production Safety Record</span>
             <strong>0 Forced Outages</strong>
             <em>Zero fleet mistakes impacting live stores; lab &amp; preflight checks caught issues up front</em>
           </div>
-          <div class="metric-card">
+          <div class="metric-card" data-glow data-tilt>
             <span>Verified Net Capacity</span>
             <strong>280+ Tech Hours</strong>
             <em>420+ manual hours avoided (7+ FTE wks net) at $0 outside spend</em>
           </div>
-          <div class="metric-card">
+          <div class="metric-card" data-glow data-tilt>
             <span>Continuous Automation</span>
             <strong>~20 Monitors</strong>
             <em>1,000+ automated issue preventions running across Win7-Win11</em>
@@ -197,7 +199,7 @@
         </div>
 
         <div class="pillars-grid">
-          <article class="pillar-card">
+          <article class="pillar-card" data-glow data-tilt>
             <p class="pillar-tag">Pillar 01 · Migration &amp; Safety</p>
             <h3>Zero-Downtime Migration &amp; Safety Engineering</h3>
             <div class="compare-box">
@@ -218,7 +220,7 @@
             </div>
           </article>
 
-          <article class="pillar-card">
+          <article class="pillar-card" data-glow data-tilt>
             <p class="pillar-tag">Pillar 02 · Outage Prevention</p>
             <h3>Proactive Self-Healing &amp; SQL Express Recovery</h3>
             <div class="compare-box">
@@ -238,7 +240,7 @@
             </div>
           </article>
 
-          <article class="pillar-card">
+          <article class="pillar-card" data-glow data-tilt>
             <p class="pillar-tag">Pillar 03 · Access &amp; Governance</p>
             <h3>Automated Access, Security &amp; Billing Enforcement</h3>
             <div class="compare-box">
@@ -260,7 +262,7 @@
             </div>
           </article>
 
-          <article class="pillar-card">
+          <article class="pillar-card" data-glow data-tilt>
             <p class="pillar-tag">Pillar 04 · Visibility &amp; Spend</p>
             <h3>Executive Fleet Visibility &amp; Cost Optimization</h3>
             <div class="compare-box">
@@ -286,7 +288,7 @@
     <!-- 3. LEADERSHIP MULTIPLIER -->
     <section id="leadership" class="section" aria-labelledby="leadership-title">
       <div class="container">
-        <div class="spotlight-band">
+        <div class="spotlight-band" data-glow>
           <span class="spotlight-kicker">The Leadership Multiplier · All While Running the Day Job</span>
           <h2 id="leadership-title">Zero paused queues. Zero contractors. Full team accountability.</h2>
 
@@ -327,7 +329,7 @@
           <p class="section-note">Mistakes happen when building fast. The difference is where they happen: isolated dual-OS labs, dry runs, and preflight checks catch issues up front so zero fleet mistakes ever impacted live store business.</p>
         </div>
 
-        <div class="control-center" data-tabs>
+        <div class="control-center" data-tabs data-glow>
           <div class="cc-header">
             <div>
               <span class="cc-eyebrow">Live Operating Blueprint · Shared Human, Tech &amp; AI System</span>
@@ -471,39 +473,39 @@
         </div>
 
         <ol class="method-strip" aria-label="Four-stage AI engineering promotion pipeline">
-          <li>
+          <li data-glow>
             <strong>Dual-OS Isolated Labs</strong>
             <span>Every candidate runs on both isolated Windows 7 (PowerShell 2.0) and Windows 11 labs before ever touching production.</span>
           </li>
-          <li>
+          <li data-glow>
             <strong>700+ Auto Checks &amp; SHA-256</strong>
             <span>700+ automated unit and compliance assertions pass across PowerShell 5.1 and 7; rollback preimages and reopened script hashes match 100%.</span>
           </li>
-          <li>
+          <li data-glow>
             <strong>Canary Ring &amp; Inner Readback</strong>
             <span>Scripts inspect structured inner output rather than trusting outer green RMM badges, with immediate rollback on mismatch.</span>
           </li>
-          <li>
+          <li data-glow>
             <strong>Fail-Closed Human Gates</strong>
             <span>AI accelerates discovery and prep cleanly; schedules, policy edits, SQL writes, and rollouts stay gated behind human sign-off.</span>
           </li>
         </ol>
 
         <div class="depth-grid">
-          <article class="depth-card">
+          <article class="depth-card" data-glow data-tilt>
             <span class="depth-label">Zero-Downtime Database Depth</span>
             <h3>Historical SQL Recovery &amp; Sandboxed Replay</h3>
             <p>When live retail closes combined multiple missing business days into a single report, I reconstructed individual trading dates from raw register journals in an isolated SQL lab while keeping store checkout lanes open. To replace hours of manual backup shuttling, I directed standalone Rust recovery prototypes proving sandboxed library replay and bit-exact rollback across multiple database generations.</p>
           </article>
 
-          <article class="depth-card">
+          <article class="depth-card" data-glow data-tilt>
             <span class="depth-label">Forensic Safety &amp; Tie Preservation</span>
             <h3>Cross-Version Diagnostics That Refuse to Guess</h3>
             <p>Mixed patch histories across older Windows 7 and modern Windows 11 registers frequently break naive file-version checks when separate updates share identical binary hashes. I engineered lightweight PowerShell and C# diagnostics that preserve ambiguous disk ties until live SQL verification breaks the tie cleanly and surface silent file drift before upgrades touch a lane.</p>
           </article>
         </div>
 
-        <div id="capabilities" class="capability-wrap">
+        <div id="capabilities" class="capability-wrap" data-glow>
           <h3>Core Technical &amp; Operational Capabilities</h3>
           <div class="chip-cloud" aria-label="Core capability domains">
             <span>NinjaOne Fleet Automation</span>
@@ -523,10 +525,42 @@
       </div>
     </section>
 
-    <!-- 5. CONTACT -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
+    <!-- 5. OPERATOR MINDSET & OFF-HOURS CURIOSITY -->
+    <section id="mindset" class="section" aria-labelledby="mindset-title">
+      <div class="container">
+        <div class="mindset-band" data-glow>
+          <div class="mindset-copy">
+            <span class="spotlight-kicker">Operator Mindset · Off the Clock</span>
+            <h2 id="mindset-title">Wired to set the standard, and always in learning mode.</h2>
+            <p>I have always been driven to set the pace rather than wait on someone else's playbook. Starting at zero on a retail POS helpdesk 18 years ago and earning the hardest escalations came from a habit that never switches off: relentless curiosity and pride in outworking the standard.</p>
+            <p>Outside of running daily operations, my spare time goes to studying frontier AI capabilities, emerging agentic research, new inventions, and breakthrough technical discoveries, constantly testing how next-wave ideas hold up under real operational pressure before most teams even try them.</p>
+          </div>
+
+          <div class="mindset-grid" aria-label="Personal operating traits">
+            <div class="mindset-card">
+              <em>01 · FIRST-MOVER DRIVE</em>
+              <strong>Raise the Bar First</strong>
+              <span>Build cleaner, faster, and more resilient architecture than anyone expects from an operations seat.</span>
+            </div>
+            <div class="mindset-card">
+              <em>02 · OFF-HOURS R&amp;D</em>
+              <strong>Always-On Curiosity</strong>
+              <span>Spare time spent tracking frontier AI models, new research breakthroughs, and emerging engineering patterns.</span>
+            </div>
+            <div class="mindset-card">
+              <em>03 · REALITY FILTER</em>
+              <strong>Curiosity Backed by Proof</strong>
+              <span>New ideas go straight into isolated labs; only what proves reliable, secure, and cost-smart reaches live stores.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" class="section section-alt" aria-labelledby="contact-title">
       <div class="container contact-grid">
-        <div class="contact-card">
+        <div class="contact-card" data-glow>
           <p class="section-label">Contact</p>
           <h2 id="contact-title">Connect with James Clark</h2>
           <p>Always glad to connect on multi-site IT operations, NinjaOne fleet automation architecture, zero-downtime retail infrastructure, and disciplined AI engineering.</p>
@@ -537,7 +571,7 @@
           </div>
         </div>
 
-        <aside class="contact-card" aria-label="Direct links">
+        <aside class="contact-card" data-glow aria-label="Direct links">
           <p class="section-label">Profile Details</p>
           <div class="contact-list">
             <div><strong>Name</strong><span>James Clark</span></div>

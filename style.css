@@ -1,5 +1,11 @@
 @layer reset, tokens, base, layout, components;
 
+:root[data-theme-transition="true"]::view-transition-old(root),
+:root[data-theme-transition="true"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @layer reset {
   *,
   *::before,
@@ -41,14 +47,19 @@
     color-scheme: light dark;
 
     --bg: light-dark(#f8fafc, #060913);
-    --bg-alt: light-dark(#f1f5f9, #0b1120);
+    --bg-alt: light-dark(#eef2f7, #0b1120);
     --surface: light-dark(#ffffff, #0f172a);
-    --surface-subtle: light-dark(#f8fafc, #131d33);
-    --surface-glass: light-dark(rgba(255, 255, 255, 0.88), rgba(11, 17, 32, 0.86));
+    --surface-elevated: light-dark(#ffffff, #15223d);
+    --surface-subtle: light-dark(#f6f9fc, #131d33);
+    --surface-glass: light-dark(rgba(255, 255, 255, 0.86), rgba(10, 16, 30, 0.84));
 
-    --border: light-dark(#e2e8f0, #1e293b);
-    --border-strong: light-dark(#94a3b8, #3b4f6e);
-    --border-blue: light-dark(#bfdbfe, rgba(59, 130, 246, 0.38));
+    --border: light-dark(#cfd8e6, #24334d);
+    --border-strong: light-dark(#8b9bb4, #43597d);
+    --border-blue: light-dark(#93c5fd, rgba(96, 165, 250, 0.45));
+    --bevel-top: light-dark(rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.12));
+    --grid-dot: light-dark(rgba(37, 99, 235, 0.14), rgba(96, 165, 250, 0.17));
+    --glow-spot: light-dark(rgba(37, 99, 235, 0.09), rgba(96, 165, 250, 0.16));
+    --glow-ring: light-dark(rgba(37, 99, 235, 0.44), rgba(96, 165, 250, 0.56));
 
     --ink: light-dark(#090d16, #f8fafc);
     --ink-body: light-dark(#334155, #cbd5e1);
@@ -70,9 +81,17 @@
     --radius-md: 12px;
     --radius-lg: 18px;
 
-    --shadow-sm: light-dark(0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 8px rgba(0, 0, 0, 0.4));
-    --shadow-md: light-dark(0 14px 32px -8px rgba(15, 23, 42, 0.08), 0 18px 38px -10px rgba(0, 0, 0, 0.55));
-    --shadow-blue: light-dark(0 18px 38px -12px rgba(37, 99, 235, 0.18), 0 18px 40px -12px rgba(37, 99, 235, 0.28));
+    --shadow-sm:
+      inset 0 1px 0 var(--bevel-top),
+      0 1px 2px light-dark(rgba(15, 23, 42, 0.07), rgba(0, 0, 0, 0.5)),
+      0 10px 24px -10px light-dark(rgba(15, 23, 42, 0.14), rgba(0, 0, 0, 0.68));
+    --shadow-md:
+      inset 0 1px 0 var(--bevel-top),
+      0 4px 12px -4px light-dark(rgba(15, 23, 42, 0.1), rgba(0, 0, 0, 0.55)),
+      0 22px 44px -14px light-dark(rgba(15, 23, 42, 0.18), rgba(0, 0, 0, 0.78));
+    --shadow-blue:
+      0 24px 48px -14px light-dark(rgba(29, 78, 216, 0.28), rgba(2, 6, 23, 0.82)),
+      0 8px 20px -8px light-dark(rgba(15, 23, 42, 0.18), rgba(59, 130, 246, 0.28));
 
     --container: 1160px;
   }
@@ -218,15 +237,46 @@
 }
 
 @layer components {
-  /* Single-row Adaptive Header */
+  /* Single-row Adaptive Header + Scroll-Driven Top Progress Beam */
   .site-header {
     position: sticky;
     inset-block-start: 0;
     z-index: 60;
     background: var(--surface-glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-block-end: 1px solid var(--border);
+    box-shadow: 0 1px 0 var(--bevel-top);
+  }
+
+  .scroll-progress {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 2.5px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8, #34d399);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    z-index: 70;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes grow-progress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .scroll-progress {
+        animation: grow-progress auto linear;
+        animation-timeline: scroll(root);
+      }
+    }
   }
 
   .site-header.is-measuring * {
@@ -463,7 +513,7 @@
     border-color: transparent;
     background: linear-gradient(135deg, #2563eb, #1d4ed8);
     color: #ffffff;
-    box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.48);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 22px -6px rgba(37, 99, 235, 0.54);
   }
 
   .button-primary:hover {
@@ -472,9 +522,70 @@
     border-color: transparent;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .button {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease, background 0.16s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1.5px);
+    }
+  }
+
+  /* Tactile 3D Specular Glow & Micro-Tilt Primitives */
+  [data-glow] {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-glow]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.24s ease;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--glow-spot), transparent 68%);
+  }
+
+  [data-glow]:hover {
+    border-color: var(--glow-ring);
+  }
+
+  [data-glow]:hover::after {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    [data-tilt] {
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.22s ease;
+      will-change: transform;
+    }
+
+    [data-tilt].is-tilting {
+      transition: border-color 0.18s ease, box-shadow 0.22s ease;
+    }
+  }
+
   /* Executive Hero */
   .studio-hero {
+    position: relative;
+    isolation: isolate;
     padding-block: clamp(1.4rem, 2.8vw, 2.15rem) clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .studio-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 78% 72% at 50% 34%, #000 35%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 34%, #000 35%, transparent 82%);
   }
 
   .hero-grid {
@@ -543,12 +654,14 @@
   }
 
   .hero-card {
-    background: linear-gradient(160deg, #0b1222 0%, #0f1b35 100%);
+    background:
+      radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.16), transparent 46%),
+      linear-gradient(160deg, #0b1222 0%, #0f1b35 100%);
     color: #e2e8f0;
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    border: 1px solid rgba(96, 165, 250, 0.36);
     border-radius: var(--radius-lg);
     padding: 1.08rem 1.15rem;
-    box-shadow: var(--shadow-blue);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(96, 165, 250, 0.14), var(--shadow-blue);
     display: grid;
     gap: 0.72rem;
   }
@@ -639,12 +752,16 @@
   }
 
   .metric-card {
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
     border: 1px solid var(--border);
     border-block-start: 3px solid var(--blue);
     border-radius: var(--radius-md);
     padding: 0.85rem 0.95rem;
     box-shadow: var(--shadow-sm);
+  }
+
+  .metric-card:hover {
+    box-shadow: var(--shadow-md);
   }
 
   .metric-card span {
@@ -681,7 +798,7 @@
   }
 
   .pillar-card {
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: clamp(1.2rem, 2.3vw, 1.65rem);
@@ -689,11 +806,11 @@
     display: grid;
     gap: 0.9rem;
     align-content: start;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    transition: border-color 0.16s ease, box-shadow 0.2s ease;
   }
 
   .pillar-card:hover {
-    border-color: var(--border-blue);
+    border-color: var(--glow-ring);
     box-shadow: var(--shadow-md);
   }
 
@@ -805,11 +922,11 @@
     border-radius: var(--radius-lg);
     padding: clamp(1.5rem, 3.5vw, 2.4rem);
     background:
-      radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.3), transparent 50%),
+      radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.34), transparent 52%),
       linear-gradient(140deg, #070d1c 0%, #0d1936 100%);
     color: #e2e8f0;
-    border: 1px solid rgba(96, 165, 250, 0.32);
-    box-shadow: var(--shadow-blue);
+    border: 1px solid rgba(96, 165, 250, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(96, 165, 250, 0.14), var(--shadow-blue);
     display: grid;
     gap: 1.1rem;
   }
@@ -928,6 +1045,7 @@
   }
 
   .cc-tablist {
+    position: relative;
     display: flex;
     overflow-x: auto;
     scrollbar-width: thin;
@@ -935,6 +1053,31 @@
     padding-inline: 1rem;
     background: var(--surface);
     border-block-end: 1px solid var(--border);
+  }
+
+  .cc-tablist::before {
+    content: "";
+    position: absolute;
+    position-anchor: --cc-active;
+    inset-block-end: 0;
+    inset-inline-start: anchor(self-start);
+    inset-inline-end: anchor(self-end);
+    block-size: 3px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, var(--blue), #38bdf8);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cc-tablist::before {
+      transition: inset 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cc-tablist::before {
+      background: CanvasText;
+    }
   }
 
   .cc-tab {
@@ -958,13 +1101,20 @@
 
   .cc-tab[aria-selected="true"] {
     color: var(--blue);
+    anchor-name: --cc-active;
   }
 
-  .cc-tab[aria-selected="true"]::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    border-block-end: 3px solid var(--blue);
+  @supports not (position-anchor: --cc-active) {
+    .cc-tablist::before {
+      content: none;
+    }
+
+    .cc-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--blue);
+    }
   }
 
   .cc-panels {
@@ -980,6 +1130,17 @@
     padding: 1.25rem 1.35rem 1.35rem;
     display: grid;
     gap: 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cc-panels > [role="tabpanel"]:not([hidden]) .cc-panel-body {
+      transition: opacity 0.2s ease-out, translate 0.2s ease-out;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 5px;
+      }
+    }
   }
 
   .cc-intro {
@@ -1200,13 +1361,18 @@
   }
 
   .depth-card {
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     padding: 1.3rem;
+    box-shadow: var(--shadow-sm);
     display: grid;
     gap: 0.6rem;
     align-content: start;
+  }
+
+  .depth-card:hover {
+    box-shadow: var(--shadow-md);
   }
 
   .depth-card h3 {
@@ -1234,11 +1400,12 @@
 
   .method-strip li {
     counter-increment: gate;
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
     border: 1px solid var(--border);
     border-block-start: 3px solid var(--blue);
     border-radius: var(--radius-md);
     padding: 1rem;
+    box-shadow: var(--shadow-sm);
     display: grid;
     gap: 0.3rem;
     align-content: start;
@@ -1267,8 +1434,9 @@
     margin-block-start: 1.5rem;
     padding: 1.2rem 1.35rem;
     border-radius: var(--radius-lg);
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
     border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
     display: grid;
     gap: 0.8rem;
   }
@@ -1299,6 +1467,73 @@
     margin-block-start: 0.45rem;
   }
 
+  /* Operator Mindset & Off-Hours R&D */
+  .mindset-band {
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3.4vw, 2.35rem);
+    background:
+      radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.2), transparent 48%),
+      radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.28), transparent 52%),
+      linear-gradient(145deg, #070d1c 0%, #0e1c3a 100%);
+    color: #e2e8f0;
+    border: 1px solid rgba(96, 165, 250, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(96, 165, 250, 0.14), var(--shadow-blue);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.2rem);
+    align-items: center;
+  }
+
+  .mindset-copy {
+    display: grid;
+    gap: 0.95rem;
+    align-content: start;
+  }
+
+  .mindset-copy h2 {
+    color: #ffffff;
+    font-size: clamp(1.45rem, 2.5vw, 1.98rem);
+  }
+
+  .mindset-copy p {
+    color: #cbd5e1;
+    max-inline-size: 58ch;
+  }
+
+  .mindset-grid {
+    display: grid;
+    gap: 0.72rem;
+  }
+
+  .mindset-card {
+    padding: 0.88rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.76);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .mindset-card em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #60a5fa;
+  }
+
+  .mindset-card strong {
+    font-size: 0.96rem;
+    color: #ffffff;
+  }
+
+  .mindset-card span {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+  }
+
   /* Contact & Footer */
   .contact-grid {
     display: grid;
@@ -1307,10 +1542,11 @@
   }
 
   .contact-card {
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 1.45rem;
+    box-shadow: var(--shadow-sm);
     display: grid;
     gap: 0.9rem;
     align-content: start;
@@ -1391,6 +1627,7 @@
     .hero-grid,
     .pillars-grid,
     .depth-grid,
+    .mindset-band,
     .contact-grid {
       grid-template-columns: 1fr;
     }
@@ -1452,6 +1689,8 @@
     .depth-card,
     .spotlight-band,
     .spotlight-callout,
+    .mindset-band,
+    .mindset-card,
     .control-center,
     .cc-flow-grid li,
     .cc-rule-card,
