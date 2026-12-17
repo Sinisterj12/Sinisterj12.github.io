@@ -20,7 +20,6 @@ Multi-Site IT Operations Manager, Production Automation Architect & AI Automatio
 
 - **Endpoint Security, On-Demand Toolbox & Always-Synced Control Center:** Caught a severe legacy endpoint-security register memory leak prior to cutover via read-only fleet auditing, fail-closed version guards, and automated overnight disarms. Safety gates caught silent Win7 PS 2.0 failures behind green RMM icons, protected billing holds with a mass-delete circuit breaker, and resolved a local test-stub EDR alert within minutes before banning system-named stubs permanently. Splits NinjaOne automation into Automatic Fleet Engines and a best-first On-Demand Operator Toolbox (universal parameterized Win7-Win11 tools with zero one-off store clutter and 100% library cleanliness via archive and purge), kept continuously updated by mandatory check-first/sync-on-closeout agent rules, daily morning tenant audits, formula-linked queues, archived rollback snapshots, versioned manifests, Bug -> Regression Test -> Dual-OS Lab -> Canary loops, and Mandatory AI Pushback.
 - **Stack & Release Controls:** NinjaOne Fleet Automation, PowerShell (Win7-Win11), SQL Server Express Recovery, REST API & OAuth Orchestration, Security Governance, Multi-Site Retail Leadership, Lab-First AI Execution (700+ automated PowerShell 5.1/7 checks, 6-Gate release pipeline, rollback preimages, canary matrices).
-- Public GitHub utilities: GPing (https://github.com/Sinisterj12/Gping), PQManager (https://github.com/Sinisterj12/PQManager).
 
 ## Operator Mindset & Off-Hours R&D
 

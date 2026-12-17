@@ -1500,22 +1500,6 @@
     gap: 0.48rem;
   }
 
-  .compact-details {
-    margin-block-start: 0.25rem;
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-  }
-
-  .compact-details summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--blue);
-  }
-
-  .compact-details p {
-    margin-block-start: 0.45rem;
-  }
-
   /* Operator Mindset & Off-Hours R&D */
   .mindset-band {
     border-radius: var(--radius-lg);
