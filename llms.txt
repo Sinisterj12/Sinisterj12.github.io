@@ -1,0 +1,27 @@
+# James Clark
+
+Multi-Site IT Operations Manager, Production Automation Architect & AI Automation Specialist pairing 18 years of retail IT leadership across ~300 locations with test-gated AI execution across 1,400+ mixed Windows 7 through Windows 11 endpoints managed via NinjaOne. Without a traditional coding background, enforces stricter safety gates than most dev shops (700+ automated unit and compliance checks, isolated dual-OS labs, and archived rollback snapshots) with zero fleet mistakes impacting live store business.
+
+- **Website:** https://sinisterj12.github.io/
+- **LinkedIn:** https://www.linkedin.com/in/pctechclark/
+- **GitHub:** https://github.com/Sinisterj12
+- **Contact:** pctechclark@gmail.com
+
+## Executive Fleet Overhaul (Two-Week Solo Sprint)
+
+- **Scale & Cutover:** Migrated ~97% of ~300 retail sites (1,400+ live endpoints) onto NinjaOne and off legacy remote access solo ahead of a hard deadline with 0 forced daytime outages and 0 forced checkout lane reboots.
+- **Efficiency & Cost Impact:** Avoided 420+ manual technician hours, delivering 280+ net tech hours saved (7+ FTE weeks net capacity) at $0 outside contractor or software spend.
+- **Proactive Self-Healing:** Built nearly 20 continuous NinjaOne monitors (1,000+ automated preventions, 165+ GB disk recovery on critically low hosts) plus fail-closed SQL Server Express remediation reclaiming 48+ GB across at-risk store servers ahead of the 10 GB database limit.
+- **Security, Governance & $0 Add-On Cost Savings:** Replaced paid third-party portal and PAM SaaS add-ons by building in-house at $0 incremental spend: on-demand vendor/customer access intake with automated store-owner sign-off, 2-minute least-privilege provisioning (RDP disabled so live screens never log off), 2-minute automated billing-hold enforcement with mass-delete circuit breakers, diskless triple-watchdog Just-In-Time (JIT) temporary vendor admin across Win7-Win11, zero secrets or API keys in cloud sheets/scripts, strict AI data-privacy boundaries (zero customer or payment PII exposed), and PCI/EMV/EBT retail compliance discipline.
+- **Executive Visibility & Spend Benchmark:** Automated daily morning fleet command center tracking offline/hold/closed status, hidden errors masked behind green badges, 0% policy drift across 1,400+ eligible endpoints, and ~200 servers (~700 GB) benchmarked for 80-90% recurring cloud backup cost savings.
+- **Concurrent Day-Job Leadership:** Delivered while running daily support queues (97%+ everyday store ops across hundreds of concurrent tickets and calls), leading frontline techs through holiday staffing gaps, handling hiring/payroll/escalations, and advising corporate IT and peer teams on API and fleet automation standards.
+
+## Capabilities & Engineering Discipline
+
+- **Endpoint Security, On-Demand Toolbox & Always-Synced Control Center:** Caught a severe legacy endpoint-security register memory leak prior to cutover via read-only fleet auditing, fail-closed version guards, and automated overnight disarms. Safety gates caught silent Win7 PS 2.0 failures behind green RMM icons, protected billing holds with a mass-delete circuit breaker, and resolved a local test-stub EDR alert within minutes before banning system-named stubs permanently. Splits NinjaOne automation into Automatic Fleet Engines and a best-first On-Demand Operator Toolbox (universal parameterized Win7-Win11 tools with zero one-off store clutter and 100% library cleanliness via archive and purge), kept continuously updated by mandatory check-first/sync-on-closeout agent rules, daily morning tenant audits, formula-linked queues, archived rollback snapshots, versioned manifests, Bug -> Regression Test -> Dual-OS Lab -> Canary loops, and Mandatory AI Pushback.
+- **Stack & Release Controls:** NinjaOne Fleet Automation, PowerShell (Win7-Win11), SQL Server Express Recovery, REST API & OAuth Orchestration, Security Governance, Multi-Site Retail Leadership, Lab-First AI Execution (700+ automated PowerShell 5.1/7 checks, 6-Gate release pipeline, rollback preimages, canary matrices).
+
+## Operator Mindset & Off-Hours R&D
+
+- Signature philosophy: "I don't memorize the manual. I don't carry every answer. I build agents I trust."
+- Driven to set the pace rather than wait on existing playbooks: started at zero on a retail POS helpdesk 18 years ago and earned the toughest escalations through relentless curiosity. Spends spare time studying frontier AI capabilities, emerging agentic research, new inventions, and breakthrough technical discoveries, filtering new ideas immediately through isolated lab proof before live deployment.
