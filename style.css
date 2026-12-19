@@ -1215,7 +1215,7 @@
     text-align: start;
     --label-2: "Tier";
     --label-3: "Tech Guidance";
-    --label-4: "AI & Safety Gate";
+    --label-4: "Review step";
   }
 
   .cc-table thead th {
@@ -1389,6 +1389,12 @@
     color: var(--ink-muted);
   }
 
+  .cc-rule-title {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--ink);
+  }
+
   .cc-rules-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1401,7 +1407,7 @@
     gap: 0.85rem;
   }
 
-  /* Complexity Depth + 4-Step AI Engineering Method */
+  /* Complexity Depth + 6-Step Fleet Workflow */
   .depth-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1443,7 +1449,7 @@
     list-style: none;
     counter-reset: gate;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.9rem;
   }
 
@@ -1461,7 +1467,7 @@
   }
 
   .method-strip li::before {
-    content: "GATE 0" counter(gate);
+    content: "STEP 0" counter(gate);
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 700;

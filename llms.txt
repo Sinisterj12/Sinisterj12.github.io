@@ -1,6 +1,6 @@
 # James Clark
 
-I’ve spent 18 years in retail IT, from hands-on troubleshooting to leading multi-site support. I use NinjaOne to automate routine checks so my techs can focus on harder problems and stores can keep serving customers. I use AI to help write scripts, challenge assumptions and design tests. I check the results in a lab and review high-impact changes before rollout.
+I’ve spent 18 years in retail IT, from hands-on troubleshooting to leading multi-site support. I use NinjaOne to automate routine checks so my techs can focus on harder problems and stores can keep serving customers. I engineer AI-assisted automation that helps me manage a fleet of 1,400+ endpoints. I build in safeguards from the start, with 700+ automated checks, isolated lab testing, staged deployments, rollback protection and human approval for high-impact changes.
 
 - **Website:** https://sinisterj12.github.io/
 - **LinkedIn:** https://www.linkedin.com/in/pctechclark/
@@ -14,8 +14,10 @@ I’ve spent 18 years in retail IT, from hands-on troubleshooting to leading mul
 - I built checks that flag databases approaching capacity while there’s still time to intervene.
 - I built time-limited access workflows and found ways to reduce recurring backup costs.
 
-My test suite includes more than 700 automated checks.
+## Applied AI and fleet orchestration
 
-I don’t memorize the manual.
-I don’t carry every answer.
-I build AI agents that help me ask better questions.
+I design AI-assisted workflows to investigate issues, develop reusable automation and verify results across the fleet. I define what each agent can do, when it must stop and which decisions come back to me.
+
+I don't memorize the manual.
+I don't carry every answer.
+I build agents I trust.
