@@ -1,10 +1,6 @@
-# James Clark | Multi-Site IT Operations, NinjaOne & AI Automation Specialist
+# James Clark | Retail IT Leadership, NinjaOne Automation & Applied AI
 
-> **I don't memorize the manual.**
-> **I don't carry every answer.**
-> **I build agents I trust.**
-
-Public executive portfolio for James Clark: Multi-Site IT Operations Manager, Production Automation Architect, and AI Automation Specialist leading ~300 retail locations and 1,400+ NinjaOne endpoints (`Windows 7` through `Windows 11`) with 700+ automated unit and compliance checks, isolated dual-OS labs, archived rollback snapshots, and zero business-impacting fleet mistakes.
+James Clark’s portfolio covers retail IT leadership, NinjaOne automation, SQL recovery and applied AI. The examples show how I test changes and help technicians solve problems with fewer interruptions to stores.
 
 - **Live Website:** https://sinisterj12.github.io/
 - **LinkedIn:** https://www.linkedin.com/in/pctechclark/
